@@ -11,7 +11,6 @@
   const W = DATA.map.width;
   const H = DATA.map.height;
   const routeByCode = new Map(routes.map(r => [r.code, r]));
-  const routeIndexByCode = new Map(routes.map((r, i) => [r.code, i + 1]));
   const routeCodeByIndex = new Map(routes.map((r, i) => [i + 1, r.code]));
   const symbolById = new Map(SYMBOLS.map(s => [s.id, s]));
 
@@ -31,16 +30,20 @@
     return L > 0.52 ? '#16132f' : '#ffffff';
   }
   const normKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const normSearch = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
   // ── DOM refs ──────────────────────────────────────────────────────
+  const app = $('#app');
   const viewport = $('#viewport');
   const world = $('#map-world');
   const baseMap = $('#base-map');
-  const labelLayer = $('#label-layer');
   const overlayLayer = $('#overlay-layer');
+  const calloutLayer = $('#callout-layer');
   const routeRowsEl = $('#route-rows');
   const symbolRowsEl = $('#symbol-rows');
   const searchInput = $('#route-search');
+  const searchClear = $('#search-clear');
   const noResults = $('#no-results');
   const summaryText = $('#summary-text');
   const summaryHint = $('.summary-hint');
@@ -52,6 +55,7 @@
   const sidebarToggle = $('#sidebar-toggle');
   const sidebarBackdrop = $('#sidebar-backdrop');
   const selectAllBtn = $('#select-all');
+  const deselectAllBtn = $('#deselect-all');
   const clearAllBtn = $('#clear-all');
   const selectedClearBtn = $('#selected-clear');
   const overviewRow = $('#no-highlight');
@@ -62,14 +66,21 @@
   const detailName = $('#detail-name');
   const detailVia = $('#detail-via');
   const detailShape = $('#detail-shape');
-  const detailFocus = $('#detail-focus');
   const detailClose = $('#detail-close');
   const detailStops = $('#detail-stops');
   const detailStopCount = $('#detail-stop-count');
-  const fromSelect = $('#from-stop');
-  const toSelect = $('#to-stop');
+  const detailToggle = $('#detail-toggle');
+  const detailToggleText = $('#detail-toggle-text');
+  const fromCombo = $('#from-combo');
+  const toCombo = $('#to-combo');
+  const fromInput = $('#from-input');
+  const toInput = $('#to-input');
+  const fromMenu = $('#from-menu');
+  const toMenu = $('#to-menu');
+  const fromClear = $('#from-clear');
+  const toClear = $('#to-clear');
   const planSwap = $('#plan-swap');
-  const planClear = $('#plan-clear');
+  const planReset = $('#plan-reset');
   const plannerResult = $('#planner-result');
 
   world.style.width = W + 'px';
@@ -85,13 +96,19 @@
   const selectedRoutes = new Set();
   const selectedSymbols = new Set();
   let activeRoute = null;
+  let detailOpen = false;
+  let highlightedStopKey = null;
   const rowsByCode = new Map();
   const symbolRowsById = new Map();
   const visibleRoutes = new Set(routes.map(r => r.code));
   const visibleSymbols = new Set(SYMBOLS.map(s => s.id));
   const routeOverlays = new Map();
-  const labelOverlays = new Map();
   const symbolOverlays = new Map();
+  const calloutEls = new Map(); // stopKey -> { el, data }
+  let calloutItems = [];
+  let scale = 1, tx = 0, ty = 0;
+  let tripFrom = '';
+  let tripTo = '';
   let tripItineraries = [];
   let activeTripBest = null;
 
@@ -205,7 +222,7 @@
   }
   symbolRowsEl.appendChild(symbolFrag);
 
-  // ── overlays ──────────────────────────────────────────────────────
+  // ── overlays (routes + symbols; place labels are DOM callouts) ────
   function ensureRouteOverlay(code) {
     if (routeOverlays.has(code)) return routeOverlays.get(code);
     const r = routeByCode.get(code);
@@ -225,27 +242,6 @@
     img.addEventListener('error', () => console.warn('Could not load route overlay', code));
     routeOverlays.set(code, img);
     overlayLayer.appendChild(img);
-    return img;
-  }
-
-  function ensureLabelOverlay(code) {
-    if (labelOverlays.has(code)) return labelOverlays.get(code);
-    const meta = ROUTE_STOPS.labels && ROUTE_STOPS.labels[code];
-    if (!meta) return null;
-    const img = document.createElement('img');
-    img.className = 'label-overlay';
-    img.alt = '';
-    img.draggable = false;
-    img.decoding = 'async';
-    img.src = meta.file;
-    img.style.left = meta.x + 'px';
-    img.style.top = meta.y + 'px';
-    img.style.width = meta.w + 'px';
-    img.style.height = meta.h + 'px';
-    img.dataset.code = code;
-    img.addEventListener('load', () => { if (selectedRoutes.has(code)) img.classList.add('loaded'); });
-    labelOverlays.set(code, img);
-    labelLayer.appendChild(img);
     return img;
   }
 
@@ -269,10 +265,7 @@
   }
 
   function syncOverlays() {
-    for (const code of selectedRoutes) {
-      ensureRouteOverlay(code);
-      ensureLabelOverlay(code);
-    }
+    for (const code of selectedRoutes) ensureRouteOverlay(code);
     for (const id of selectedSymbols) {
       const sym = symbolById.get(id);
       if (sym) ensureSymbolOverlay(sym);
@@ -281,14 +274,30 @@
       if (selectedRoutes.has(code) && img.complete && img.naturalWidth) img.classList.add('loaded');
       else if (!selectedRoutes.has(code)) img.classList.remove('loaded');
     }
-    for (const [code, img] of labelOverlays) {
-      if (selectedRoutes.has(code) && img.complete && img.naturalWidth) img.classList.add('loaded');
-      else if (!selectedRoutes.has(code)) img.classList.remove('loaded');
-    }
     for (const [id, img] of symbolOverlays) {
       if (selectedSymbols.has(id) && img.complete && img.naturalWidth) img.classList.add('loaded');
       else if (!selectedSymbols.has(id)) img.classList.remove('loaded');
     }
+  }
+
+  // ── map fitting (fixed, non-draggable) ────────────────────────────
+  function applyTransform() {
+    world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+  }
+
+  function computeFit() {
+    const rect = viewport.getBoundingClientRect();
+    const mobile = window.matchMedia('(max-width: 880px)').matches;
+    const padTop = mobile ? 64 : 20;
+    const padSide = mobile ? 14 : 20;
+    const padBottom = mobile ? 64 : 20;
+    const availW = Math.max(80, rect.width - padSide * 2);
+    const availH = Math.max(80, rect.height - padTop - padBottom);
+    scale = Math.min(availW / W, availH / H);
+    tx = padSide + (availW - W * scale) / 2;
+    ty = mobile ? padTop : padTop + (availH - H * scale) / 2;
+    applyTransform();
+    layoutCallouts();
   }
 
   // ── selection logic ───────────────────────────────────────────────
@@ -299,16 +308,22 @@
     } else if (activeRoute === code) {
       selectedRoutes.delete(code);
       activeRoute = lastSelectedRoute();
+      if (!activeRoute) { detailOpen = false; highlightedStopKey = null; }
     } else {
       activeRoute = code;
     }
+    highlightedStopKey = null;
     updateUI();
   }
 
   function removeRoute(code) {
     if (!selectedRoutes.has(code)) return;
     selectedRoutes.delete(code);
-    if (activeRoute === code) activeRoute = lastSelectedRoute();
+    if (activeRoute === code) {
+      activeRoute = lastSelectedRoute();
+      highlightedStopKey = null;
+      if (!activeRoute) detailOpen = false;
+    }
     updateUI();
   }
 
@@ -324,28 +339,66 @@
     updateUI();
   }
 
-  function clearSelection(keepTripResult = true) {
+  function clearSelection() {
     selectedRoutes.clear();
     selectedSymbols.clear();
     activeRoute = null;
-    if (!keepTripResult) {
-      tripItineraries = [];
-      activeTripBest = null;
-      plannerResult.hidden = true;
+    detailOpen = false;
+    highlightedStopKey = null;
+    updateUI();
+  }
+
+  function handleMapRouteClick(code) {
+    if (selectedRoutes.has(code)) {
+      selectedRoutes.delete(code);
+      if (activeRoute === code) activeRoute = lastSelectedRoute();
+      if (highlightedStopKey) highlightedStopKey = null;
+      if (!activeRoute) { detailOpen = false; highlightedStopKey = null; }
+    } else {
+      selectedRoutes.add(code);
+      activeRoute = code;
+      highlightedStopKey = null;
     }
     updateUI();
   }
 
   function selectVisible() {
     for (const code of visibleRoutes) {
-      if (!selectedRoutes.has(code)) {
-        selectedRoutes.add(code);
-        if (!activeRoute) activeRoute = code;
-      }
+      if (!selectedRoutes.has(code)) selectedRoutes.add(code);
     }
     for (const id of visibleSymbols) selectedSymbols.add(id);
+    if (activeRoute && !selectedRoutes.has(activeRoute)) activeRoute = lastSelectedRoute();
     if (!activeRoute) activeRoute = lastSelectedRoute();
+    highlightedStopKey = null;
     updateUI();
+  }
+
+  function deselectVisible() {
+    for (const code of visibleRoutes) selectedRoutes.delete(code);
+    for (const id of visibleSymbols) selectedSymbols.delete(id);
+    if (activeRoute && !selectedRoutes.has(activeRoute)) activeRoute = lastSelectedRoute();
+    if (!activeRoute) { detailOpen = false; highlightedStopKey = null; }
+    if (highlightedStopKey) highlightedStopKey = null;
+    updateUI();
+  }
+
+  function resetAll(opts) {
+    const clearSearchToo = !opts || opts.clearSearch !== false;
+    selectedRoutes.clear();
+    selectedSymbols.clear();
+    activeRoute = null;
+    detailOpen = false;
+    highlightedStopKey = null;
+    resetTripState();
+    hideTooltip();
+    viewport.classList.remove('route-hover');
+    if (clearSearchToo) {
+      searchInput.value = '';
+      searchClear.hidden = true;
+      applySearchFilter();
+    }
+    updateUI();
+    computeFit();
   }
 
   function readHash() {
@@ -364,9 +417,869 @@
       if (selectedRoutes.size) parts.push('routes=' + routes.filter(r => selectedRoutes.has(r.code)).map(r => encodeURIComponent(r.code)).join(','));
       if (selectedSymbols.size) parts.push('symbols=' + SYMBOLS.filter(s => selectedSymbols.has(s.id)).map(s => encodeURIComponent(s.id)).join(','));
       history.replaceState(null, '', location.pathname + location.search + (parts.length ? '#' + parts.join('&') : ''));
-    } catch (_) { /* file:// or sandboxed */ }
+    } catch (_) { /* file:// */ }
   }
 
+  // ── callouts (place labels as interactive DOM callouts) ───────────
+  function stopKey(stop) {
+    return `${normKey(stop.name)}|${Math.round(stop.cx / 20)}|${Math.round(stop.cy / 20)}`;
+  }
+
+  function buildCalloutData() {
+    const map = new Map();
+    for (const r of routes) {
+      if (!selectedRoutes.has(r.code)) continue;
+      const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
+      for (const s of stops) {
+        const k = stopKey(s);
+        let entry = map.get(k);
+        if (!entry) {
+          entry = { key: k, name: s.name, cx: s.cx, cy: s.cy, routeCodes: [], color: r.color, stop: s };
+          map.set(k, entry);
+        }
+        if (!entry.routeCodes.includes(r.code)) entry.routeCodes.push(r.code);
+      }
+    }
+    return Array.from(map.values());
+  }
+
+  function clearCallouts() {
+    calloutLayer.textContent = '';
+    calloutEls.clear();
+    calloutItems = [];
+  }
+
+  function renderCallouts() {
+    clearCallouts();
+    const data = buildCalloutData();
+    if (!data.length) return;
+    for (const item of data) {
+      // label color: active route if it serves this stop, else first selected route serving it
+      const themed = (activeRoute && item.routeCodes.includes(activeRoute)) ? activeRoute : item.routeCodes[0];
+      const themeColor = routeByCode.get(themed)?.color || '#320090';
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'map-callout' + (highlightedStopKey === item.key ? ' highlighted' : '');
+      el.style.setProperty('--callout-color', themeColor);
+      el.textContent = item.name;
+      el.title = `Highlight ${item.name}`;
+      el.dataset.key = item.key;
+      el.addEventListener('click', ev => {
+        ev.stopPropagation();
+        handleCalloutClick(item.key);
+      });
+      calloutLayer.appendChild(el);
+      calloutEls.set(item.key, { el, data: item });
+      calloutItems.push({ key: item.key, el, data: item });
+    }
+    layoutCallouts();
+  }
+
+  // spiral offsets in screen px, sorted by distance (step 7px)
+  const CALLOUT_OFFSETS = (() => {
+    const out = [];
+    const R = 14;
+    for (let dy = -R; dy <= R; dy++) {
+      for (let dx = -R; dx <= R; dx++) {
+        if (dx === 0 && dy === 0) { out.push([0, 0]); continue; }
+        out.push([dx * 7, dy * 7]);
+      }
+    }
+    out.sort((a, b) => (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1]) || Math.abs(a[1]) - Math.abs(b[1]));
+    return out;
+  })();
+
+  function layoutCallouts() {
+    if (!calloutItems.length) return;
+    const rect = viewport.getBoundingClientRect();
+    const vw = rect.width, vh = rect.height;
+    const cell = 36;
+    const grid = new Map();
+    const placed = [];
+    const rectsCollide = (l, t, w, h) => {
+      const x0 = Math.floor(l / cell), x1 = Math.floor((l + w) / cell);
+      const y0 = Math.floor(t / cell), y1 = Math.floor((t + h) / cell);
+      for (let gy = y0; gy <= y1; gy++) {
+        for (let gx = x0; gx <= x1; gx++) {
+          const arr = grid.get(gx + ',' + gy);
+          if (!arr) continue;
+          for (const r of arr) {
+            if (l < r.l + r.w + 3 && l + w + 3 > r.l && t < r.t + r.h + 2 && t + h + 2 > r.t) return true;
+          }
+        }
+      }
+      return false;
+    };
+    const addRect = (r) => {
+      placed.push(r);
+      const x0 = Math.floor(r.l / cell), x1 = Math.floor((r.l + r.w) / cell);
+      const y0 = Math.floor(r.t / cell), y1 = Math.floor((r.t + r.h) / cell);
+      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
+        const k = gx + ',' + gy;
+        if (!grid.has(k)) grid.set(k, []);
+        grid.get(k).push(r);
+      }
+    };
+    // sort so anchor order is stable top-to-bottom; active highlighted gets placed last to guarantee spot
+    const sorted = calloutItems.slice().sort((a, b) => {
+      const ah = highlightedStopKey === a.key ? 1 : 0;
+      const bh = highlightedStopKey === b.key ? 1 : 0;
+      if (ah !== bh) return ah - bh;
+      return (a.data.cy - b.data.cy) || (a.data.cx - b.data.cx);
+    });
+    for (const item of sorted) {
+      const el = item.el;
+      const w = Math.max(24, el.offsetWidth || 70);
+      const h = Math.max(14, el.offsetHeight || 18);
+      const sx = tx + item.data.cx * scale;
+      const sy = ty + item.data.cy * scale;
+      const baseLeft = sx - w / 2, baseTop = sy - h / 2;
+      let chosen = null;
+      for (const [ox, oy] of CALLOUT_OFFSETS) {
+        let l = Math.round(baseLeft + ox), t = Math.round(baseTop + oy);
+        if (l < 2) l = 2;
+        if (t < 2) t = 2;
+        if (l + w > vw - 2) l = Math.max(2, vw - w - 2);
+        if (t + h > vh - 2) t = Math.max(2, vh - h - 2);
+        if (!rectsCollide(l, t, w, h)) { chosen = { l, t, w, h }; break; }
+      }
+      if (!chosen) {
+        let l = Math.round(baseLeft), t = Math.round(baseTop);
+        l = Math.max(2, Math.min(vw - w - 2, l));
+        t = Math.max(2, Math.min(vh - h - 2, t));
+        chosen = { l, t, w, h };
+      }
+      el.style.left = chosen.l + 'px';
+      el.style.top = chosen.t + 'px';
+      el.style.zIndex = highlightedStopKey === item.key ? '5' : '';
+      addRect(chosen);
+    }
+  }
+
+  function updateStopHighlightUI(scrollDetail = false) {
+    for (const [key, rec] of calloutEls) {
+      rec.el.classList.toggle('highlighted', key === highlightedStopKey);
+    }
+    for (const li of detailStops.querySelectorAll('li')) {
+      li.classList.toggle('highlighted', li.dataset.key === highlightedStopKey);
+    }
+    layoutCallouts();
+    if (scrollDetail && highlightedStopKey) {
+      const li = detailStops.querySelector(`li[data-key="${cssEscape(highlightedStopKey)}"]`);
+      if (li) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  function cssEscape(str) {
+    if (window.CSS && CSS.escape) return CSS.escape(str);
+    return String(str).replace(/["\\]/g, '\\$&');
+  }
+
+  function handleCalloutClick(key) {
+    const rec = calloutEls.get(key);
+    if (!rec) return;
+    const item = rec.data;
+    let target = activeRoute;
+    if (!target || !item.routeCodes.includes(target)) {
+      target = item.routeCodes.find(c => selectedRoutes.has(c)) || item.routeCodes[0];
+    }
+    const toggledOn = highlightedStopKey !== key;
+    if (target !== activeRoute) activeRoute = target;
+    highlightedStopKey = toggledOn ? key : null;
+    if (toggledOn) {
+      detailOpen = true;
+      updateUI();
+      requestAnimationFrame(() => {
+        updateStopHighlightUI(true);
+        computeFit();
+      });
+    } else {
+      updateUI();
+    }
+  }
+
+  // ── detail panel ──────────────────────────────────────────────────
+  function renderDetail() {
+    const hasActive = !!(activeRoute && routeByCode.has(activeRoute) && selectedRoutes.has(activeRoute));
+    if (!hasActive) {
+      detail.classList.remove('open');
+      detailToggle.hidden = true;
+      app.classList.remove('detail-open');
+      detailStops.textContent = '';
+      return;
+    }
+    const r = routeByCode.get(activeRoute);
+    detailToggle.hidden = false;
+    detailToggle.setAttribute('aria-expanded', detailOpen ? 'true' : 'false');
+    detailToggle.title = detailOpen ? 'Hide route details' : 'Show route details';
+    detailToggleText.textContent = detailOpen ? 'Hide' : 'Details';
+    detail.classList.toggle('open', detailOpen);
+    app.classList.toggle('detail-open', detailOpen);
+    detail.style.setProperty('--detail-color', r.color);
+
+    detailBadge.textContent = r.code;
+    detailBadge.style.background = r.color;
+    detailBadge.style.color = contrastText(r.color);
+    detailName.textContent = r.name;
+    detailVia.textContent = r.via || 'City bus route';
+    if (detailShape.getAttribute('src') !== r.file) detailShape.src = r.file;
+    detailShape.alt = `Shape of route ${r.code} — ${r.name}`;
+
+    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
+    detailStops.textContent = '';
+    stops.forEach((s, i) => {
+      const key = stopKey(s);
+      const li = document.createElement('li');
+      li.tabIndex = 0;
+      li.dataset.key = key;
+      li.style.setProperty('--stop-color', r.color);
+      li.classList.toggle('highlighted', key === highlightedStopKey);
+      li.title = `Highlight ${s.name} on the map`;
+
+      const rail = document.createElement('span');
+      rail.className = 'stop-rail';
+      const dot = document.createElement('span');
+      dot.className = 'stop-dot';
+      rail.appendChild(dot);
+
+      const body = document.createElement('span');
+      body.className = 'stop-body';
+      const txt = document.createElement('span');
+      txt.className = 'stop-text';
+      txt.textContent = s.name;
+      if (i === 0) {
+        const tag = document.createElement('span');
+        tag.className = 'stop-tag';
+        tag.textContent = 'Origin';
+        txt.appendChild(tag);
+      }
+      if (i === stops.length - 1) {
+        const tag = document.createElement('span');
+        tag.className = 'stop-tag';
+        tag.textContent = 'Destination';
+        txt.appendChild(tag);
+      }
+      body.appendChild(txt);
+
+      // Transfer information (other routes serving the same stop)
+      const other = [];
+      const idx = stopRoutesIndex.get(normKey(s.name));
+      if (idx) {
+        for (const rr of routes) {
+          if (rr.code !== activeRoute && idx.has(rr.code)) other.push(rr);
+        }
+      }
+      if (other.length) {
+        const trow = document.createElement('span');
+        trow.className = 'transfer-row';
+        const lbl = document.createElement('span');
+        lbl.className = 'transfer-label';
+        lbl.textContent = 'Transfer';
+        trow.appendChild(lbl);
+        for (const rr of other) {
+          const b = document.createElement('span');
+          b.className = 'transfer-badge';
+          b.textContent = rr.code;
+          b.style.background = rr.color;
+          b.style.color = contrastText(rr.color);
+          b.title = `Route ${rr.code} — ${rr.name}`;
+          trow.appendChild(b);
+        }
+        body.appendChild(trow);
+      }
+
+      li.append(rail, body);
+      const go = () => handleDetailStopClick(key);
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+      detailStops.appendChild(li);
+    });
+    detailStopCount.textContent = stops.length ? `${stops.length} stations` : 'No station labels found';
+    if (detailOpen && highlightedStopKey) {
+      requestAnimationFrame(() => {
+        const li = detailStops.querySelector(`li[data-key="${cssEscape(highlightedStopKey)}"]`);
+        if (li) li.scrollIntoView({ block: 'nearest' });
+      });
+    }
+  }
+
+  function handleDetailStopClick(key) {
+    highlightedStopKey = highlightedStopKey === key ? null : key;
+    if (highlightedStopKey && !detailOpen) {
+      detailOpen = true;
+      renderDetail();
+    }
+    updateStopHighlightUI(false);
+  }
+
+  detailToggle.addEventListener('click', () => {
+    if (!activeRoute) return;
+    detailOpen = !detailOpen;
+    if (!detailOpen) highlightedStopKey = null;
+    renderDetail();
+    updateStopHighlightUI(false);
+    // auto-adjust map after panel show/hide
+    requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); });
+  });
+  detailClose.addEventListener('click', () => {
+    detailOpen = false;
+    highlightedStopKey = null;
+    renderDetail();
+    updateStopHighlightUI(false);
+    requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); });
+  });
+
+  // ── planner graph + searchable grouped comboboxes ─────────────────
+  const stopByKey = new Map();
+  const routeKeysByCode = new Map();
+  const stopRoutesIndex = new Map();
+  (function buildPlannerGraph() {
+    for (const r of routes) {
+      const list = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
+      const keys = [];
+      for (const s of list) {
+        const k = normKey(s.name);
+        if (!k) continue;
+        if (!stopByKey.has(k)) stopByKey.set(k, s.name);
+        if (!keys.includes(k)) keys.push(k);
+        if (!stopRoutesIndex.has(k)) stopRoutesIndex.set(k, new Set());
+        stopRoutesIndex.get(k).add(r.code);
+      }
+      routeKeysByCode.set(r.code, keys);
+    }
+  })();
+
+  const stopNamesSorted = Array.from(new Set(Array.from(stopByKey.values()))).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  const groupedStops = routes.map(r => {
+    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
+    const seen = new Set();
+    const names = [];
+    for (const s of stops) {
+      const k = normKey(s.name);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      names.push(stopByKey.get(k) || s.name);
+    }
+    return { code: r.code, name: r.name, color: r.color, stops: names };
+  }).filter(g => g.stops.length);
+
+  function miniCodeSpan(code) {
+    const r = routeByCode.get(code);
+    const sp = document.createElement('span');
+    sp.className = 'mini-code';
+    sp.textContent = code;
+    if (r) {
+      sp.style.background = r.color;
+      sp.style.color = contrastText(r.color);
+    }
+    return sp;
+  }
+
+  function legInfo(route, fromKey, toKey) {
+    const arr = routeKeysByCode.get(route);
+    if (!arr) return null;
+    const i = arr.indexOf(fromKey), j = arr.indexOf(toKey);
+    if (i < 0 || j < 0 || i === j) return null;
+    return { route, fromKey, toKey, stops: Math.abs(j - i) };
+  }
+
+  function computeItineraries(fromKey, toKey) {
+    const candidates = [];
+    const seen = new Set();
+    const add = legs => {
+      const sig = legs.map(l => `${l.route}:${l.fromKey}>${l.toKey}`).join('|');
+      if (seen.has(sig)) return;
+      seen.add(sig);
+      const totalStops = legs.reduce((a, l) => a + l.stops, 0);
+      candidates.push({ legs, totalStops });
+    };
+    const routesFrom = Array.from(stopRoutesIndex.get(fromKey) || []);
+    for (const r of routesFrom) {
+      const leg = legInfo(r, fromKey, toKey);
+      if (leg) add([leg]);
+    }
+    for (const r1 of routesFrom) {
+      const keys1 = routeKeysByCode.get(r1) || [];
+      for (const s of keys1) {
+        if (s === fromKey || s === toKey) continue;
+        const r2s = stopRoutesIndex.get(s);
+        if (!r2s) continue;
+        for (const r2 of r2s) {
+          if (r2 === r1 || !routeKeysByCode.has(r2)) continue;
+          const leg2 = legInfo(r2, s, toKey);
+          if (!leg2) continue;
+          const leg1 = legInfo(r1, fromKey, s);
+          if (!leg1) continue;
+          add([leg1, leg2]);
+        }
+      }
+    }
+    if (!candidates.length) {
+      let count = 0;
+      outer:
+      for (const r1 of routesFrom) {
+        const keys1 = routeKeysByCode.get(r1) || [];
+        for (const s1 of keys1) {
+          if (s1 === fromKey || s1 === toKey) continue;
+          const r2s = stopRoutesIndex.get(s1);
+          if (!r2s) continue;
+          for (const r2 of r2s) {
+            if (r2 === r1) continue;
+            const keys2 = routeKeysByCode.get(r2) || [];
+            for (const s2 of keys2) {
+              if (s2 === s1 || s2 === fromKey || s2 === toKey) continue;
+              const r3s = stopRoutesIndex.get(s2);
+              if (!r3s) continue;
+              for (const r3 of r3s) {
+                if (r3 === r2 || r3 === r1) continue;
+                const leg3 = legInfo(r3, s2, toKey);
+                if (!leg3) continue;
+                const leg1 = legInfo(r1, fromKey, s1); if (!leg1) continue;
+                const leg2 = legInfo(r2, s1, s2); if (!leg2) continue;
+                add([leg1, leg2, leg3]);
+                if (++count > 300) break outer;
+              }
+            }
+          }
+        }
+      }
+    }
+    candidates.sort((a, b) => (a.legs.length - b.legs.length) || (a.totalStops - b.totalStops));
+    const uniqueRoutes = [];
+    const seenSeq = new Set();
+    for (const c of candidates) {
+      const seq = c.legs.map(l => l.route).join('>');
+      if (seenSeq.has(seq)) continue;
+      seenSeq.add(seq);
+      uniqueRoutes.push(c);
+    }
+    return uniqueRoutes;
+  }
+
+  function resetTripState() {
+    tripFrom = '';
+    tripTo = '';
+    tripItineraries = [];
+    activeTripBest = null;
+    fromInput.value = '';
+    toInput.value = '';
+    fromClear.hidden = true;
+    toClear.hidden = true;
+    closeComboMenu('from');
+    closeComboMenu('to');
+    plannerResult.hidden = true;
+    plannerResult.textContent = '';
+  }
+
+  const combos = {
+    from: { input: fromInput, menu: fromMenu, clear: fromClear },
+    to: { input: toInput, menu: toMenu, clear: toClear },
+  };
+
+  function openComboMenu(which, query) {
+    const cfg = combos[which];
+    closeComboMenu(which === 'from' ? 'to' : 'from');
+    cfg.menu.hidden = false;
+    cfg.input.setAttribute('aria-expanded', 'true');
+    renderComboMenu(which, query);
+  }
+  function closeComboMenu(which) {
+    const cfg = combos[which];
+    if (!cfg) return;
+    cfg.menu.hidden = true;
+    cfg.input.setAttribute('aria-expanded', 'false');
+  }
+  function closeAllComboMenus() { closeComboMenu('from'); closeComboMenu('to'); }
+
+  function renderComboMenu(which, query) {
+    const cfg = combos[which];
+    const menu = cfg.menu;
+    menu.textContent = '';
+    const q = normSearch(query || '').trim();
+    const tokens = q ? q.split(/\s+/) : [];
+    if (!tokens.length) {
+      // grouped by route, in route order
+      for (const g of groupedStops) {
+        const label = document.createElement('div');
+        label.className = 'combo-group-label';
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = g.color;
+        const txt = document.createElement('span');
+        txt.textContent = `Route ${g.code} · ${g.name}`;
+        label.append(dot, txt);
+        menu.appendChild(label);
+        for (const nm of g.stops) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'combo-option';
+          b.setAttribute('role', 'option');
+          b.dataset.name = nm;
+          const span = document.createElement('span');
+          span.textContent = nm;
+          b.appendChild(span);
+          b.addEventListener('click', () => selectTripStop(which, nm));
+          menu.appendChild(b);
+        }
+      }
+      return;
+    }
+    // search mode: flat unique stops (name match or route match)
+    const matchedRoutes = new Set(routes.filter(r => tokens.every(t => normSearch(`${r.code} ${r.name} ${r.via || ''}`).includes(t))).map(r => r.code));
+    const direct = [], viaRoute = [];
+    for (const nm of stopNamesSorted) {
+      if (tokens.every(t => normSearch(nm).includes(t))) { direct.push(nm); continue; }
+      const idx = stopRoutesIndex.get(normKey(nm));
+      if (!idx) continue;
+      for (const c of idx) { if (matchedRoutes.has(c)) { viaRoute.push(nm); break; } }
+    }
+    const matches = direct.concat(viaRoute);
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'combo-empty';
+      empty.textContent = 'No matching places or routes';
+      menu.appendChild(empty);
+      return;
+    }
+    for (const nm of matches.slice(0, 140)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'combo-option';
+      b.setAttribute('role', 'option');
+      b.dataset.name = nm;
+      const left = document.createElement('span');
+      left.textContent = nm;
+      const right = document.createElement('span');
+      right.className = 'opt-routes';
+      const idx = stopRoutesIndex.get(normKey(nm));
+      if (idx) {
+        for (const r of routes) if (idx.has(r.code)) right.appendChild(miniCodeSpan(r.code));
+      }
+      b.append(left, right);
+      b.addEventListener('click', () => selectTripStop(which, nm));
+      menu.appendChild(b);
+    }
+  }
+
+  function syncClearButton(which) {
+    const cfg = combos[which];
+    cfg.clear.hidden = !cfg.input.value;
+  }
+
+  function selectTripStop(which, name) {
+    if (which === 'from') { tripFrom = name; fromInput.value = name; }
+    else { tripTo = name; toInput.value = name; }
+    syncClearButton(which);
+    closeComboMenu(which);
+    if (tripFrom && tripTo) renderPlannerResult();
+    else {
+      plannerResult.hidden = true;
+      plannerResult.textContent = '';
+    }
+  }
+
+  function setupCombo(which) {
+    const cfg = combos[which];
+    const { input, menu, clear } = cfg;
+    input.addEventListener('focus', () => {
+      openComboMenu(which, input.value === (which === 'from' ? tripFrom : tripTo) ? '' : input.value);
+    });
+    input.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (menu.hidden) openComboMenu(which, input.value === (which === 'from' ? tripFrom : tripTo) ? '' : input.value);
+    });
+    input.addEventListener('input', () => {
+      const selectedName = which === 'from' ? tripFrom : tripTo;
+      if (input.value !== selectedName) {
+        const hadResult = !plannerResult.hidden;
+        if (which === 'from') tripFrom = ''; else tripTo = '';
+        if (!tripFrom || !tripTo) {
+          plannerResult.hidden = true;
+          plannerResult.textContent = '';
+          tripItineraries = [];
+          activeTripBest = null;
+          if (hadResult) {
+            selectedRoutes.clear();
+            selectedSymbols.clear();
+            activeRoute = null;
+            detailOpen = false;
+            highlightedStopKey = null;
+            updateUI();
+          }
+        }
+      }
+      syncClearButton(which);
+      openComboMenu(which, input.value);
+    });
+    input.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        if (menu.hidden) openComboMenu(which, input.value);
+        const first = menu.querySelector('.combo-option');
+        if (first) first.focus();
+      } else if (ev.key === 'Enter') {
+        const first = menu.querySelector('.combo-option');
+        if (first) {
+          ev.preventDefault();
+          first.click();
+        } else {
+          const exact = stopNamesSorted.find(nm => normSearch(nm) === normSearch(input.value).trim());
+          if (exact) { ev.preventDefault(); selectTripStop(which, exact); }
+        }
+      } else if (ev.key === 'Escape') {
+        closeComboMenu(which);
+        input.blur();
+      }
+    });
+    menu.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') { closeComboMenu(which); input.focus(); return; }
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+        const opts = $$('.combo-option', menu);
+        const idx = opts.indexOf(document.activeElement);
+        if (!opts.length) return;
+        ev.preventDefault();
+        const next = ev.key === 'ArrowDown' ? Math.min(opts.length - 1, idx + 1) : Math.max(0, idx - 1);
+        opts[next].focus();
+      }
+    });
+    const searchBtn = cfg.input.parentElement.querySelector('.combo-search-btn');
+    searchBtn.addEventListener('click', () => {
+      input.focus();
+      openComboMenu(which, input.value === (which === 'from' ? tripFrom : tripTo) ? '' : input.value);
+    });
+    clear.addEventListener('click', () => {
+      const hadResult = !plannerResult.hidden;
+      if (which === 'from') tripFrom = ''; else tripTo = '';
+      input.value = '';
+      clear.hidden = true;
+      if (!tripFrom || !tripTo) {
+        plannerResult.hidden = true;
+        plannerResult.textContent = '';
+        activeTripBest = null;
+        tripItineraries = [];
+        if (hadResult) {
+          selectedRoutes.clear();
+          selectedSymbols.clear();
+          activeRoute = null;
+          detailOpen = false;
+          highlightedStopKey = null;
+          updateUI();
+        }
+      }
+      openComboMenu(which, '');
+      input.focus();
+    });
+  }
+  setupCombo('from');
+  setupCombo('to');
+  document.addEventListener('click', ev => {
+    if (!ev.target.closest || !ev.target.closest('.combo')) closeAllComboMenus();
+  });
+  [fromInput, toInput].forEach(inp => inp.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.combo')) return;
+    }, 0);
+  }));
+
+  // ── itinerary rendering ───────────────────────────────────────────
+  function itineraryNode(it, interactive, isBest) {
+    const wrap = document.createElement(interactive ? 'button' : 'div');
+    if (interactive) wrap.type = 'button';
+    wrap.className = interactive ? ('plan-optional-item' + (isBest ? ' plan-best-item' : '')) : '';
+    const line = document.createElement('div');
+    line.className = 'plan-itinerary';
+    it.legs.forEach((leg, i) => {
+      if (i > 0) {
+        const via = document.createElement('span');
+        via.className = 'via';
+        via.textContent = `via ${stopByKey.get(leg.fromKey) || leg.fromKey}`;
+        line.appendChild(via);
+        const arrow = document.createElement('span');
+        arrow.className = 'plan-arrow';
+        arrow.textContent = '→';
+        line.appendChild(arrow);
+      }
+      line.appendChild(editRouteChip(leg.route));
+    });
+    const meta = document.createElement('div');
+    meta.className = 'plan-stops-meta';
+    meta.textContent = `${it.legs.length === 1 ? 'Direct' : it.legs.length + ' rides'} · ${it.totalStops} stops${interactive ? ' · click to highlight' : ''}`;
+    wrap.append(line, meta);
+    if (interactive) {
+      wrap.addEventListener('click', () => {
+        applyItinerary(it);
+        plannerResult.querySelectorAll('.plan-optional-item').forEach(el => el.classList.remove('active'));
+        wrap.classList.add('active');
+      });
+    }
+    return wrap;
+  }
+
+  function editRouteChip(code) {
+    const r = routeByCode.get(code);
+    const span = document.createElement('span');
+    span.className = 'plan-chip';
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = r ? r.color : '#888';
+    const txt = document.createElement('span');
+    txt.textContent = code;
+    span.append(dot, txt);
+    return span;
+  }
+
+  function applyItinerary(it) {
+    if (!it) return;
+    selectedRoutes.clear();
+    selectedSymbols.clear();
+    for (const leg of it.legs) selectedRoutes.add(leg.route);
+    activeRoute = it.legs[0].route;
+    highlightedStopKey = null;
+    updateUI();
+  }
+
+  function renderPlannerResult() {
+    if (!tripFrom || !tripTo) {
+      plannerResult.hidden = true;
+      plannerResult.textContent = '';
+      return;
+    }
+    const fromKey = normKey(tripFrom), toKey = normKey(tripTo);
+    plannerResult.hidden = false;
+    plannerResult.textContent = '';
+    if (fromKey === toKey) {
+      tripItineraries = [];
+      activeTripBest = null;
+      selectedRoutes.clear();
+      activeRoute = null;
+      detailOpen = false;
+      highlightedStopKey = null;
+      updateUI();
+      plannerResult.innerHTML = '<div class="plan-empty plan-error">Choose two different places.</div>';
+      return;
+    }
+    const all = computeItineraries(fromKey, toKey);
+    if (!all.length) {
+      tripItineraries = [];
+      activeTripBest = null;
+      selectedRoutes.clear();
+      activeRoute = null;
+      detailOpen = false;
+      highlightedStopKey = null;
+      updateUI();
+      plannerResult.innerHTML = `<div class="plan-empty plan-error">No bus route found between <strong>${escapeHtml(tripFrom)}</strong> and <strong>${escapeHtml(tripTo)}</strong> using the mapped stops.</div>`;
+      return;
+    }
+    tripItineraries = all.slice(0, 6);
+    activeTripBest = tripItineraries[0];
+
+    const bestLabel = document.createElement('div');
+    bestLabel.className = 'plan-best-label';
+    bestLabel.textContent = 'Best route' + (activeTripBest.legs.length === 1 ? ' · direct' : ` · ${activeTripBest.legs.length} rides`);
+    plannerResult.appendChild(bestLabel);
+    const bestNode = itineraryNode(activeTripBest, true, true);
+    bestNode.classList.add('active');
+    bestNode.title = 'Highlight this route option on the map';
+    plannerResult.appendChild(bestNode);
+
+    if (tripItineraries.length > 1) {
+      const optLabel = document.createElement('div');
+      optLabel.className = 'plan-best-label optional';
+      optLabel.textContent = 'Optional routes';
+      plannerResult.appendChild(optLabel);
+      for (const it of tripItineraries.slice(1, 6)) {
+        const node = itineraryNode(it, true, false);
+        node.title = 'Highlight this route option on the map';
+        plannerResult.appendChild(node);
+      }
+    }
+    applyItinerary(activeTripBest);
+  }
+
+  planSwap.addEventListener('click', () => {
+    const a = tripFrom, b = tripTo;
+    tripFrom = b; tripTo = a;
+    fromInput.value = b || '';
+    toInput.value = a || '';
+    syncClearButton('from'); syncClearButton('to');
+    closeAllComboMenus();
+    if (tripFrom && tripTo) renderPlannerResult();
+    else { plannerResult.hidden = true; plannerResult.textContent = ''; }
+  });
+  planReset.addEventListener('click', () => {
+    resetAll({ clearSearch: false });
+    searchClear.hidden = !searchInput.value;
+  });
+
+  // ── search + quick actions ────────────────────────────────────────
+  const routeSearchIndex = routes.map(r => ({ code: r.code, text: normSearch(`${r.code} ${r.name} ${r.via || ''}`) }));
+  const symbolSearchIndex = SYMBOLS.map(s => {
+    const ui = SYMBOL_UI[s.id] || { sub: '' };
+    return { id: s.id, text: normSearch(`${s.name} ${ui.sub}`) };
+  });
+  function applySearchFilter() {
+    const q = normSearch(searchInput.value).trim();
+    const tokens = q ? q.split(/\s+/) : [];
+    visibleRoutes.clear(); visibleSymbols.clear();
+    for (const item of routeSearchIndex) {
+      const ok = tokens.length === 0 || tokens.every(t => item.text.includes(t));
+      rowsByCode.get(item.code).hidden = !ok;
+      if (ok) visibleRoutes.add(item.code);
+    }
+    for (const item of symbolSearchIndex) {
+      const ok = tokens.length === 0 || tokens.every(t => item.text.includes(t));
+      symbolRowsById.get(item.id).hidden = !ok;
+      if (ok) visibleSymbols.add(item.id);
+    }
+    noResults.hidden = !(visibleRoutes.size === 0 && visibleSymbols.size === 0);
+    noResults.textContent = 'No routes or symbols match your search.';
+    routeCountLabel.textContent = visibleRoutes.size === routes.length ? routes.length : `${visibleRoutes.size}/${routes.length}`;
+    symbolCountLabel.textContent = visibleSymbols.size === SYMBOLS.length ? SYMBOLS.length : `${visibleSymbols.size}/${SYMBOLS.length}`;
+    searchClear.hidden = !searchInput.value;
+    updateQuickActionState();
+  }
+  let searchRaf = 0;
+  searchInput.addEventListener('input', () => {
+    searchClear.hidden = !searchInput.value;
+    if (searchRaf) cancelAnimationFrame(searchRaf);
+    searchRaf = requestAnimationFrame(() => { searchRaf = 0; applySearchFilter(); updateUI(); });
+  });
+  searchInput.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape') {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+      searchInput.blur();
+    }
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchInput.dispatchEvent(new Event('input'));
+    searchInput.focus();
+  });
+
+  function updateQuickActionState() {
+    let allSelected = true, anyVisible = false, anyVisibleSelected = false;
+    for (const code of visibleRoutes) {
+      anyVisible = true;
+      if (!selectedRoutes.has(code)) allSelected = false;
+      else anyVisibleSelected = true;
+    }
+    for (const id of visibleSymbols) {
+      anyVisible = true;
+      if (!selectedSymbols.has(id)) allSelected = false;
+      else anyVisibleSelected = true;
+    }
+    selectAllBtn.disabled = !anyVisible || allSelected;
+    deselectAllBtn.disabled = !anyVisibleSelected;
+  }
+
+  selectAllBtn.addEventListener('click', selectVisible);
+  deselectAllBtn.addEventListener('click', deselectVisible);
+  clearAllBtn.addEventListener('click', () => resetAll({ clearSearch: true }));
+  selectedClearBtn.addEventListener('click', () => resetAll({ clearSearch: true }));
+  overviewRow.addEventListener('click', () => resetAll({ clearSearch: false }));
+
+  // ── update all UI ─────────────────────────────────────────────────
   function updateUI() {
     const q = searchInput.value.trim();
     const hasSelection = selectedRoutes.size + selectedSymbols.size > 0;
@@ -387,21 +1300,16 @@
     overviewRow.classList.toggle('active', !hasSelection);
     overviewRow.setAttribute('aria-pressed', !hasSelection ? 'true' : 'false');
 
-    // summary
     const nr = selectedRoutes.size, ns = selectedSymbols.size;
-    if (!nr && !ns) {
-      summaryText.textContent = 'All routes visible';
-    } else {
+    if (!nr && !ns) summaryText.textContent = 'All routes visible';
+    else {
       const bits = [];
       if (nr) bits.push(nr + (nr === 1 ? ' route' : ' routes'));
       if (ns) bits.push(ns + (ns === 1 ? ' symbol' : ' symbols'));
       summaryText.textContent = bits.join(' + ') + ' highlighted';
     }
-    if (q) {
-      summaryHint.textContent = `${visibleRoutes.size} of ${routes.length} routes shown`;
-    } else {
-      summaryHint.textContent = hasSelection ? 'Click to toggle more' : 'Click a route to highlight it';
-    }
+    if (q) summaryHint.textContent = `${visibleRoutes.size} of ${routes.length} routes shown`;
+    else summaryHint.textContent = hasSelection ? 'Click to toggle more' : 'Click a route to highlight it';
 
     // chips
     selectedChips.textContent = '';
@@ -422,10 +1330,7 @@
       nameSpan.className = 'chip-name';
       nameSpan.textContent = r.name;
       main.append(codeSpan, nameSpan);
-      main.addEventListener('click', () => {
-        activeRoute = r.code;
-        updateUI();
-      });
+      main.addEventListener('click', () => { activeRoute = r.code; highlightedStopKey = null; updateUI(); });
       const x = document.createElement('button');
       x.type = 'button';
       x.className = 'chip-x';
@@ -460,368 +1365,25 @@
     selectedBar.hidden = !hasSelection;
     viewport.classList.toggle('has-selection', hasSelection);
 
+    // ensure activeRoute valid
+    if (activeRoute && !selectedRoutes.has(activeRoute)) {
+      activeRoute = lastSelectedRoute();
+      highlightedStopKey = null;
+      if (!activeRoute) detailOpen = false;
+    }
+    if (!activeRoute) {
+      detailOpen = false;
+      highlightedStopKey = null;
+    }
+
     syncOverlays();
     renderDetail();
+    renderCallouts();
+    updateQuickActionState();
     writeHash();
   }
 
-  // ── detail panel ──────────────────────────────────────────────────
-  function renderDetail() {
-    if (!activeRoute || !selectedRoutes.has(activeRoute)) {
-      detail.classList.remove('open');
-      return;
-    }
-    const r = routeByCode.get(activeRoute);
-    if (!r) { detail.classList.remove('open'); return; }
-    detail.classList.add('open');
-    detailBadge.textContent = r.code;
-    detailBadge.style.background = r.color;
-    detailBadge.style.color = contrastText(r.color);
-    detailName.textContent = r.name;
-    detailVia.textContent = r.via || 'City bus route';
-    if (detailShape.getAttribute('src') !== r.file) detailShape.src = r.file;
-    detailShape.alt = `Shape of route ${r.code} — ${r.name}`;
-
-    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
-    detailStops.textContent = '';
-    stops.forEach((s, i) => {
-      const li = document.createElement('li');
-      li.tabIndex = 0;
-      li.style.setProperty('--stop-color', r.color);
-      li.title = `Zoom to ${s.name}`;
-      const rail = document.createElement('span');
-      rail.className = 'stop-rail';
-      const dot = document.createElement('span');
-      dot.className = 'stop-dot';
-      rail.appendChild(dot);
-      const txt = document.createElement('span');
-      txt.className = 'stop-text';
-      txt.textContent = s.name;
-      if (i === 0) {
-        const tag = document.createElement('span');
-        tag.className = 'stop-tag';
-        tag.textContent = 'Origin';
-        txt.appendChild(tag);
-      }
-      if (i === stops.length - 1) {
-        const tag = document.createElement('span');
-        tag.className = 'stop-tag';
-        tag.textContent = 'Destination';
-        txt.appendChild(tag);
-      }
-      li.append(rail, txt);
-      const go = () => focusStop(s.cx, s.cy);
-      li.addEventListener('click', go);
-      li.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
-      detailStops.appendChild(li);
-    });
-    detailStopCount.textContent = stops.length ? `${stops.length} stations` : 'No station labels found';
-    if (window.matchMedia('(max-width: 880px)').matches) closeSidebar();
-  }
-
-  detailClose.addEventListener('click', () => {
-    activeRoute = null;
-    updateUI();
-  });
-  detailFocus.addEventListener('click', () => {
-    if (activeRoute) focusRoute(activeRoute);
-  });
-
-  // ── trip planner ──────────────────────────────────────────────────
-  const stopByKey = new Map();
-  const routeKeysByCode = new Map();
-  const stopRoutesIndex = new Map();
-  (function buildPlannerGraph() {
-    for (const r of routes) {
-      const list = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
-      const keys = [];
-      for (const s of list) {
-        const k = normKey(s.name);
-        if (!k) continue;
-        if (!stopByKey.has(k)) stopByKey.set(k, s.name);
-        if (!keys.includes(k)) keys.push(k);
-        if (!stopRoutesIndex.has(k)) stopRoutesIndex.set(k, new Set());
-        stopRoutesIndex.get(k).add(r.code);
-      }
-      routeKeysByCode.set(r.code, keys);
-    }
-  })();
-
-  function populateStopSelects() {
-    const names = Array.from(new Set(Array.from(stopByKey.values()))).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-    const makeOpt = (placeholder) => {
-      const o = document.createElement('option');
-      o.value = '';
-      o.textContent = placeholder;
-      return o;
-    };
-    fromSelect.appendChild(makeOpt('Select origin…'));
-    toSelect.appendChild(makeOpt('Select destination…'));
-    for (const n of names) {
-      for (const sel of [fromSelect, toSelect]) {
-        const o = document.createElement('option');
-        o.value = n;
-        o.textContent = n;
-        sel.appendChild(o);
-      }
-    }
-  }
-  populateStopSelects();
-
-  function legInfo(route, fromKey, toKey) {
-    const arr = routeKeysByCode.get(route);
-    if (!arr) return null;
-    const i = arr.indexOf(fromKey), j = arr.indexOf(toKey);
-    if (i < 0 || j < 0 || i === j) return null;
-    return { route, fromKey, toKey, stops: Math.abs(j - i), fromIndex: i, toIndex: j };
-  }
-
-  function computeItineraries(fromKey, toKey) {
-    const candidates = [];
-    const seen = new Set();
-    const add = legs => {
-      const sig = legs.map(l => `${l.route}:${l.fromKey}>${l.toKey}`).join('|');
-      if (seen.has(sig)) return;
-      seen.add(sig);
-      const totalStops = legs.reduce((a, l) => a + l.stops, 0);
-      candidates.push({ legs, totalStops, sig });
-    };
-    const routesFrom = Array.from(stopRoutesIndex.get(fromKey) || []);
-    // direct
-    for (const r of routesFrom) {
-      const leg = legInfo(r, fromKey, toKey);
-      if (leg) add([leg]);
-    }
-    // 1 transfer
-    for (const r1 of routesFrom) {
-      const keys1 = routeKeysByCode.get(r1) || [];
-      for (const s of keys1) {
-        if (s === fromKey || s === toKey) continue;
-        const r2s = stopRoutesIndex.get(s);
-        if (!r2s) continue;
-        for (const r2 of r2s) {
-          if (r2 === r1 || !routeKeysByCode.has(r2)) continue;
-          const leg2 = legInfo(r2, s, toKey);
-          if (!leg2) continue;
-          const leg1 = legInfo(r1, fromKey, s);
-          if (!leg1) continue;
-          add([leg1, leg2]);
-        }
-      }
-    }
-    // 2 transfers (only if no direct/1-transfer or to enrich optional list, capped)
-    if (!candidates.length) {
-      let count = 0;
-      outer:
-      for (const r1 of routesFrom) {
-        const keys1 = routeKeysByCode.get(r1) || [];
-        for (const s1 of keys1) {
-          if (s1 === fromKey || s1 === toKey) continue;
-          const r2s = stopRoutesIndex.get(s1);
-          if (!r2s) continue;
-          for (const r2 of r2s) {
-            if (r2 === r1) continue;
-            const keys2 = routeKeysByCode.get(r2) || [];
-            for (const s2 of keys2) {
-              if (s2 === s1 || s2 === fromKey || s2 === toKey) continue;
-              const r3s = stopRoutesIndex.get(s2);
-              if (!r3s) continue;
-              for (const r3 of r3s) {
-                if (r3 === r2 || r3 === r1) continue;
-                const leg3 = legInfo(r3, s2, toKey);
-                if (!leg3) continue;
-                const leg1 = legInfo(r1, fromKey, s1); if (!leg1) continue;
-                const leg2 = legInfo(r2, s1, s2); if (!leg2) continue;
-                add([leg1, leg2, leg3]);
-                if (++count > 300) break outer;
-              }
-            }
-          }
-        }
-      }
-    }
-    candidates.sort((a, b) => (a.legs.length - b.legs.length) || (a.totalStops - b.totalStops));
-    const uniqueRoutes = [];
-    const seenRouteSeq = new Set();
-    for (const c of candidates) {
-      const seq = c.legs.map(l => l.route).join('>');
-      if (seenRouteSeq.has(seq)) continue;
-      seenRouteSeq.add(seq);
-      uniqueRoutes.push(c);
-    }
-    return uniqueRoutes;
-  }
-
-  function editRouteChip(code) {
-    const r = routeByCode.get(code);
-    const span = document.createElement('span');
-    span.className = 'plan-chip';
-    const dot = document.createElement('span');
-    dot.className = 'dot';
-    dot.style.background = r ? r.color : '#888';
-    const txt = document.createElement('span');
-    txt.textContent = code;
-    span.append(dot, txt);
-    return span;
-  }
-
-  function itineraryNode(it, interactive) {
-    const wrap = document.createElement(interactive ? 'button' : 'div');
-    if (interactive) wrap.type = 'button';
-    wrap.className = interactive ? 'plan-optional-item' : '';
-    const line = document.createElement('div');
-    line.className = 'plan-itinerary';
-    it.legs.forEach((leg, i) => {
-      if (i > 0) {
-        const via = document.createElement('span');
-        via.className = 'via';
-        const transferName = stopByKey.get(leg.fromKey) || leg.fromKey;
-        via.textContent = `via ${transferName}`;
-        line.appendChild(via);
-        const arrow = document.createElement('span');
-        arrow.className = 'plan-arrow';
-        arrow.textContent = '→';
-        line.appendChild(arrow);
-      }
-      line.appendChild(editRouteChip(leg.route));
-    });
-    const meta = document.createElement('div');
-    meta.className = 'plan-stops-meta';
-    meta.textContent = `${it.legs.length === 1 ? 'Direct' : it.legs.length + ' rides'} · ${it.totalStops} stops`;
-    if (interactive) {
-      wrap.append(line, meta);
-      wrap.addEventListener('click', () => {
-        applyItinerary(it);
-        plannerResult.querySelectorAll('.plan-optional-item').forEach(el => el.classList.remove('active'));
-        wrap.classList.add('active');
-      });
-    } else {
-      wrap.append(line, meta);
-    }
-    return wrap;
-  }
-
-  function applyItinerary(it) {
-    if (!it) return;
-    selectedRoutes.clear();
-    selectedSymbols.clear();
-    for (const leg of it.legs) selectedRoutes.add(leg.route);
-    activeRoute = it.legs[0].route;
-    updateUI();
-    if (window.matchMedia('(max-width: 880px)').matches) closeSidebar();
-  }
-
-  function renderPlannerResult() {
-    const fromName = fromSelect.value;
-    const toName = toSelect.value;
-    if (!fromName || !toName) {
-      plannerResult.hidden = true;
-      plannerResult.textContent = '';
-      return;
-    }
-    const fromKey = normKey(fromName), toKey = normKey(toName);
-    if (fromKey === toKey) {
-      plannerResult.hidden = false;
-      plannerResult.innerHTML = '<div class="plan-empty plan-error">Choose two different places.</div>';
-      return;
-    }
-    const all = computeItineraries(fromKey, toKey);
-    plannerResult.hidden = false;
-    plannerResult.textContent = '';
-    if (!all.length) {
-      tripItineraries = [];
-      activeTripBest = null;
-      selectedRoutes.clear();
-      selectedSymbols.clear();
-      activeRoute = null;
-      updateUI();
-      plannerResult.innerHTML = `<div class="plan-empty plan-error">No bus route found between <strong>${escapeHtml(fromName)}</strong> and <strong>${escapeHtml(toName)}</strong> using the mapped stops.</div>`;
-      return;
-    }
-    tripItineraries = all.slice(0, 6);
-    activeTripBest = tripItineraries[0];
-
-    const bestLabel = document.createElement('div');
-    bestLabel.className = 'plan-best-label';
-    bestLabel.textContent = 'Best route' + (activeTripBest.legs.length === 1 ? ' · direct' : ` · ${activeTripBest.legs.length} rides`);
-    plannerResult.appendChild(bestLabel);
-    plannerResult.appendChild(itineraryNode(activeTripBest, false));
-
-    if (tripItineraries.length > 1) {
-      const optLabel = document.createElement('div');
-      optLabel.className = 'plan-best-label optional';
-      optLabel.textContent = 'Optional routes';
-      plannerResult.appendChild(optLabel);
-      for (const it of tripItineraries.slice(1, 6)) {
-        plannerResult.appendChild(itineraryNode(it, true));
-      }
-    }
-    applyItinerary(activeTripBest);
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  }
-
-  fromSelect.addEventListener('change', renderPlannerResult);
-  toSelect.addEventListener('change', renderPlannerResult);
-  planSwap.addEventListener('click', () => {
-    const a = fromSelect.value, b = toSelect.value;
-    fromSelect.value = b; toSelect.value = a;
-    renderPlannerResult();
-  });
-  planClear.addEventListener('click', () => {
-    fromSelect.value = '';
-    toSelect.value = '';
-    plannerResult.hidden = true;
-    plannerResult.textContent = '';
-    const hadTripHighlight = !!activeTripBest;
-    tripItineraries = [];
-    activeTripBest = null;
-    if (hadTripHighlight) clearSelection(true);
-  });
-
-  // ── search ────────────────────────────────────────────────────────
-  const normSearch = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const routeSearchIndex = routes.map(r => ({ code: r.code, text: normSearch(`${r.code} ${r.name} ${r.via || ''}`) }));
-  const symbolSearchIndex = SYMBOLS.map(s => {
-    const ui = SYMBOL_UI[s.id] || { sub: '' };
-    return { id: s.id, text: normSearch(`${s.name} ${ui.sub}`) };
-  });
-  searchInput.addEventListener('input', () => {
-    const q = normSearch(searchInput.value).trim();
-    const tokens = q ? q.split(/\s+/) : [];
-    visibleRoutes.clear(); visibleSymbols.clear();
-    for (const item of routeSearchIndex) {
-      const ok = tokens.length === 0 || tokens.every(t => item.text.includes(t));
-      rowsByCode.get(item.code).hidden = !ok;
-      if (ok) visibleRoutes.add(item.code);
-    }
-    for (const item of symbolSearchIndex) {
-      const ok = tokens.length === 0 || tokens.every(t => item.text.includes(t));
-      symbolRowsById.get(item.id).hidden = !ok;
-      if (ok) visibleSymbols.add(item.id);
-    }
-    noResults.hidden = !(visibleRoutes.size === 0 && visibleSymbols.size === 0);
-    noResults.textContent = 'No routes or symbols match your search.';
-    routeCountLabel.textContent = visibleRoutes.size === routes.length ? routes.length : `${visibleRoutes.size}/${routes.length}`;
-    symbolCountLabel.textContent = visibleSymbols.size === SYMBOLS.length ? SYMBOLS.length : `${visibleSymbols.size}/${SYMBOLS.length}`;
-    updateUI();
-  });
-  searchInput.addEventListener('keydown', ev => {
-    if (ev.key === 'Escape') {
-      searchInput.value = '';
-      searchInput.dispatchEvent(new Event('input'));
-      searchInput.blur();
-    }
-  });
-
-  selectAllBtn.addEventListener('click', selectVisible);
-  clearAllBtn.addEventListener('click', () => clearSelection(true));
-  selectedClearBtn.addEventListener('click', () => clearSelection(true));
-  overviewRow.addEventListener('click', () => clearSelection(true));
-
-  // ── route index for click / hover hit-testing ────────────────────
+  // ── route index (hover + click hit testing) ───────────────────────
   const routeIndex = { data: null, w: 0, h: 0 };
   (function loadRouteIndex() {
     const img = new Image();
@@ -852,7 +1414,6 @@
   function hitRouteWorld(wx, wy) {
     if (!routeIndex.data) return null;
     const ix = Math.floor(wx / 2), iy = Math.floor(wy / 2);
-    // first try exact, then nearby in increasing radius
     for (const [dx, dy] of HIT_OFFSETS) {
       const x = ix + dx, y = iy + dy;
       if (x < 0 || y < 0 || x >= routeIndex.w || y >= routeIndex.h) continue;
@@ -868,6 +1429,11 @@
   function worldFromClient(clientX, clientY) {
     const rect = viewport.getBoundingClientRect();
     return { x: (clientX - rect.left - tx) / scale, y: (clientY - rect.top - ty) / scale };
+  }
+
+  // ── map hover/click (no dragging, no zooming) ────────────────────
+  function isUiTarget(t) {
+    return !!(t.closest && t.closest('button, a, input, select, .map-callout, .selected-bar, .map-controls, .sidebar-toggle, .detail-panel, .detail-toggle, .planner, .combo-menu'));
   }
 
   function showTooltip(code, clientX, clientY) {
@@ -895,250 +1461,43 @@
   }
   function hideTooltip() { tooltip.hidden = true; }
 
-  function handleMapRouteClick(code) {
-    if (!selectedRoutes.has(code)) selectedRoutes.add(code);
-    activeRoute = code;
-    updateUI();
-  }
-
-  // ── map pan / zoom ────────────────────────────────────────────────
-  const MIN_FACTOR = 0.55;
-  const MAX_SCALE = 2.0;
-  let scale = 1, tx = 0, ty = 0;
-  let fitScale = 1;
-  let fitted = true;
-  let interacted = false;
-  let raf = 0;
-  let tempMarker = null;
-
-  function applyTransform() {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
-    });
-  }
-
-  function animateTransform(ns, ntx, nty, ms = 320) {
-    world.style.transition = `transform ${ms}ms cubic-bezier(.2,.8,.2,1)`;
-    scale = ns; tx = ntx; ty = nty;
-    applyTransform();
-    setTimeout(() => { world.style.transition = ''; }, ms + 30);
-  }
-
-  function computeFit(animate) {
-    const rect = viewport.getBoundingClientRect();
-    const mobile = window.matchMedia('(max-width: 880px)').matches;
-    const padTop = mobile ? 64 : 26;
-    const padSide = mobile ? 18 : 30;
-    const padBottom = mobile ? 76 : 30;
-    const availW = Math.max(120, rect.width - padSide * 2);
-    const availH = Math.max(120, rect.height - padTop - padBottom);
-    fitScale = Math.min(availW / W, availH / H);
-    const ns = fitScale;
-    const ntx = padSide + (availW - W * ns) / 2;
-    const nty = mobile ? padTop : padTop + (availH - H * ns) / 2;
-    fitted = true;
-    world.style.transition = animate ? 'transform .25s cubic-bezier(.2,.8,.2,1)' : '';
-    scale = ns; tx = ntx; ty = nty;
-    applyTransform();
-    if (animate) setTimeout(() => { world.style.transition = ''; }, 280);
-  }
-
-  function markInteracted() {
-    interacted = true;
-    fitted = false;
-    mapHint.classList.add('hidden');
-    if (world.style.transition) {
-      world.style.transition = '';
-    }
-  }
-
-  function clampScale(s) {
-    const min = fitScale * MIN_FACTOR;
-    return Math.max(min, Math.min(MAX_SCALE, s));
-  }
-
-  function zoomAt(clientX, clientY, factor, isInteraction = true) {
-    const rect = viewport.getBoundingClientRect();
-    const cx = clientX - rect.left;
-    const cy = clientY - rect.top;
-    const ns = clampScale(scale * factor);
-    if (ns === scale) return;
-    const wx = (cx - tx) / scale;
-    const wy = (cy - ty) / scale;
-    scale = ns;
-    tx = cx - wx * ns;
-    ty = cy - wy * ns;
-    if (isInteraction) markInteracted();
-    applyTransform();
-  }
-
-  function zoomCenter(factor) {
-    const rect = viewport.getBoundingClientRect();
-    zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, factor);
-  }
-
-  function focusRoute(code) {
-    const r = routeByCode.get(code);
-    if (!r) return;
-    const rect = viewport.getBoundingClientRect();
-    const pad = 44;
-    const availW = Math.max(160, rect.width - pad * 2);
-    const availH = Math.max(160, rect.height - pad * 2 - 54);
-    const ns = clampScale(Math.min(availW / r.w, availH / r.h, 0.95));
-    const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-    const ntx = rect.width / 2 - cx * ns;
-    const nty = rect.height / 2 - cy * ns + 8;
-    markInteracted();
-    animateTransform(ns, ntx, nty);
-  }
-
-  function focusStop(cx, cy) {
-    const rect = viewport.getBoundingClientRect();
-    const ns = clampScale(Math.max(scale, 0.6));
-    const ntx = rect.width / 2 - cx * ns;
-    const nty = rect.height / 2 - cy * ns;
-    markInteracted();
-    animateTransform(ns, ntx, nty);
-    // brief pulse marker around the stop
-    const el = document.createElement('div');
-    el.style.cssText = `position:absolute;left:${cx - 30}px;top:${cy - 30}px;width:60px;height:60px;border-radius:50%;border:4px solid ${activeRoute ? routeByCode.get(activeRoute).color : '#320090'};box-shadow:0 0 0 4px rgba(255,255,255,.85),0 0 16px rgba(0,0,0,.35);z-index:5;pointer-events:none;opacity:1;transition:opacity .5s;`;
-    overlayLayer.appendChild(el);
-    setTimeout(() => { el.style.opacity = '0'; }, 1100);
-    setTimeout(() => el.remove(), 1700);
-  }
-
-  // wheel zoom
-  viewport.addEventListener('wheel', ev => {
-    ev.preventDefault();
-    const unit = ev.deltaMode === 1 ? 0.045 : ev.deltaMode === 2 ? 1 : 0.0016;
-    const factor = Math.exp(-ev.deltaY * unit);
-    zoomAt(ev.clientX, ev.clientY, factor);
-    hideTooltip();
-  }, { passive: false });
-
-  // pointer pan + pinch + click + hover
-  const pointers = new Map();
-  let drag = null;
-  let pinch = null;
   let hoverTimer = 0;
-
-  function isUiTarget(t) {
-    return !!(t.closest && t.closest('button, a, input, select, .selected-bar, .map-controls, .sidebar-toggle, .detail-panel, .planner'));
-  }
-
-  viewport.addEventListener('pointerdown', ev => {
-    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
-    if (isUiTarget(ev.target)) return;
-    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-    try { viewport.setPointerCapture(ev.pointerId); } catch (_) {}
-    if (pointers.size === 1) {
-      drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, tx, ty, moved: false, pointerType: ev.pointerType, startTime: performance.now() };
-      pinch = null;
-      viewport.classList.add('dragging');
-    } else if (pointers.size === 2) {
-      const [a, b] = Array.from(pointers.values());
-      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-      const rect = viewport.getBoundingClientRect();
-      const mx = mid.x - rect.left, my = mid.y - rect.top;
-      pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, scale, wx: (mx - tx) / scale, wy: (my - ty) / scale };
-      drag = null;
-    }
-    hideTooltip();
-  });
-
   viewport.addEventListener('pointermove', ev => {
-    const p = pointers.get(ev.pointerId);
-    if (!p) {
-      // hover tooltip when not dragging
-      if (routeIndex.data && !isUiTarget(ev.target)) {
-        const now = performance.now();
-        if (now - hoverTimer > 45) {
-          hoverTimer = now;
-          const w = worldFromClient(ev.clientX, ev.clientY);
-          const code = hitRouteWorld(w.x, w.y);
-          if (code) {
-            viewport.classList.add('route-hover');
-            showTooltip(code, ev.clientX, ev.clientY);
-          } else {
-            viewport.classList.remove('route-hover');
-            hideTooltip();
-          }
-        }
-      }
+    if (ev.pointerType === 'touch') return;
+    if (isUiTarget(ev.target)) {
+      hideTooltip();
+      viewport.classList.remove('route-hover');
       return;
     }
-    p.x = ev.clientX; p.y = ev.clientY;
-    if (pointers.size === 1 && drag && drag.id === ev.pointerId) {
-      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-      if (!drag.moved && Math.hypot(dx, dy) > 5) {
-        drag.moved = true;
-        markInteracted();
-        hideTooltip();
-      }
-      if (drag.moved) {
-        tx = drag.tx + dx;
-        ty = drag.ty + dy;
-        applyTransform();
-      }
-    } else if (pointers.size === 2 && pinch) {
-      const [a, b] = Array.from(pointers.values());
-      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-      const ns = clampScale(pinch.scale * (dist / pinch.dist));
-      const rect = viewport.getBoundingClientRect();
-      scale = ns;
-      tx = (mid.x - rect.left) - pinch.wx * ns;
-      ty = (mid.y - rect.top) - pinch.wy * ns;
-      markInteracted();
-      applyTransform();
+    const now = performance.now();
+    if (now - hoverTimer < 40) return;
+    hoverTimer = now;
+    if (!routeIndex.data) return;
+    const w = worldFromClient(ev.clientX, ev.clientY);
+    const code = hitRouteWorld(w.x, w.y);
+    if (code) {
+      viewport.classList.add('route-hover');
+      showTooltip(code, ev.clientX, ev.clientY);
+    } else {
+      viewport.classList.remove('route-hover');
+      hideTooltip();
     }
-  });
-
-  function endPointer(ev) {
-    if (!pointers.has(ev.pointerId)) return;
-    const wasDrag = drag && drag.id === ev.pointerId ? drag : null;
-    pointers.delete(ev.pointerId);
-    try { viewport.releasePointerCapture(ev.pointerId); } catch (_) {}
-    if (pointers.size === 0) {
-      drag = null; pinch = null;
-      viewport.classList.remove('dragging');
-      if (wasDrag && !wasDrag.moved && wasDrag.pointerType !== 'touch' && (performance.now() - wasDrag.startTime) < 700 && ev.type === 'pointerup') {
-        if (!isUiTarget(ev.target)) {
-          const w = worldFromClient(ev.clientX, ev.clientY);
-          const code = hitRouteWorld(w.x, w.y);
-          if (code) handleMapRouteClick(code);
-        }
-      } else if (wasDrag && !wasDrag.moved && wasDrag.pointerType === 'touch' && ev.type === 'pointerup') {
-        const w = worldFromClient(ev.clientX, ev.clientY);
-        const code = hitRouteWorld(w.x, w.y);
-        if (code) handleMapRouteClick(code);
-      }
-    } else if (pointers.size === 1) {
-      pinch = null;
-      const [id, p] = Array.from(pointers.entries())[0];
-      drag = { id, x: p.x, y: p.y, tx, ty, moved: true, pointerType: 'touch', startTime: performance.now() };
-    }
-  }
-  viewport.addEventListener('pointerup', endPointer);
-  viewport.addEventListener('pointercancel', ev => {
-    if (pointers.has(ev.pointerId)) { pointers.delete(ev.pointerId); }
-    if (pointers.size === 0) { drag = null; pinch = null; viewport.classList.remove('dragging'); }
   });
   viewport.addEventListener('pointerleave', () => {
     viewport.classList.remove('route-hover');
     hideTooltip();
   });
-
-  viewport.addEventListener('dblclick', ev => {
+  viewport.addEventListener('click', ev => {
     if (isUiTarget(ev.target)) return;
-    zoomAt(ev.clientX, ev.clientY, 1.7);
+    const w = worldFromClient(ev.clientX, ev.clientY);
+    const code = hitRouteWorld(w.x, w.y);
+    if (code) {
+      handleMapRouteClick(code);
+      hideTooltip();
+    }
   });
 
-  $('#zoom-in').addEventListener('click', () => zoomCenter(1.35));
-  $('#zoom-out').addEventListener('click', () => zoomCenter(1 / 1.35));
-  $('#zoom-fit').addEventListener('click', () => computeFit(true));
+  // fullscreen only (map itself is fixed / fit-to-screen)
   $('#fullscreen').addEventListener('click', () => {
     if (!document.fullscreenElement) {
       if (document.documentElement.requestFullscreen) {
@@ -1150,23 +1509,16 @@
       if (p && p.catch) p.catch(() => {});
     }
   });
+  document.addEventListener('fullscreenchange', () => setTimeout(computeFit, 80));
 
-  // resize / layout change
+  // layout resize
   let resizeTimer = 0;
   function onViewportResize() {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (fitted) computeFit(false);
-      else {
-        scale = clampScale(scale);
-        applyTransform();
-      }
-    }, 100);
+    resizeTimer = setTimeout(computeFit, 60);
   }
   window.addEventListener('resize', onViewportResize);
-  if (window.ResizeObserver) {
-    new ResizeObserver(() => onViewportResize()).observe(viewport);
-  }
+  if (window.ResizeObserver) new ResizeObserver(onViewportResize).observe(viewport);
 
   // ── sidebar drawer (mobile) ───────────────────────────────────────
   function openSidebar() {
@@ -1186,14 +1538,15 @@
 
   // keyboard shortcuts
   document.addEventListener('keydown', ev => {
-    if (ev.key === '/' && document.activeElement !== searchInput && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && !ev.ctrlKey && !ev.metaKey) {
+    if (ev.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !ev.ctrlKey && !ev.metaKey) {
       ev.preventDefault();
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.combo')) return;
       if (document.activeElement === searchInput) return;
-      if (tooltip.hidden === false) { hideTooltip(); return; }
-      if (selectedRoutes.size || selectedSymbols.size) clearSelection(true);
+      if (!tooltip.hidden) { hideTooltip(); return; }
+      if (selectedRoutes.size || selectedSymbols.size) resetAll({ clearSearch: false });
     }
   });
 
@@ -1203,12 +1556,12 @@
   for (const code of initial.routeCodes) if (routeByCode.has(code)) selectedRoutes.add(code);
   for (const id of initial.symbolIds) if (symbolById.has(id)) selectedSymbols.add(id);
   if (selectedRoutes.size) {
-    activeRoute = lastSelectedRoute();
-    // honour first route in hash as active
     const first = initial.routeCodes.find(c => selectedRoutes.has(c));
-    if (first) activeRoute = first;
+    activeRoute = first || lastSelectedRoute();
   }
-  computeFit(false);
+  // details remain hidden by default
+  detailOpen = false;
+  computeFit();
   updateUI();
-  setTimeout(() => { if (!interacted) mapHint.classList.add('hidden'); }, 9000);
+  setTimeout(() => { mapHint.classList.add('hidden'); }, 9000);
 })();

@@ -1,31 +1,32 @@
 # Greater Manila Area City Bus System — Route Explorer
 
-An interactive web version of the **Greater Manila Area City Bus System** map (as of December 2026). Pick routes, map symbols or a trip origin/destination and the map highlights the relevant parts while everything else fades back.
+An interactive web version of the **Greater Manila Area City Bus System** map (as of December 2026). Select routes, map symbols or a trip origin/destination and the map highlights the relevant parts while everything else fades back.
 
 ## Features
 
-- **Route slicer for every legend entry** — all 40 routes with their original colour badges, names and "via" descriptions.
-- **Highlight selected routes** — selected routes stay in full colour with a glow/outline; the rest of the map fades. Multiple routes can be selected at once.
-- **Highlight places along a route** — when a route is selected, the names of stops/places along it are highlighted in yellow right on the map.
-- **Clickable routes on the map** — hover a route line to see its name, click it to highlight it and open its details.
-- **Route detail panel** — selecting a route opens a panel on the right with:
-  - the actual route shape at the top (the isolated route cutout),
-  - an ordered list of station names along the route below,
-  - a **Show on map** button that zooms to the route, and clickable stops that jump to each stop.
-- **No highlight option** — the "No highlight · Show the full original map" option (active by default) shows the untouched original map with no highlights.
-- **Symbols slicer** — eight extra layers that can be highlighted independently or together with routes:
-  - Origin / Destination circles
-  - Bus stops (stop markers)
-  - Connecting stops (badge/interchange boxes)
-  - LRT-1, LRT-2, MRT-3 station icons
-  - Airport icons
-  - Pasig River Ferry terminals
-- **Plan a trip (From → To)** — choose an origin and destination from the dropdowns. The explorer automatically highlights the best route(s) and lists optional itineraries (direct or with transfers); click any optional itinerary to preview/highlight it. Transfers are shown as "via [stop]".
-- **Search** — filter routes and symbols by code, destination, "via" street or symbol name (accent-insensitive, so `dasmarinas` matches `DASMARIÑAS`).
-- **Select all / Clear / Reset**, keyboard shortcuts (`/` focuses search, `Esc` clears highlights), shareable URL hash (`#routes=7,65&symbols=bus_stops,ferry`).
-- **Pan & zoom** — drag, wheel/pinch zoom, double-click zoom, zoom buttons, fit-to-screen and fullscreen.
-- **Responsive** — sidebar becomes a drawer on mobile and the route detail panel becomes a slide-over on small screens.
-- **Runs from disk** — no build step or server required to view; open `index.html` directly.
+- **Fixed, fit-to-screen map** — the map is not draggable; it always fits the available area and automatically re-fits when the route details panel is shown/hidden or the window is resized.
+- **Route slicer for every legend entry** — all 40 routes with original colour badges, names and "via" descriptions.
+- **Highlight selected routes** — selected routes stay full colour with a glow/outline; everything else fades. Multiple routes can be selected at once.
+- **Clickable routes on the map** — hover a route line to see its name; click to highlight it and click the same route again to deselect it.
+- **Place labels as interactive callouts** — selected routes show their stop/place names as bold, slightly larger callouts (no highlight by default) for easy reading. Clicking a callout highlights that stop, opens its details and scrolls to it in the station list. Clicking a stop in the details panel highlights its callout on the map in yellow.
+- **Route detail panel (hidden by default)** — toggle it with the **Details / Hide** arrow on the right edge of the map. It shows:
+  - the actual route shape at the top (isolated route cutout),
+  - an ordered list of stations along the route below,
+  - **transfer badges** at stops served by other routes, coloured by each route's colour,
+  - stop dots and panel accents coloured by the active route.
+- **No highlight option** — "No highlight · Show the full original map" (active by default) clears every highlight, planner result and details panel, restoring the untouched full map.
+- **Select all / Deselect all / Clear** — select or deselect all currently filtered routes and symbols; **Clear** also resets the search filter, planner and all highlights. Disabled states update automatically.
+- **Symbols slicer** — eight independently highlightable layers: Origin/Destination circles, Bus stops, Connecting stops (interchange boxes), LRT-1, LRT-2, MRT-3, Airport icons and Pasig River Ferry terminals.
+- **Plan a trip (From → To)** — searchable From and To comboboxes:
+  - pressing the field or its search icon opens a list grouped by route (coloured route header + stops in route order),
+  - typing filters directly, with matching stops first and route-name matches after,
+  - the best route is highlighted automatically and both **Best route** and **Optional routes** are clickable to switch the map highlight,
+  - transfers are shown as "via [stop]".
+- **Reset** — the planner's Reset resets From/To, planner results, highlights and route details.
+- **Search** — filter routes and symbols by code, destination, "via" street or symbol name (accent-insensitive), with a working clear (×) button in the search box.
+- **Shareable URL hash** — `#routes=7,65&symbols=bus_stops,ferry`.
+- **Responsive** — sidebar and route details become slide-over drawers on mobile.
+- **Runs from disk** — no build step or server needed to view; open `index.html` directly.
 
 ## View locally
 
@@ -40,14 +41,13 @@ python -m http.server 8765
 
 ```
 index.html              Page shell + accessible controls
-styles.css              Layout, sidebar, planner, detail panel, responsive styles
-app.js                  Selection, search, symbols, trip planner, map interaction
+styles.css              Layout, sidebar, planner, callouts, detail panel, responsive styles
+app.js                  Selection, search, symbols, callouts, trip planner, route details
 assets/
   map.webp              Base map, 5469 × 7985 (half of the 10938 × 15969 source)
   route-index.png       Compact route-ID index used for click/hover hit-testing
   routes.json / .js     Route metadata (names, colours, cutout positions)
   routes/<code>.webp    Transparent route highlight cutouts with baked outline/glow
-  labels/<code>.webp    Yellow place-name highlight cutouts for each route
   symbols.json / .js    Symbol metadata
   symbols/<id>.webp     Symbol highlight cutouts (8 symbols)
   route-stops.json / .js  Ordered stop names per route + canonical stop index
@@ -62,7 +62,6 @@ tools/
   build_stops_draft.py  Associates labels with routes via stop markers/proximity
   order_stops.py        Orders each route's stops along the route shape
   build_route_data.py   Applies manual clean-up and writes route-stops data
-  build_label_cuts.py   Builds the yellow place-name highlight cutouts
 ```
 
 ## Notes on the data
@@ -72,12 +71,8 @@ tools/
 - **55 (Lancaster – PITX)** is black; it is isolated from text/outlines with morphology inside its corridor.
 - **31 (Trece Martires – PITX)** and **TA (Trece Martires – One Ayala)** share the same pink line. Route 31 covers the shared southern section up to PITX; TA covers the full route to One Ayala.
 - Route **2** and route **65** use two shades in different sections; both are included.
-- **Station names** are read from the map labels with OCR and then cleaned/ordered automatically, with manual corrections for the routes where needed. Some minor omissions or merged names are possible — the map itself notes that not all stops are included. The trip planner is built on these mapped stops and route sequences; it is a guide, not an official routing engine.
-- **Symbol detections**:
-  - Bus stops = white capsule stop markers (96 markers).
-  - Connecting stops = outlined route-badge/interchange boxes.
-  - Origin/destination = numbered terminal circles.
-  - LRT-1 / LRT-2 / MRT-3 / Airport / Ferry icons are detected by their fill colours (including their watermark-blended shades) or logo colours.
+- **Station names** are read from map labels with OCR, then cleaned and ordered automatically, with manual corrections for routes where needed. Minor omissions or merged names are possible — the original map notes that not all stops are included. The trip planner is built from these mapped stops and route sequences; it is a guide, not an official routing engine.
+- **Map callouts** are generated from route-stop coordinates in `assets/route-stops.js`, positioned in screen space with collision avoidance so labels stay readable at fit-to-screen scale.
 
 ## Regenerating the assets
 
@@ -92,7 +87,6 @@ python tools/ocr_merge_halfonly.py
 python tools/build_stops_draft.py
 python tools/order_stops.py
 python tools/build_route_data.py
-python tools/build_label_cuts.py
 ```
 
 `build_assets.py` reads `source/FINAL_METRO MANILA BUS MAP.png`. The OCR scripts expect the OCR JSON outputs described in the script headers / temporary folder used during extraction.
