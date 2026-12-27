@@ -5,14 +5,29 @@
   const DATA = window.MAP_DATA;
   const SYMBOLS = window.SYMBOLS_DATA || [];
   const ROUTE_STOPS = window.ROUTE_STOPS || { routes: {}, stops: [], labels: {} };
+  const RAIL_DATA = window.RAIL_DATA || { lines: [], routes: {} };
   if (!DATA) { console.error('MAP_DATA missing'); return; }
 
   const routes = DATA.routes;
+  const railLines = RAIL_DATA.lines || [];
+  const railRoutes = Object.values(RAIL_DATA.routes || {});
+  const allRoutes = routes.concat(railRoutes);
   const W = DATA.map.width;
   const H = DATA.map.height;
-  const routeByCode = new Map(routes.map(r => [r.code, r]));
+  const routeByCode = new Map(allRoutes.map(r => [r.code, r]));
   const routeCodeByIndex = new Map(routes.map((r, i) => [i + 1, r.code]));
   const symbolById = new Map(SYMBOLS.map(s => [s.id, s]));
+  const ALL_ROUTE_STOPS = Object.assign({}, ROUTE_STOPS.routes || {});
+  for (const rr of railRoutes) ALL_ROUTE_STOPS[rr.code] = rr.stops || [];
+  const maxRouteStops = code => ALL_ROUTE_STOPS[code] || [];
+  const routeBadgeText = r => (r && (r.badge || r.code)) || '';
+  function routeDisplayName(code) {
+    const r = routeByCode.get(code);
+    if (!r) return code;
+    return r.mode === 'rail' ? routeBadgeText(r) : `Route ${routeBadgeText(r)}`;
+  }
+  const railLinesById = new Map(railLines.map(l => [l.id, l]));
+  const railRowByCode = new Map();
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -94,6 +109,21 @@
   const zoomInBtn = $('#zoom-in');
   const zoomOutBtn = $('#zoom-out');
   const zoomFitBtn = $('#zoom-fit');
+  const railRowsEl = $('#rail-rows');
+  const railCountLabel = $('#rail-count-label');
+  const railLayer = $('#rail-layer');
+  const modeBusBtn = $('#mode-bus');
+  const modeRailBtn = $('#mode-rail');
+  const railMapOpenBtn = $('#rail-map-open');
+  const railMapOpenSidebar = $('#rail-map-open-sidebar');
+  const railMapModal = $('#rail-map-modal');
+  const railMapClose = $('#rail-map-close');
+  const railMapStage = $('#rail-map-stage');
+  const railMapImg = $('#rail-map-img');
+  const railMapZoomIn = $('#rail-map-zoom-in');
+  const railMapZoomOut = $('#rail-map-zoom-out');
+  const railMapZoomFit = $('#rail-map-zoom-fit');
+  const railMapZoomLabel = $('#rail-map-zoom-label');
   const popout = $('#map-popout');
   const popoutCard = $('.popout-card');
   const popoutBadge = $('#popout-badge');
@@ -115,7 +145,9 @@
   baseMap.height = H;
   baseMap.src = DATA.map.file;
   $('#route-total').textContent = routes.length;
+  $('#rail-total').textContent = railRoutes.length;
   routeCountLabel.textContent = routes.length;
+  railCountLabel.textContent = railRoutes.length;
   symbolCountLabel.textContent = SYMBOLS.length;
 
   // ── state ─────────────────────────────────────────────────────────
@@ -127,7 +159,11 @@
   const rowsByCode = new Map();
   const symbolRowsById = new Map();
   const visibleRoutes = new Set(routes.map(r => r.code));
+  const visibleRailRoutes = new Set(railRoutes.map(r => r.code));
   const visibleSymbols = new Set(SYMBOLS.map(s => s.id));
+  let plannerIncludeTrains = true;
+  let railMapZoom = 1;
+  let railSvgGroups = new Map();
   const routeOverlays = new Map();
   const symbolOverlays = new Map();
   const usedOverlayEls = [];
@@ -206,6 +242,60 @@
     routeFrag.appendChild(row);
   }
   routeRowsEl.appendChild(routeFrag);
+
+  // ── build rail line list ─────────────────────────────────────────
+  const railFrag = document.createDocumentFragment();
+  for (const r of railRoutes) {
+    const row = document.createElement('div');
+    row.className = 'route-row rail-row';
+    row.dataset.code = r.code;
+    row.dataset.rail = 'true';
+    row.tabIndex = 0;
+    row.setAttribute('role', 'checkbox');
+    row.setAttribute('aria-checked', 'false');
+    row.style.setProperty('--row-color', r.color);
+    row.style.setProperty('--check-color', contrastText(r.color));
+
+    const badge = document.createElement('span');
+    badge.className = 'route-badge';
+    badge.textContent = routeBadgeText(r);
+    badge.style.background = r.color;
+    badge.style.color = contrastText(r.color);
+
+    const text = document.createElement('span');
+    text.className = 'route-text';
+    const name = document.createElement('span');
+    name.className = 'route-name';
+    name.textContent = r.name;
+    text.appendChild(name);
+    if (r.via) {
+      const via = document.createElement('span');
+      via.className = 'route-via';
+      via.textContent = r.via;
+      text.appendChild(via);
+    }
+
+    const hint = document.createElement('span');
+    hint.className = 'route-detail-hint';
+    hint.textContent = 'Details';
+
+    const check = document.createElement('span');
+    check.className = 'route-check';
+    check.setAttribute('aria-hidden', 'true');
+    check.textContent = '✓';
+
+    row.append(badge, text, hint, check);
+    row.addEventListener('click', () => handleRouteRowClick(r.code));
+    row.addEventListener('keydown', ev => {
+      if (ev.key === ' ' || ev.key === 'Enter') {
+        ev.preventDefault();
+        handleRouteRowClick(r.code);
+      }
+    });
+    railRowByCode.set(r.code, row);
+    railFrag.appendChild(row);
+  }
+  railRowsEl.appendChild(railFrag);
 
   // ── build symbol list ─────────────────────────────────────────────
   const SYMBOL_UI = {
@@ -338,7 +428,7 @@
   function ensureRouteOverlay(code) {
     if (routeOverlays.has(code)) return routeOverlays.get(code);
     const r = routeByCode.get(code);
-    if (!r) return null;
+    if (!r || r.mode === 'rail') return null;
     const img = document.createElement('img');
     img.className = 'route-overlay';
     img.alt = '';
@@ -390,7 +480,7 @@
     const set = new Set();
     if (!activeItinerary) return set;
     for (const leg of activeItinerary.legs || []) {
-      const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[leg.route]) || [];
+      const stops = maxRouteStops(leg.route);
       const lo = Math.min(leg.fromIndex, leg.toIndex);
       const hi = Math.max(leg.fromIndex, leg.toIndex);
       for (let i = lo; i <= hi && i < stops.length; i++) set.add(normKey(stops[i].name));
@@ -406,7 +496,7 @@
 
   function buildUsedLegOverlay(leg) {
     const r = routeByCode.get(leg.route);
-    if (!r) return null;
+    if (!r || r.mode === 'rail') return null;
     const img = routeOverlays.get(leg.route);
     if (!img || !img.complete || !img.naturalWidth) return null;
     const pd = window.ROUTE_PATHS && window.ROUTE_PATHS[leg.route];
@@ -467,14 +557,131 @@
     if (!activeItinerary) return;
     let ready = true;
     for (const leg of activeItinerary.legs || []) {
+      const r = routeByCode.get(leg.route);
+      if (r && r.mode === 'rail') continue;
       const cv = buildUsedLegOverlay(leg);
       if (!cv) { ready = false; break; }
     }
     if (ready) usedOverlaySignature = sig;
   }
 
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  let railUsedGroup = null;
+  function railPolylinePoints(stops) {
+    return stops.map(s => `${s.cx},${s.cy}`).join(' ');
+  }
+  function buildRailSvg() {
+    if (!railLayer) return;
+    railSvgGroups = new Map();
+    railLayer.textContent = '';
+    for (const r of allRoutes) {
+      if (r.mode !== 'rail') continue;
+      const stops = maxRouteStops(r.code);
+      if (!stops.length) continue;
+      const g = document.createElementNS(SVG_NS, 'g');
+      g.setAttribute('class', 'rail-group');
+      g.dataset.code = r.code;
+      const title = document.createElementNS(SVG_NS, 'title');
+      title.textContent = `${routeBadgeText(r)} · ${r.name}`;
+      g.appendChild(title);
+      // Split into operational / future runs based on station future flags.
+      const runs = [];
+      let cur = [stops[0]];
+      let curFuture = false;
+      for (let i = 0; i < stops.length - 1; i++) {
+        const segFuture = !!(stops[i].future || stops[i + 1].future);
+        if (i === 0) {
+          curFuture = segFuture;
+        } else if (segFuture !== curFuture) {
+          runs.push({ future: curFuture, pts: cur.slice() });
+          cur = [cur[cur.length - 1]];
+          curFuture = segFuture;
+        }
+        cur.push(stops[i + 1]);
+      }
+      runs.push({ future: curFuture, pts: cur });
+      for (const run of runs) {
+        if (run.pts.length < 2) continue;
+        const pts = railPolylinePoints(run.pts);
+        const halo = document.createElementNS(SVG_NS, 'polyline');
+        halo.setAttribute('points', pts);
+        halo.setAttribute('class', 'rail-halo');
+        halo.setAttribute('stroke', r.color);
+        halo.setAttribute('stroke-width', '42');
+        g.appendChild(halo);
+        const core = document.createElementNS(SVG_NS, 'polyline');
+        core.setAttribute('points', pts);
+        core.setAttribute('class', 'rail-seg' + (run.future ? ' future' : ''));
+        core.setAttribute('stroke', r.color);
+        core.setAttribute('stroke-width', '14');
+        if (run.future) core.setAttribute('stroke-dasharray', '30 20');
+        g.appendChild(core);
+      }
+      for (const st of stops) {
+        const dot = document.createElementNS(SVG_NS, 'circle');
+        dot.setAttribute('cx', st.cx);
+        dot.setAttribute('cy', st.cy);
+        dot.setAttribute('r', '10');
+        dot.setAttribute('stroke', r.color);
+        dot.setAttribute('class', 'rail-station-dot');
+        g.appendChild(dot);
+      }
+      const hit = document.createElementNS(SVG_NS, 'polyline');
+      hit.setAttribute('points', railPolylinePoints(stops));
+      hit.setAttribute('class', 'rail-hit');
+      hit.addEventListener('click', ev => {
+        ev.stopPropagation();
+        handleMapRouteClick(r.code);
+      });
+      g.appendChild(hit);
+      railSvgGroups.set(r.code, g);
+      railLayer.appendChild(g);
+    }
+    railUsedGroup = document.createElementNS(SVG_NS, 'g');
+    railUsedGroup.setAttribute('class', 'rail-used-group');
+    railLayer.appendChild(railUsedGroup);
+  }
+  function renderRailSvg() {
+    if (!railLayer) return;
+    const primary = primaryRouteSet();
+    for (const [code, g] of railSvgGroups) {
+      const selected = selectedRoutes.has(code);
+      const context = !!(selected && activeItinerary);
+      g.classList.toggle('selected', selected);
+      g.classList.toggle('context', context && !tripMapPickField);
+      g.classList.toggle('picking', !!tripMapPickField && selected);
+    }
+    if (!railUsedGroup) return;
+    railUsedGroup.textContent = '';
+    if (!activeItinerary) return;
+    for (const leg of activeItinerary.legs || []) {
+      const r = routeByCode.get(leg.route);
+      if (!r || r.mode !== 'rail') continue;
+      const stops = maxRouteStops(leg.route);
+      const lo = Math.min(leg.fromIndex, leg.toIndex), hi = Math.max(leg.fromIndex, leg.toIndex);
+      const seg = stops.slice(lo, hi + 1);
+      if (seg.length < 2) continue;
+      const pts = railPolylinePoints(seg);
+      const halo = document.createElementNS(SVG_NS, 'polyline');
+      halo.setAttribute('points', pts);
+      halo.setAttribute('class', 'rail-used-halo');
+      halo.setAttribute('stroke', r.color);
+      halo.setAttribute('stroke-width', '48');
+      const core = document.createElementNS(SVG_NS, 'polyline');
+      core.setAttribute('points', pts);
+      core.setAttribute('class', 'rail-used');
+      core.setAttribute('stroke', r.color);
+      core.setAttribute('stroke-width', '25');
+      railUsedGroup.append(halo, core);
+    }
+  }
+
   function syncOverlays() {
-    for (const code of selectedRoutes) ensureRouteOverlay(code);
+    for (const code of selectedRoutes) {
+      const r = routeByCode.get(code);
+      if (r && r.mode === 'rail') continue;
+      ensureRouteOverlay(code);
+    }
     for (const id of selectedSymbols) {
       const sym = symbolById.get(id);
       if (sym) ensureSymbolOverlay(sym);
@@ -490,6 +697,7 @@
       if (selectedSymbols.has(id) && img.complete && img.naturalWidth) img.classList.add('loaded');
       else if (!selectedSymbols.has(id)) img.classList.remove('loaded');
     }
+    renderRailSvg();
     syncUsedRouteOverlays();
   }
 
@@ -646,7 +854,7 @@
 
   function lastSelectedRoute() {
     let last = null;
-    for (const r of routes) if (selectedRoutes.has(r.code)) last = r.code;
+    for (const r of allRoutes) if (selectedRoutes.has(r.code)) last = r.code;
     return last;
   }
 
@@ -686,6 +894,9 @@
     for (const code of visibleRoutes) {
       if (!selectedRoutes.has(code)) selectedRoutes.add(code);
     }
+    for (const code of visibleRailRoutes) {
+      if (!selectedRoutes.has(code)) selectedRoutes.add(code);
+    }
     for (const id of visibleSymbols) selectedSymbols.add(id);
     if (activeRoute && !selectedRoutes.has(activeRoute)) activeRoute = lastSelectedRoute();
     if (!activeRoute) activeRoute = lastSelectedRoute();
@@ -697,6 +908,7 @@
 
   function deselectVisible() {
     for (const code of visibleRoutes) selectedRoutes.delete(code);
+    for (const code of visibleRailRoutes) selectedRoutes.delete(code);
     for (const id of visibleSymbols) selectedSymbols.delete(id);
     if (activeRoute && !selectedRoutes.has(activeRoute)) activeRoute = lastSelectedRoute();
     if (!activeRoute) { detailOpen = false; }
@@ -739,7 +951,7 @@
   function writeHash() {
     try {
       const parts = [];
-      if (selectedRoutes.size) parts.push('routes=' + routes.filter(r => selectedRoutes.has(r.code)).map(r => encodeURIComponent(r.code)).join(','));
+      if (selectedRoutes.size) parts.push('routes=' + allRoutes.filter(r => selectedRoutes.has(r.code)).map(r => encodeURIComponent(r.code)).join(','));
       if (selectedSymbols.size) parts.push('symbols=' + SYMBOLS.filter(s => selectedSymbols.has(s.id)).map(s => encodeURIComponent(s.id)).join(','));
       history.replaceState(null, '', location.pathname + location.search + (parts.length ? '#' + parts.join('&') : ''));
     } catch (_) { /* file:// */ }
@@ -752,9 +964,9 @@
 
   function buildCalloutData() {
     const map = new Map();
-    for (const r of routes) {
+    for (const r of allRoutes) {
       if (!selectedRoutes.has(r.code)) continue;
-      const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
+      const stops = maxRouteStops(r.code);
       for (const s of stops) {
         const k = stopKey(s);
         let entry = map.get(k);
@@ -1050,6 +1262,18 @@
     }
   }
 
+  function railRouteSvgDataUri(r) {
+    const stops = maxRouteStops(r.code);
+    const color = r.color || '#320090';
+    const pts = stops.map(s => `${s.cx},${s.cy}`).join(' ');
+    const dots = stops.map(s => `<circle cx="${s.cx}" cy="${s.cy}" r="15" fill="#fff" stroke="${color}" stroke-width="11"/>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${r.w}" height="${r.h}" viewBox="${r.x} ${r.y} ${r.w} ${r.h}">`
+      + `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>`
+      + `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`
+      + dots + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
   function openPopout(code, stop) {
     const r = routeByCode.get(code);
     if (!r || !stop) return;
@@ -1061,20 +1285,20 @@
     popState.drag = null;
     popout.hidden = false;
     popoutCard.style.setProperty('--popout-color', r.color);
-    popoutBadge.textContent = code;
+    popoutBadge.textContent = routeBadgeText(r);
     popoutBadge.style.background = r.color;
     popoutBadge.style.color = contrastText(r.color);
     popoutRouteName.textContent = r.name;
     popoutStationName.textContent = `Station · ${stop.name}`;
     if (popoutBase.getAttribute('src') !== DATA.map.file) popoutBase.src = DATA.map.file;
-    popoutRoute.src = r.file;
+    popoutRoute.src = r.mode === 'rail' ? railRouteSvgDataUri(r) : r.file;
     popoutRoute.style.left = r.x + 'px';
     popoutRoute.style.top = r.y + 'px';
     popoutRoute.style.width = r.w + 'px';
     popoutRoute.style.height = r.h + 'px';
     popoutLabels.textContent = '';
     popState.labels = [];
-    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[code]) || [];
+    const stops = maxRouteStops(code);
     const selKey = stopKey(stop);
     // ring marker
     const ring = document.createElement('span');
@@ -1115,7 +1339,7 @@
   }
 
   function handleTransferRouteClick(code, stopName) {
-    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[code]) || [];
+    const stops = maxRouteStops(code);
     const newStop = stops.find(s => normKey(s.name) === normKey(stopName));
     if (!newStop) return;
     selectedRoutes.add(code);
@@ -1172,10 +1396,10 @@
       detailBadge.style.background = '#320090';
       detailBadge.style.color = '#ffffff';
       detailName.textContent = `${originName} → ${destName}`;
-      detailVia.textContent = legs.map(l => `Route ${l.route}`).join(' → ');
+      detailVia.textContent = legs.map(l => routeDisplayName(l.route)).join(' → ');
     } else {
       detail.style.setProperty('--detail-color', r.color);
-      detailBadge.textContent = r.code;
+      detailBadge.textContent = routeBadgeText(r);
       detailBadge.style.background = r.color;
       detailBadge.style.color = contrastText(r.color);
       detailName.textContent = r.name;
@@ -1199,7 +1423,7 @@
     let entries = [];
     if (itineraryMode) {
       for (const leg of legs) {
-        const arr = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[leg.route]) || [];
+        const arr = maxRouteStops(leg.route);
         if (!arr.length) continue;
         const lo = Math.min(leg.fromIndex, leg.toIndex);
         const hi = Math.max(leg.fromIndex, leg.toIndex);
@@ -1216,7 +1440,7 @@
         });
       }
     } else {
-      const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
+      const stops = maxRouteStops(activeRoute);
       entries = stops.map((s, idx) => ({ s, idx, routeCode: activeRoute, routeColor: r.color, transferTo: [] }));
     }
     let orderedEntries = entries;
@@ -1261,10 +1485,10 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'transfer-badge';
-        b.textContent = rr.code;
+        b.textContent = routeBadgeText(rr);
         b.style.background = rr.color;
         b.style.color = contrastText(rr.color);
-        b.title = `Route ${rr.code} — ${rr.name}. Open zoomed map at ${s.name}`;
+        b.title = `${rr.mode === 'rail' ? '' : 'Route '}${routeBadgeText(rr)} — ${rr.name}. Open zoomed map at ${s.name}`;
         b.addEventListener('click', ev => {
           ev.stopPropagation();
           handleTransferRouteClick(rr.code, s.name);
@@ -1290,7 +1514,7 @@
         const other = [];
         const idx = stopRoutesIndex.get(normKey(s.name));
         if (idx) {
-          for (const rr of routes) {
+          for (const rr of allRoutes) {
             if (rr.code !== activeRoute && idx.has(rr.code)) other.push(rr);
           }
         }
@@ -1356,8 +1580,8 @@
   const routeKeysByCode = new Map();
   const stopRoutesIndex = new Map();
   (function buildPlannerGraph() {
-    for (const r of routes) {
-      const list = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
+    for (const r of allRoutes) {
+      const list = maxRouteStops(r.code);
       const keys = [];
       for (const s of list) {
         const k = normKey(s.name);
@@ -1372,8 +1596,8 @@
   })();
 
   const stopNamesSorted = Array.from(new Set(Array.from(stopByKey.values()))).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-  const groupedStops = routes.map(r => {
-    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
+  const groupedStops = allRoutes.map(r => {
+    const stops = maxRouteStops(r.code);
     const seen = new Set();
     const names = [];
     for (const s of stops) {
@@ -1382,14 +1606,14 @@
       seen.add(k);
       names.push(stopByKey.get(k) || s.name);
     }
-    return { code: r.code, name: r.name, color: r.color, stops: names };
+    return { code: r.code, name: r.name, color: r.color, mode: r.mode || 'bus', stops: names };
   }).filter(g => g.stops.length);
 
   function miniCodeSpan(code) {
     const r = routeByCode.get(code);
     const sp = document.createElement('span');
     sp.className = 'mini-code';
-    sp.textContent = code;
+    sp.textContent = routeBadgeText(r) || code;
     if (r) {
       sp.style.background = r.color;
       sp.style.color = contrastText(r.color);
@@ -1415,7 +1639,8 @@
       const totalStops = legs.reduce((a, l) => a + l.stops, 0);
       candidates.push({ legs, totalStops });
     };
-    const routesFrom = Array.from(stopRoutesIndex.get(fromKey) || []);
+    const allowedRoute = code => plannerIncludeTrains || (routeByCode.get(code)?.mode !== 'rail');
+    const routesFrom = Array.from(stopRoutesIndex.get(fromKey) || []).filter(allowedRoute);
     for (const r of routesFrom) {
       const leg = legInfo(r, fromKey, toKey);
       if (leg) add([leg]);
@@ -1427,7 +1652,7 @@
         const r2s = stopRoutesIndex.get(s);
         if (!r2s) continue;
         for (const r2 of r2s) {
-          if (r2 === r1 || !routeKeysByCode.has(r2)) continue;
+          if (r2 === r1 || !routeKeysByCode.has(r2) || !allowedRoute(r2)) continue;
           const leg2 = legInfo(r2, s, toKey);
           if (!leg2) continue;
           const leg1 = legInfo(r1, fromKey, s);
@@ -1447,14 +1672,14 @@
           const r2s = stopRoutesIndex.get(s1);
           if (!r2s) continue;
           for (const r2 of r2s) {
-            if (r2 === r1) continue;
+            if (r2 === r1 || !allowedRoute(r2)) continue;
             const keys2 = routeKeysByCode.get(r2) || [];
             for (const s2 of keys2) {
               if (s2 === s1 || s2 === fromKey || s2 === toKey) continue;
               const r3s = stopRoutesIndex.get(s2);
               if (!r3s) continue;
               for (const r3 of r3s) {
-                if (r3 === r2 || r3 === r1) continue;
+                if (r3 === r2 || r3 === r1 || !allowedRoute(r3)) continue;
                 const leg3 = legInfo(r3, s2, toKey);
                 if (!leg3) continue;
                 const leg1 = legInfo(r1, fromKey, s1); if (!leg1) continue;
@@ -1601,7 +1826,8 @@
         dot.className = 'dot';
         dot.style.background = g.color;
         const txt = document.createElement('span');
-        txt.textContent = `Route ${g.code} · ${g.name}`;
+        const gRoute = routeByCode.get(g.code);
+        txt.textContent = g.mode === 'rail' ? `${routeBadgeText(gRoute)} · ${g.name}` : `Route ${g.code} · ${g.name}`;
         left.append(dot, txt);
         const right = document.createElement('span');
         right.className = 'cgt-right';
@@ -1643,7 +1869,7 @@
       return;
     }
     // search mode: flat unique stops (name match or route match)
-    const matchedRoutes = new Set(routes.filter(r => tokens.every(t => normSearch(`${r.code} ${r.name} ${r.via || ''}`).includes(t))).map(r => r.code));
+    const matchedRoutes = new Set(allRoutes.filter(r => tokens.every(t => normSearch(`${r.code} ${r.badge || ''} ${r.name} ${r.via || ''}`).includes(t))).map(r => r.code));
     const direct = [], viaRoute = [];
     for (const nm of stopNamesSorted) {
       if (tokens.every(t => normSearch(nm).includes(t))) { direct.push(nm); continue; }
@@ -1671,7 +1897,7 @@
       right.className = 'opt-routes';
       const idx = stopRoutesIndex.get(normKey(nm));
       if (idx) {
-        for (const r of routes) if (idx.has(r.code)) right.appendChild(miniCodeSpan(r.code));
+        for (const r of allRoutes) if (idx.has(r.code)) right.appendChild(miniCodeSpan(r.code));
       }
       b.append(left, right);
       b.addEventListener('click', () => selectTripStop(which, nm));
@@ -1934,7 +2160,7 @@
     dot.className = 'dot';
     dot.style.background = r ? r.color : '#888';
     const txt = document.createElement('span');
-    txt.textContent = code;
+    txt.textContent = routeBadgeText(r) || code;
     span.append(dot, txt);
     return span;
   }
@@ -2039,8 +2265,50 @@
     searchClear.hidden = !searchInput.value;
   });
 
+  function setPlannerMode(includeTrains) {
+    plannerIncludeTrains = !!includeTrains;
+    modeRailBtn.classList.toggle('active', plannerIncludeTrains);
+    modeBusBtn.classList.toggle('active', !plannerIncludeTrains);
+    modeRailBtn.setAttribute('aria-pressed', plannerIncludeTrains ? 'true' : 'false');
+    modeBusBtn.setAttribute('aria-pressed', plannerIncludeTrains ? 'false' : 'true');
+    if (tripFrom && tripTo) renderPlannerResult();
+  }
+  modeBusBtn.addEventListener('click', () => setPlannerMode(false));
+  modeRailBtn.addEventListener('click', () => setPlannerMode(true));
+
+  // ── rail map reference modal ─────────────────────────────────────
+  function setRailMapZoom(z) {
+    railMapZoom = Math.max(1, Math.min(4, z));
+    railMapImg.style.width = (railMapZoom * 100) + '%';
+    railMapZoomLabel.textContent = Math.round(railMapZoom * 100) + '%';
+  }
+  function openRailMapModal() {
+    if (!railMapModal) return;
+    railMapModal.hidden = false;
+    setRailMapZoom(1);
+    requestAnimationFrame(() => {
+      if (railMapStage) { railMapStage.scrollTop = 0; railMapStage.scrollLeft = 0; }
+      if (railMapClose) railMapClose.focus({ preventScroll: true });
+    });
+  }
+  function closeRailMapModal() {
+    if (!railMapModal || railMapModal.hidden) return;
+    railMapModal.hidden = true;
+  }
+  if (railMapOpenBtn) railMapOpenBtn.addEventListener('click', openRailMapModal);
+  if (railMapOpenSidebar) railMapOpenSidebar.addEventListener('click', openRailMapModal);
+  if (railMapClose) railMapClose.addEventListener('click', closeRailMapModal);
+  if (railMapModal) {
+    railMapModal.addEventListener('click', ev => {
+      if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-rail-close')) closeRailMapModal();
+    });
+  }
+  if (railMapZoomIn) railMapZoomIn.addEventListener('click', () => setRailMapZoom(railMapZoom * 1.5));
+  if (railMapZoomOut) railMapZoomOut.addEventListener('click', () => setRailMapZoom(railMapZoom / 1.5));
+  if (railMapZoomFit) railMapZoomFit.addEventListener('click', () => setRailMapZoom(1));
+
   // ── search + quick actions ────────────────────────────────────────
-  const routeSearchIndex = routes.map(r => ({ code: r.code, text: normSearch(`${r.code} ${r.name} ${r.via || ''}`) }));
+  const routeSearchIndex = allRoutes.map(r => ({ code: r.code, mode: r.mode || 'bus', text: normSearch(`${r.code} ${r.badge || ''} ${r.name} ${r.via || ''}`) }));
   const symbolSearchIndex = SYMBOLS.map(s => {
     const ui = SYMBOL_UI[s.id] || { sub: '' };
     return { id: s.id, text: normSearch(`${s.name} ${ui.sub}`) };
@@ -2048,20 +2316,25 @@
   function applySearchFilter() {
     const q = normSearch(searchInput.value).trim();
     const tokens = q ? q.split(/\s+/) : [];
-    visibleRoutes.clear(); visibleSymbols.clear();
+    visibleRoutes.clear(); visibleRailRoutes.clear(); visibleSymbols.clear();
     for (const item of routeSearchIndex) {
       const ok = tokens.length === 0 || tokens.every(t => item.text.includes(t));
-      rowsByCode.get(item.code).hidden = !ok;
-      if (ok) visibleRoutes.add(item.code);
+      const row = item.mode === 'rail' ? railRowByCode.get(item.code) : rowsByCode.get(item.code);
+      if (row) row.hidden = !ok;
+      if (ok) {
+        if (item.mode === 'rail') visibleRailRoutes.add(item.code);
+        else visibleRoutes.add(item.code);
+      }
     }
     for (const item of symbolSearchIndex) {
       const ok = tokens.length === 0 || tokens.every(t => item.text.includes(t));
       symbolRowsById.get(item.id).hidden = !ok;
       if (ok) visibleSymbols.add(item.id);
     }
-    noResults.hidden = !(visibleRoutes.size === 0 && visibleSymbols.size === 0);
-    noResults.textContent = 'No routes or symbols match your search.';
+    noResults.hidden = !(visibleRoutes.size === 0 && visibleRailRoutes.size === 0 && visibleSymbols.size === 0);
+    noResults.textContent = 'No routes, rail lines or symbols match your search.';
     routeCountLabel.textContent = visibleRoutes.size === routes.length ? routes.length : `${visibleRoutes.size}/${routes.length}`;
+    railCountLabel.textContent = visibleRailRoutes.size === railRoutes.length ? railRoutes.length : `${visibleRailRoutes.size}/${railRoutes.length}`;
     symbolCountLabel.textContent = visibleSymbols.size === SYMBOLS.length ? SYMBOLS.length : `${visibleSymbols.size}/${SYMBOLS.length}`;
     searchClear.hidden = !searchInput.value;
     updateSymbolsVisibility();
@@ -2093,6 +2366,11 @@
       if (!selectedRoutes.has(code)) allSelected = false;
       else anyVisibleSelected = true;
     }
+    for (const code of visibleRailRoutes) {
+      anyVisible = true;
+      if (!selectedRoutes.has(code)) allSelected = false;
+      else anyVisibleSelected = true;
+    }
     for (const id of visibleSymbols) {
       anyVisible = true;
       if (!selectedSymbols.has(id)) allSelected = false;
@@ -2120,6 +2398,13 @@
       row.setAttribute('aria-checked', on ? 'true' : 'false');
       row.classList.toggle('dimmed', q !== '' && !visibleRoutes.has(code));
     }
+    for (const [code, row] of railRowByCode) {
+      const on = selectedRoutes.has(code);
+      row.classList.toggle('selected', on);
+      row.classList.toggle('active', activeRoute === code);
+      row.setAttribute('aria-checked', on ? 'true' : 'false');
+      row.classList.toggle('dimmed', q !== '' && !visibleRailRoutes.has(code));
+    }
     for (const [id, row] of symbolRowsById) {
       const on = selectedSymbols.has(id);
       row.classList.toggle('selected', on);
@@ -2129,32 +2414,38 @@
     overviewRow.classList.toggle('active', !hasSelection);
     overviewRow.setAttribute('aria-pressed', !hasSelection ? 'true' : 'false');
 
-    const nr = selectedRoutes.size, ns = selectedSymbols.size;
-    if (!nr && !ns) summaryText.textContent = 'All routes visible';
+    const ns = selectedSymbols.size;
+    let nrBus = 0, nrRail = 0;
+    for (const code of selectedRoutes) {
+      const r = routeByCode.get(code);
+      if (r && r.mode === 'rail') nrRail++; else nrBus++;
+    }
+    if (!nrBus && !nrRail && !ns) summaryText.textContent = 'All routes visible';
     else {
       const bits = [];
-      if (nr) bits.push(nr + (nr === 1 ? ' route' : ' routes'));
+      if (nrBus) bits.push(nrBus + (nrBus === 1 ? ' route' : ' routes'));
+      if (nrRail) bits.push(nrRail + (nrRail === 1 ? ' rail line' : ' rail lines'));
       if (ns) bits.push(ns + (ns === 1 ? ' symbol' : ' symbols'));
       summaryText.textContent = bits.join(' + ') + ' highlighted';
     }
-    if (q) summaryHint.textContent = `${visibleRoutes.size} of ${routes.length} routes shown`;
+    if (q) summaryHint.textContent = `${visibleRoutes.size}/${routes.length} bus · ${visibleRailRoutes.size}/${railRoutes.length} rail`;
     else summaryHint.textContent = hasSelection ? 'Click to toggle more' : 'Click a route to highlight it';
 
     // chips
     selectedChips.textContent = '';
-    for (const r of routes) {
+    for (const r of allRoutes) {
       if (!selectedRoutes.has(r.code)) continue;
       const chip = document.createElement('div');
       chip.className = 'chip';
       chip.style.background = r.color;
       chip.style.color = contrastText(r.color);
-      chip.title = `Route ${r.code} — ${r.name}`;
+      chip.title = `${r.mode === 'rail' ? '' : 'Route '}${routeBadgeText(r)} — ${r.name}`;
       const main = document.createElement('button');
       main.type = 'button';
       main.className = 'chip-main';
       main.title = activeRoute === r.code ? 'Active route in details' : 'Show this route in details';
       const codeSpan = document.createElement('span');
-      codeSpan.textContent = r.code;
+      codeSpan.textContent = routeBadgeText(r);
       const nameSpan = document.createElement('span');
       nameSpan.className = 'chip-name';
       nameSpan.textContent = r.name;
@@ -2263,7 +2554,7 @@
 
   // ── map hover/click (no dragging, no zooming) ────────────────────
   function isUiTarget(t) {
-    return !!(t.closest && t.closest('button, a, input, select, .map-callout, .selected-bar, .map-controls, .sidebar-toggle, .detail-panel, .detail-toggle, .planner, .combo-menu'));
+    return !!(t.closest && t.closest('button, a, input, select, .map-callout, .rail-hit, .selected-bar, .map-controls, .sidebar-toggle, .detail-panel, .detail-toggle, .planner, .combo-menu'));
   }
 
   function showTooltip(code, clientX, clientY) {
@@ -2466,6 +2757,7 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
+      if (railMapModal && !railMapModal.hidden) { closeRailMapModal(); return; }
       if (tripMapPickField) { cancelMapPick(); return; }
       if (legendModal && !legendModal.hidden) { closeLegend(); return; }
       if (!popout.hidden) { closePopout(); return; }
@@ -2488,6 +2780,7 @@
   // details hidden by default; open automatically when routes are preselected
   detailOpen = selectedRoutes.size > 0;
   updateSymbolsVisibility();
+  buildRailSvg();
   computeFit();
   updateUI();
   setTimeout(() => { mapHint.classList.add('hidden'); }, 9000);

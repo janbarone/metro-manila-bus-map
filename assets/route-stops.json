@@ -50,7 +50,7 @@
     "parent": null
    },
    {
-    "name": "SM North",
+    "name": "North EDSA / SM North",
     "cx": 2622.0,
     "cy": 3187.5,
     "box": [
@@ -328,7 +328,7 @@
     "parent": "Don Tuazon"
    },
    {
-    "name": "Junction",
+    "name": "Cainta Junction",
     "cx": 3784.0,
     "cy": 4092.0,
     "box": [
@@ -460,7 +460,7 @@
     "parent": null
    },
    {
-    "name": "Mapa",
+    "name": "V. Mapa",
     "cx": 2479.5,
     "cy": 3842.0,
     "box": [
@@ -1306,7 +1306,7 @@
     "parent": null
    },
    {
-    "name": "Elliptical",
+    "name": "Quezon Memorial Circle",
     "cx": 2983.5,
     "cy": 3286.0,
     "box": [
@@ -2956,7 +2956,7 @@
   ],
   "18": [
    {
-    "name": "SM North",
+    "name": "North EDSA / SM North",
     "cx": 2622.0,
     "cy": 3187.5,
     "box": [
@@ -3486,7 +3486,7 @@
     "parent": null
    },
    {
-    "name": "Doroteo Jose",
+    "name": "Doroteo Jose / Recto",
     "cx": 1682.5,
     "cy": 3917.0,
     "box": [
@@ -3656,7 +3656,7 @@
     "parent": null
    },
    {
-    "name": "Doroteo Jose",
+    "name": "Doroteo Jose / Recto",
     "cx": 1682.5,
     "cy": 3917.0,
     "box": [
@@ -4970,7 +4970,7 @@
   ],
   "33": [
    {
-    "name": "SM North",
+    "name": "North EDSA / SM North",
     "cx": 2622.0,
     "cy": 3187.5,
     "box": [
@@ -5530,7 +5530,7 @@
     "parent": null
    },
    {
-    "name": "Doroteo Jose",
+    "name": "Doroteo Jose / Recto",
     "cx": 1682.5,
     "cy": 3917.0,
     "box": [
@@ -6344,7 +6344,7 @@
     "parent": null
    },
    {
-    "name": "SM North",
+    "name": "North EDSA / SM North",
     "cx": 2622.0,
     "cy": 3187.5,
     "box": [
@@ -6454,7 +6454,7 @@
     "parent": "Don Tuazon"
    },
    {
-    "name": "Junction",
+    "name": "Cainta Junction",
     "cx": 3784.0,
     "cy": 4092.0,
     "box": [
@@ -7628,7 +7628,7 @@
     "parent": null
    },
    {
-    "name": "Elliptical",
+    "name": "Quezon Memorial Circle",
     "cx": 2983.5,
     "cy": 3286.0,
     "box": [
@@ -8029,6 +8029,13 @@
    ]
   },
   {
+   "name": "Cainta Junction",
+   "routes": [
+    "2",
+    "65"
+   ]
+  },
+  {
    "name": "Calzada",
    "routes": [
     "AP"
@@ -8244,7 +8251,7 @@
    ]
   },
   {
-   "name": "Doroteo Jose",
+   "name": "Doroteo Jose / Recto",
    "routes": [
     "19",
     "21",
@@ -8302,13 +8309,6 @@
    "routes": [
     "1",
     "2"
-   ]
-  },
-  {
-   "name": "Elliptical",
-   "routes": [
-    "6A",
-    "TF"
    ]
   },
   {
@@ -8543,13 +8543,6 @@
    ]
   },
   {
-   "name": "Junction",
-   "routes": [
-    "2",
-    "65"
-   ]
-  },
-  {
    "name": "Kaingin",
    "routes": [
     "1"
@@ -8762,12 +8755,6 @@
    ]
   },
   {
-   "name": "Mapa",
-   "routes": [
-    "2"
-   ]
-  },
-  {
    "name": "Marcos Alvarez",
    "routes": [
     "23",
@@ -8942,6 +8929,15 @@
    "name": "NOMO",
    "routes": [
     "32"
+   ]
+  },
+  {
+   "name": "North EDSA / SM North",
+   "routes": [
+    "1",
+    "18",
+    "33",
+    "64"
    ]
   },
   {
@@ -9151,6 +9147,13 @@
    "routes": [
     "1",
     "6A"
+   ]
+  },
+  {
+   "name": "Quezon Memorial Circle",
+   "routes": [
+    "6A",
+    "TF"
    ]
   },
   {
@@ -9396,15 +9399,6 @@
    "name": "SM Molino / SOMO",
    "routes": [
     "32"
-   ]
-  },
-  {
-   "name": "SM North",
-   "routes": [
-    "1",
-    "18",
-    "33",
-    "64"
    ]
   },
   {
@@ -9678,6 +9672,12 @@
    "routes": [
     "6",
     "7"
+   ]
+  },
+  {
+   "name": "V. Mapa",
+   "routes": [
+    "2"
    ]
   },
   {

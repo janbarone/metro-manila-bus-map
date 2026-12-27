@@ -120,7 +120,22 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
   - stale per-leg “destination” tags from the old segmented view no longer appear at intermediate transfer stops,
   - available-transfer helper rows are hidden while a trip is active.
 
-### 3.9 Search, URL hash, responsive layout
+### 3.9 Rail network integration
+
+- The supplied December 2026 rail map was analyzed and integrated as:
+  - **Interactive rail overlays on the bus map** (`assets/rail-lines.json/.js` + `#rail-layer` SVG):
+    - LRT-1, LRT-2, MRT-3, MRT-4, MRT-7, MRT-9 (main + NAIA/PITX branch), NSCR (main + Tutuban branch).
+    - Operational sections are drawn solid; under-construction/proposed lines and future extensions (LRT-1 Cavite extension, LRT-2 west/east extensions) are dashed.
+    - Station dots and line hit areas are clickable from the map; selected lines get brighter lines/glow and DOM station callouts.
+    - Shared bus/rail stations reuse the bus-map coordinates and canonical names so transfers line up and callouts merge.
+  - **Rail lines sidebar section** with selectable line rows, colored badges, operational/planned status text, and a **Rail map ↗** button.
+  - **Rail map reference modal** (also opened by the train button in the map controls): full supplied rail map photo with zoom 100–400%, scroll/pan, Fit, backdrop/Esc close.
+  - **Planner rail toggle** in the trip planner: **Buses only** vs **Include trains** (default). The toggle filters the planner graph (including best/optional routes and all legs) and recomputes an active plan immediately.
+  - **Rails in planner details/itinerary**: rail legs are shown in chips/badges with their line codes, route detail panel lists all rail stations, available-transfer badges include bus and rail routes, used rail segments are highlighted on the map SVG (with halo/100% overlay) while full rail routes stay as context at 22% opacity, and rail transfer badges open the zoomed popout rendered as an inline SVG line on the bus base map.
+  - URL hash selection now accepts rail service codes too (e.g., `#routes=6,LRT-2,MRT-7`).
+- PNR Inter-Provincial Commuter is outside the Metro Manila panel coverage and remains available in the rail map reference photo; the Metro Manila panel lines are in the interactive planner.
+
+### 3.10 Search, URL hash, responsive layout
 
 - Sidebar search filters routes and symbols by code, destination, via street, or symbol name (accent-insensitive).
 - State is reflected in the URL hash: `#routes=7,65&symbols=bus_stops,ferry`.
@@ -407,7 +422,20 @@ A full audit of all 40 routes and 290 unique mapped stops found that several pla
 | Duplicate sequence options with different transfer points could appear directly as best choices | Dedupe by route sequence, keeping lowest stop count |
 | Rebuilt stop lists no longer matched old route centerline stop indices | Regenerated `assets/route-paths.json/.js` from corrected stop order; verified monotonic `stopIdx` for every route |
 
-### 6.4 Data rebuild and validation
+### 6.4 Rail integration fixes and validation
+
+| Issue | Fix |
+|---|---|
+| Rail map is a separate landscape sheet with its own projection and multiple panels | Kept the photo as a zoomable in-app reference modal and extracted its Metro Manila rail network into structured data; overlaid rail lines are drawn on the bus-map coordinate system (shared stations use exact bus-map stop coordinates; rail-only stations use curated approximate positions) |
+| Bus/rail transfers needed to share stops without duplicating labels or creating false connections | Common interchanges use canonical names shared by bus and rail (`North EDSA / SM North`, `Cubao`, `Doroteo Jose / Recto`, `EDSA Ortigas`, `Meralco City`, `Arca South`, `Senate-DepEd`, `NAIA T3`, `PITX`, `Blumentritt (LRT)`, `Magallanes/ Mantrade`, etc.). Bus stops were renamed/canonicalized where needed (`SM North` → `North EDSA / SM North`, `Doroteo Jose` → `Doroteo Jose / Recto`, `Mapa` → `V. Mapa`, `Junction` → `Cainta Junction`, `Elliptical` → `Quezon Memorial Circle`) |
+| MRT-9 and NSCR have branches | Modeled as separate planner services with the same line badge (`MRT-9` main + `MRT-9N` NAIA/PITX branch; `NSCR` main + `NSCR-T` Tutuban branch) sharing trunk stops |
+| Rail lines/dots rendered as images would lose detail when selecting/using legs | Rendered rail network as an in-world SVG layer (`#rail-layer`) with solid/dashed operational vs future segments, station dots, click targets and used-leg highlight polylines |
+| Planner needed to ignore trains when requested | Added `plannerIncludeTrains` toggle and filtered route search/graph at every leg-generation stage (`allowedRoute`) |
+| Popout assumed every route has a raster cutout | Rail popout generates an inline SVG data URI from rail station coordinates and the route bbox |
+| Future rail stations could collide with bus stop names | Kept distinct names where physical locations differ (e.g., `Quirino (Mindanao Ave)` on MRT-7 vs bus/LRT-1 `Quirino`; `Buendia (PNR)` on NSCR vs EDSA bus/MRT-3 `Buendia`; `Biñan`/`Pacita` shared where aligned) |
+| Station data verification | Audited shared bus/rail stop names; verified all 9 rail services load in map SVG, planner toggle switches best routes (e.g. North EDSA / SM North → PITX: MRT-9 with trains vs Route 1 with buses only), mixed bus+rail plan (Fairview → Alabang: Route 6A → MRT-9), rail map modal zoom/close, rail transfer popout, map-pick on rail stations, URL hash restore |
+
+### 6.5 Data rebuild and validation
 
 After the data fixes:
 

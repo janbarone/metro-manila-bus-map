@@ -1,0 +1,1097 @@
+{
+ "lines": [
+  {
+   "id": "LRT-1",
+   "code": "LRT-1",
+   "name": "LRT Line 1",
+   "color": "#1e9e4a",
+   "status": "operational",
+   "statusLabel": "Operational · future Cavite extension",
+   "description": "Fernando Poe Jr. – Dr. Santos (future extension to Las Piñas, Zapote, Talaba, Niog)",
+   "services": [
+    "LRT-1"
+   ]
+  },
+  {
+   "id": "LRT-2",
+   "code": "LRT-2",
+   "name": "LRT Line 2",
+   "color": "#7a2f94",
+   "status": "operational",
+   "statusLabel": "Operational · future west/east extension",
+   "description": "Recto – Antipolo (future extension to Pier 4 and Cogeo)",
+   "services": [
+    "LRT-2"
+   ]
+  },
+  {
+   "id": "MRT-3",
+   "code": "MRT-3",
+   "name": "MRT Line 3",
+   "color": "#f5c40f",
+   "status": "operational",
+   "statusLabel": "Operational",
+   "description": "North Avenue – Taft Avenue (UCCS link)",
+   "services": [
+    "MRT-3"
+   ]
+  },
+  {
+   "id": "MRT-4",
+   "code": "MRT-4",
+   "name": "MRT Line 4",
+   "color": "#e36f12",
+   "status": "future",
+   "statusLabel": "Under construction / proposed",
+   "description": "EDSA – Taytay",
+   "services": [
+    "MRT-4"
+   ]
+  },
+  {
+   "id": "MRT-7",
+   "code": "MRT-7",
+   "name": "MRT Line 7",
+   "color": "#8e1b30",
+   "status": "future",
+   "statusLabel": "Under construction / proposed",
+   "description": "North EDSA / UCCS – San Jose del Monte",
+   "services": [
+    "MRT-7"
+   ]
+  },
+  {
+   "id": "MRT-9",
+   "code": "MRT-9",
+   "name": "MRT Line 9 (Metro Manila Subway)",
+   "color": "#1f4fa6",
+   "status": "future",
+   "statusLabel": "Under construction / proposed",
+   "description": "East Valenzuela – Bicutan / Pacita (Calamba through-service) + NAIA / PITX branch",
+   "services": [
+    "MRT-9",
+    "MRT-9N"
+   ]
+  },
+  {
+   "id": "NSCR",
+   "code": "NSCR",
+   "name": "North–South Commuter Railway",
+   "color": "#e2252d",
+   "status": "future",
+   "statusLabel": "Under construction / proposed",
+   "description": "Clark International Airport – Calamba (Metro Manila section: Bocaue – Pacita)",
+   "services": [
+    "NSCR",
+    "NSCR-T"
+   ]
+  }
+ ],
+ "routes": {
+  "LRT-1": {
+   "code": "LRT-1",
+   "badge": "LRT-1",
+   "name": "LRT Line 1",
+   "via": "Operational · Fernando Poe Jr. – Dr. Santos (future Cavite extension to Niog)",
+   "color": "#1e9e4a",
+   "mode": "rail",
+   "lineId": "LRT-1",
+   "x": 1302,
+   "y": 3001,
+   "w": 1380,
+   "h": 3196,
+   "stops": [
+    {
+     "name": "North EDSA / SM North",
+     "cx": 2622.0,
+     "cy": 3187.5,
+     "future": false
+    },
+    {
+     "name": "Balintawak",
+     "cx": 2049.0,
+     "cy": 3061.0,
+     "future": false
+    },
+    {
+     "name": "Monumento",
+     "cx": 1748.5,
+     "cy": 3106.0,
+     "future": false
+    },
+    {
+     "name": "5th Ave",
+     "cx": 1798.5,
+     "cy": 3289.5,
+     "future": false
+    },
+    {
+     "name": "R. Papa",
+     "cx": 1781.0,
+     "cy": 3371.5,
+     "future": false
+    },
+    {
+     "name": "Abad Santos",
+     "cx": 1973.5,
+     "cy": 3445.0,
+     "future": false
+    },
+    {
+     "name": "Blumentritt (LRT)",
+     "cx": 1764.0,
+     "cy": 3511.0,
+     "future": false
+    },
+    {
+     "name": "Tayuman",
+     "cx": 1785.5,
+     "cy": 3602.0,
+     "future": false
+    },
+    {
+     "name": "Bambang",
+     "cx": 1757.5,
+     "cy": 3693.5,
+     "future": false
+    },
+    {
+     "name": "Doroteo Jose / Recto",
+     "cx": 1682.5,
+     "cy": 3917.0,
+     "future": false
+    },
+    {
+     "name": "Carriedo/Escolta",
+     "cx": 1732.5,
+     "cy": 3990.5,
+     "future": false
+    },
+    {
+     "name": "Central Terminal",
+     "cx": 1850.0,
+     "cy": 4100.0,
+     "future": false
+    },
+    {
+     "name": "United Nations",
+     "cx": 2114.0,
+     "cy": 4180.5,
+     "future": false
+    },
+    {
+     "name": "Pedro Gil",
+     "cx": 2120.5,
+     "cy": 4261.0,
+     "future": false
+    },
+    {
+     "name": "Quirino",
+     "cx": 2113.0,
+     "cy": 4321.5,
+     "future": false
+    },
+    {
+     "name": "Vito Cruz",
+     "cx": 1869.0,
+     "cy": 4437.0,
+     "future": false
+    },
+    {
+     "name": "Gil Puyat",
+     "cx": 1998.5,
+     "cy": 4697.0,
+     "future": false
+    },
+    {
+     "name": "Libertad",
+     "cx": 1960.0,
+     "cy": 4820.0,
+     "future": false
+    },
+    {
+     "name": "EDSA / Taft Avenue",
+     "cx": 1890.0,
+     "cy": 4970.0,
+     "future": false
+    },
+    {
+     "name": "Baclaran",
+     "cx": 1880.0,
+     "cy": 5060.0,
+     "future": false
+    },
+    {
+     "name": "Redemptorist / Park / DFA / Baclaran",
+     "cx": 1825.5,
+     "cy": 5099.0,
+     "future": false
+    },
+    {
+     "name": "MIA Road",
+     "cx": 1700.0,
+     "cy": 5200.0,
+     "future": false
+    },
+    {
+     "name": "PITX",
+     "cx": 1361.5,
+     "cy": 5354.5,
+     "future": false
+    },
+    {
+     "name": "Ninoy Aquino Avenue",
+     "cx": 1520.0,
+     "cy": 5560.0,
+     "future": false
+    },
+    {
+     "name": "Dr. Santos",
+     "cx": 1640.0,
+     "cy": 5780.0,
+     "future": false
+    },
+    {
+     "name": "Las Piñas",
+     "cx": 1700.0,
+     "cy": 5930.0,
+     "future": true
+    },
+    {
+     "name": "Zapote",
+     "cx": 1640.0,
+     "cy": 6000.0,
+     "future": true
+    },
+    {
+     "name": "Talaba",
+     "cx": 1580.5,
+     "cy": 6041.5,
+     "future": true
+    },
+    {
+     "name": "Niog",
+     "cx": 1391.5,
+     "cy": 6137.0,
+     "future": true
+    }
+   ]
+  },
+  "LRT-2": {
+   "code": "LRT-2",
+   "badge": "LRT-2",
+   "name": "LRT Line 2",
+   "via": "Operational · Recto – Antipolo (future extensions to Pier 4 and Cogeo)",
+   "color": "#7a2f94",
+   "mode": "rail",
+   "lineId": "LRT-2",
+   "x": 1090,
+   "y": 3538,
+   "w": 3770,
+   "h": 439,
+   "stops": [
+    {
+     "name": "Pier 4",
+     "cx": 1150.0,
+     "cy": 3800.0,
+     "future": true
+    },
+    {
+     "name": "Divisoria",
+     "cx": 1290.0,
+     "cy": 3860.0,
+     "future": true
+    },
+    {
+     "name": "Tutuban",
+     "cx": 1433.5,
+     "cy": 3819.0,
+     "future": true
+    },
+    {
+     "name": "Doroteo Jose / Recto",
+     "cx": 1682.5,
+     "cy": 3917.0,
+     "future": false
+    },
+    {
+     "name": "Legarda",
+     "cx": 2267.5,
+     "cy": 3908.5,
+     "future": false
+    },
+    {
+     "name": "Pureza",
+     "cx": 2369.5,
+     "cy": 3881.5,
+     "future": false
+    },
+    {
+     "name": "V. Mapa",
+     "cx": 2479.5,
+     "cy": 3842.0,
+     "future": false
+    },
+    {
+     "name": "J. Ruiz",
+     "cx": 2660.0,
+     "cy": 3830.0,
+     "future": false
+    },
+    {
+     "name": "Gilmore",
+     "cx": 2800.0,
+     "cy": 3820.0,
+     "future": false
+    },
+    {
+     "name": "Betty Go-Belmonte",
+     "cx": 2940.0,
+     "cy": 3815.0,
+     "future": false
+    },
+    {
+     "name": "Cubao",
+     "cx": 3085.0,
+     "cy": 3809.5,
+     "future": false
+    },
+    {
+     "name": "Anonas Ave",
+     "cx": 3101.5,
+     "cy": 3663.0,
+     "future": false
+    },
+    {
+     "name": "Katipunan",
+     "cx": 3430.0,
+     "cy": 3736.0,
+     "future": false
+    },
+    {
+     "name": "Santolan",
+     "cx": 3478.5,
+     "cy": 3598.0,
+     "future": false
+    },
+    {
+     "name": "Marikina-Pasig",
+     "cx": 3920.0,
+     "cy": 3660.0,
+     "future": false
+    },
+    {
+     "name": "Antipolo",
+     "cx": 4400.0,
+     "cy": 3720.0,
+     "future": false
+    },
+    {
+     "name": "SM Cherry Antipolo",
+     "cx": 4520.0,
+     "cy": 3760.0,
+     "future": true
+    },
+    {
+     "name": "Blue Mountains",
+     "cx": 4660.0,
+     "cy": 3790.0,
+     "future": true
+    },
+    {
+     "name": "Cogeo",
+     "cx": 4800.0,
+     "cy": 3820.0,
+     "future": true
+    }
+   ]
+  },
+  "MRT-3": {
+   "code": "MRT-3",
+   "badge": "MRT-3",
+   "name": "MRT Line 3",
+   "via": "Operational · North Avenue – Taft Avenue (via UCCS)",
+   "color": "#f5c40f",
+   "mode": "rail",
+   "lineId": "MRT-3",
+   "x": 1830,
+   "y": 3128,
+   "w": 1315,
+   "h": 1906,
+   "stops": [
+    {
+     "name": "North EDSA / SM North",
+     "cx": 2622.0,
+     "cy": 3187.5,
+     "future": false
+    },
+    {
+     "name": "Quezon Ave",
+     "cx": 2876.5,
+     "cy": 3364.0,
+     "future": false
+    },
+    {
+     "name": "Kamuning NIA",
+     "cx": 2744.0,
+     "cy": 3440.5,
+     "future": false
+    },
+    {
+     "name": "Cubao",
+     "cx": 3085.0,
+     "cy": 3809.5,
+     "future": false
+    },
+    {
+     "name": "Santolan-Annapolis",
+     "cx": 3066.5,
+     "cy": 3967.0,
+     "future": false
+    },
+    {
+     "name": "EDSA Ortigas",
+     "cx": 2909.0,
+     "cy": 4205.5,
+     "future": false
+    },
+    {
+     "name": "Shaw Boulevard",
+     "cx": 2950.0,
+     "cy": 4310.0,
+     "future": false
+    },
+    {
+     "name": "Boni",
+     "cx": 2970.0,
+     "cy": 4390.0,
+     "future": false
+    },
+    {
+     "name": "Guadalupe",
+     "cx": 2981.5,
+     "cy": 4471.0,
+     "future": false
+    },
+    {
+     "name": "Buendia",
+     "cx": 2787.0,
+     "cy": 4726.0,
+     "future": false
+    },
+    {
+     "name": "Ayala",
+     "cx": 2459.5,
+     "cy": 4973.5,
+     "future": false
+    },
+    {
+     "name": "Magallanes/ Mantrade",
+     "cx": 2030.0,
+     "cy": 4806.0,
+     "future": false
+    },
+    {
+     "name": "EDSA / Taft Avenue",
+     "cx": 1890.0,
+     "cy": 4970.0,
+     "future": false
+    }
+   ]
+  },
+  "MRT-4": {
+   "code": "MRT-4",
+   "badge": "MRT-4",
+   "name": "MRT Line 4",
+   "via": "Under construction / proposed · EDSA – Taytay",
+   "color": "#e36f12",
+   "mode": "rail",
+   "lineId": "MRT-4",
+   "x": 2849,
+   "y": 4032,
+   "w": 1961,
+   "h": 478,
+   "stops": [
+    {
+     "name": "EDSA Ortigas",
+     "cx": 2909.0,
+     "cy": 4205.5,
+     "future": true
+    },
+    {
+     "name": "Meralco City",
+     "cx": 3124.0,
+     "cy": 4138.0,
+     "future": true
+    },
+    {
+     "name": "Tiendesitas",
+     "cx": 3180.0,
+     "cy": 4264.0,
+     "future": true
+    },
+    {
+     "name": "Rosario",
+     "cx": 3380.0,
+     "cy": 4170.0,
+     "future": true
+    },
+    {
+     "name": "St. Joseph",
+     "cx": 3580.0,
+     "cy": 4130.0,
+     "future": true
+    },
+    {
+     "name": "Cainta Junction",
+     "cx": 3784.0,
+     "cy": 4092.0,
+     "future": true
+    },
+    {
+     "name": "San Juan",
+     "cx": 4150.0,
+     "cy": 4110.0,
+     "future": true
+    },
+    {
+     "name": "Tikling",
+     "cx": 4639.5,
+     "cy": 4177.5,
+     "future": true
+    },
+    {
+     "name": "Manila East Road",
+     "cx": 4750.0,
+     "cy": 4300.0,
+     "future": true
+    },
+    {
+     "name": "Taytay",
+     "cx": 4740.0,
+     "cy": 4450.0,
+     "future": true
+    }
+   ]
+  },
+  "MRT-7": {
+   "code": "MRT-7",
+   "badge": "MRT-7",
+   "name": "MRT Line 7",
+   "via": "Under construction / proposed · North EDSA / UCCS – San Jose del Monte",
+   "color": "#8e1b30",
+   "mode": "rail",
+   "lineId": "MRT-7",
+   "x": 2562,
+   "y": 1240,
+   "w": 1208,
+   "h": 2106,
+   "stops": [
+    {
+     "name": "North EDSA / SM North",
+     "cx": 2622.0,
+     "cy": 3187.5,
+     "future": true
+    },
+    {
+     "name": "Quezon Memorial Circle",
+     "cx": 2983.5,
+     "cy": 3286.0,
+     "future": true
+    },
+    {
+     "name": "University Avenue",
+     "cx": 3080.0,
+     "cy": 3190.0,
+     "future": true
+    },
+    {
+     "name": "Tandang Sora (Commonwealth Ave)",
+     "cx": 3190.0,
+     "cy": 3092.5,
+     "future": true
+    },
+    {
+     "name": "Ever/Don Antonio",
+     "cx": 3206.0,
+     "cy": 2757.5,
+     "future": true
+    },
+    {
+     "name": "Sandiganbayan Batasan",
+     "cx": 3261.5,
+     "cy": 2688.0,
+     "future": true
+    },
+    {
+     "name": "Manggahan (Quezon City)",
+     "cx": 3710.0,
+     "cy": 2576.0,
+     "future": true
+    },
+    {
+     "name": "Doña Carmen",
+     "cx": 3468.5,
+     "cy": 2403.0,
+     "future": true
+    },
+    {
+     "name": "Regalado Avenue",
+     "cx": 3510.0,
+     "cy": 2250.0,
+     "future": true
+    },
+    {
+     "name": "Mindanao Avenue",
+     "cx": 3390.0,
+     "cy": 2100.0,
+     "future": true
+    },
+    {
+     "name": "Quirino (Mindanao Ave)",
+     "cx": 3350.0,
+     "cy": 1950.0,
+     "future": true
+    },
+    {
+     "name": "Sacred Heart",
+     "cx": 3420.0,
+     "cy": 1750.0,
+     "future": true
+    },
+    {
+     "name": "Tala",
+     "cx": 3350.0,
+     "cy": 1550.0,
+     "future": true
+    },
+    {
+     "name": "San Jose del Monte",
+     "cx": 3480.0,
+     "cy": 1300.0,
+     "future": true
+    }
+   ]
+  },
+  "MRT-9": {
+   "code": "MRT-9",
+   "badge": "MRT-9",
+   "name": "Metro Manila Subway · main line",
+   "via": "Under construction / proposed · East Valenzuela – Bicutan / Pacita",
+   "color": "#1f4fa6",
+   "mode": "rail",
+   "lineId": "MRT-9",
+   "x": 1952,
+   "y": 2340,
+   "w": 1368,
+   "h": 4601,
+   "stops": [
+    {
+     "name": "East Valenzuela",
+     "cx": 2250.0,
+     "cy": 2400.0,
+     "future": true
+    },
+    {
+     "name": "Talipapa–Sauyo (Quirino Highway)",
+     "cx": 2460.0,
+     "cy": 2680.0,
+     "future": true
+    },
+    {
+     "name": "St. James (Tandang Sora)",
+     "cx": 2520.0,
+     "cy": 2930.0,
+     "future": true
+    },
+    {
+     "name": "North EDSA / SM North",
+     "cx": 2622.0,
+     "cy": 3187.5,
+     "future": true
+    },
+    {
+     "name": "Quezon Ave",
+     "cx": 2876.5,
+     "cy": 3364.0,
+     "future": true
+    },
+    {
+     "name": "East Avenue",
+     "cx": 2990.0,
+     "cy": 3500.0,
+     "future": true
+    },
+    {
+     "name": "Anonas Ave",
+     "cx": 3101.5,
+     "cy": 3663.0,
+     "future": true
+    },
+    {
+     "name": "Camp Aguinaldo",
+     "cx": 3220.0,
+     "cy": 3890.0,
+     "future": true
+    },
+    {
+     "name": "Meralco City",
+     "cx": 3124.0,
+     "cy": 4138.0,
+     "future": true
+    },
+    {
+     "name": "Kapitolyo (Shaw Boulevard)",
+     "cx": 3220.0,
+     "cy": 4320.0,
+     "future": true
+    },
+    {
+     "name": "Kalayaan Avenue",
+     "cx": 3260.0,
+     "cy": 4580.0,
+     "future": true
+    },
+    {
+     "name": "Bonifacio Global City",
+     "cx": 3100.0,
+     "cy": 4950.0,
+     "future": true
+    },
+    {
+     "name": "Lawton Avenue",
+     "cx": 2850.0,
+     "cy": 5250.0,
+     "future": true
+    },
+    {
+     "name": "Senate-DepEd",
+     "cx": 2480.0,
+     "cy": 5330.0,
+     "future": true
+    },
+    {
+     "name": "Arca South",
+     "cx": 2635.0,
+     "cy": 5565.5,
+     "future": true
+    },
+    {
+     "name": "Bicutan",
+     "cx": 2012.5,
+     "cy": 5691.5,
+     "future": true
+    },
+    {
+     "name": "Sucat",
+     "cx": 2018.5,
+     "cy": 5826.0,
+     "future": true
+    },
+    {
+     "name": "Alabang",
+     "cx": 2375.5,
+     "cy": 5985.5,
+     "future": true
+    },
+    {
+     "name": "Muntinlupa",
+     "cx": 2340.0,
+     "cy": 6250.0,
+     "future": true
+    },
+    {
+     "name": "San Pedro",
+     "cx": 2480.0,
+     "cy": 6500.0,
+     "future": true
+    },
+    {
+     "name": "Pacita",
+     "cx": 2779.0,
+     "cy": 6881.0,
+     "future": true
+    }
+   ]
+  },
+  "MRT-9N": {
+   "code": "MRT-9N",
+   "badge": "MRT-9",
+   "name": "NAIA / PITX branch",
+   "via": "Under construction / proposed · East Valenzuela – NAIA T3 – PITX",
+   "color": "#1f4fa6",
+   "mode": "rail",
+   "lineId": "MRT-9",
+   "x": 1302,
+   "y": 2340,
+   "w": 2018,
+   "h": 3200,
+   "stops": [
+    {
+     "name": "East Valenzuela",
+     "cx": 2250.0,
+     "cy": 2400.0,
+     "future": true
+    },
+    {
+     "name": "Talipapa–Sauyo (Quirino Highway)",
+     "cx": 2460.0,
+     "cy": 2680.0,
+     "future": true
+    },
+    {
+     "name": "St. James (Tandang Sora)",
+     "cx": 2520.0,
+     "cy": 2930.0,
+     "future": true
+    },
+    {
+     "name": "North EDSA / SM North",
+     "cx": 2622.0,
+     "cy": 3187.5,
+     "future": true
+    },
+    {
+     "name": "Quezon Ave",
+     "cx": 2876.5,
+     "cy": 3364.0,
+     "future": true
+    },
+    {
+     "name": "East Avenue",
+     "cx": 2990.0,
+     "cy": 3500.0,
+     "future": true
+    },
+    {
+     "name": "Anonas Ave",
+     "cx": 3101.5,
+     "cy": 3663.0,
+     "future": true
+    },
+    {
+     "name": "Camp Aguinaldo",
+     "cx": 3220.0,
+     "cy": 3890.0,
+     "future": true
+    },
+    {
+     "name": "Meralco City",
+     "cx": 3124.0,
+     "cy": 4138.0,
+     "future": true
+    },
+    {
+     "name": "Kapitolyo (Shaw Boulevard)",
+     "cx": 3220.0,
+     "cy": 4320.0,
+     "future": true
+    },
+    {
+     "name": "Kalayaan Avenue",
+     "cx": 3260.0,
+     "cy": 4580.0,
+     "future": true
+    },
+    {
+     "name": "Bonifacio Global City",
+     "cx": 3100.0,
+     "cy": 4950.0,
+     "future": true
+    },
+    {
+     "name": "Lawton Avenue",
+     "cx": 2850.0,
+     "cy": 5250.0,
+     "future": true
+    },
+    {
+     "name": "Senate-DepEd",
+     "cx": 2480.0,
+     "cy": 5330.0,
+     "future": true
+    },
+    {
+     "name": "NAIA T3",
+     "cx": 1965.5,
+     "cy": 5413.0,
+     "future": true
+    },
+    {
+     "name": "NAIA Terminals 1 and 2",
+     "cx": 1680.0,
+     "cy": 5480.0,
+     "future": true
+    },
+    {
+     "name": "PITX",
+     "cx": 1361.5,
+     "cy": 5354.5,
+     "future": true
+    }
+   ]
+  },
+  "NSCR": {
+   "code": "NSCR",
+   "badge": "NSCR",
+   "name": "North–South Commuter Railway",
+   "via": "Under construction / proposed · Bocaue – Pacita (Clark – Calamba corridor)",
+   "color": "#e2252d",
+   "mode": "rail",
+   "lineId": "NSCR",
+   "x": 1412,
+   "y": 990,
+   "w": 1428,
+   "h": 5951,
+   "stops": [
+    {
+     "name": "Bocaue",
+     "cx": 1746.0,
+     "cy": 1050.0,
+     "future": true
+    },
+    {
+     "name": "Marilao",
+     "cx": 1700.0,
+     "cy": 1360.0,
+     "future": true
+    },
+    {
+     "name": "Meycauayan",
+     "cx": 1670.0,
+     "cy": 1850.0,
+     "future": true
+    },
+    {
+     "name": "Valenzuela",
+     "cx": 1700.0,
+     "cy": 2250.0,
+     "future": true
+    },
+    {
+     "name": "Caloocan",
+     "cx": 1850.0,
+     "cy": 2950.0,
+     "future": true
+    },
+    {
+     "name": "Solis",
+     "cx": 1471.5,
+     "cy": 3536.0,
+     "future": true
+    },
+    {
+     "name": "Blumentritt (LRT)",
+     "cx": 1764.0,
+     "cy": 3511.0,
+     "future": true
+    },
+    {
+     "name": "España",
+     "cx": 1920.0,
+     "cy": 3580.0,
+     "future": true
+    },
+    {
+     "name": "Santa Mesa",
+     "cx": 2300.0,
+     "cy": 3740.0,
+     "future": true
+    },
+    {
+     "name": "Paco",
+     "cx": 1950.0,
+     "cy": 4300.0,
+     "future": true
+    },
+    {
+     "name": "Buendia (PNR)",
+     "cx": 2300.0,
+     "cy": 4620.0,
+     "future": true
+    },
+    {
+     "name": "Magallanes/ Mantrade",
+     "cx": 2030.0,
+     "cy": 4806.0,
+     "future": true
+    },
+    {
+     "name": "Senate-DepEd",
+     "cx": 2480.0,
+     "cy": 5330.0,
+     "future": true
+    },
+    {
+     "name": "Arca South",
+     "cx": 2635.0,
+     "cy": 5565.5,
+     "future": true
+    },
+    {
+     "name": "Bicutan",
+     "cx": 2012.5,
+     "cy": 5691.5,
+     "future": true
+    },
+    {
+     "name": "Sucat",
+     "cx": 2018.5,
+     "cy": 5826.0,
+     "future": true
+    },
+    {
+     "name": "Alabang",
+     "cx": 2375.5,
+     "cy": 5985.5,
+     "future": true
+    },
+    {
+     "name": "Muntinlupa",
+     "cx": 2340.0,
+     "cy": 6250.0,
+     "future": true
+    },
+    {
+     "name": "San Pedro",
+     "cx": 2480.0,
+     "cy": 6500.0,
+     "future": true
+    },
+    {
+     "name": "Pacita",
+     "cx": 2779.0,
+     "cy": 6881.0,
+     "future": true
+    }
+   ]
+  },
+  "NSCR-T": {
+   "code": "NSCR-T",
+   "badge": "NSCR",
+   "name": "Tutuban branch",
+   "via": "Under construction / proposed · Tutuban – Solis",
+   "color": "#e2252d",
+   "mode": "rail",
+   "lineId": "NSCR",
+   "x": 1374,
+   "y": 3476,
+   "w": 158,
+   "h": 403,
+   "stops": [
+    {
+     "name": "Tutuban",
+     "cx": 1433.5,
+     "cy": 3819.0,
+     "future": true
+    },
+    {
+     "name": "Solis",
+     "cx": 1471.5,
+     "cy": 3536.0,
+     "future": true
+    }
+   ]
+  }
+ }
+}

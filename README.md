@@ -21,7 +21,9 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
 - **No highlight option** — "No highlight · Show the full original map" (active by default) clears every highlight, planner result and details panel, restoring the untouched full map.
 - **Select all / Deselect all / Clear** — select or deselect all currently filtered routes and symbols; **Clear** also resets the search filter, planner and all highlights. Disabled states update automatically.
 - **Symbols slicer (collapsible)** — a collapsed Symbols section expands to eight independently highlightable layers: Origin/Destination circles, Bus stops, Connecting stops (interchange boxes), LRT-1, LRT-2, MRT-3, Airport icons and Pasig River Ferry terminals.
+- **Rail network integration** — Metro Manila rail lines from the supplied December 2026 rail map (LRT-1, LRT-2, MRT-3, MRT-4, MRT-7, MRT-9 and NSCR, with NAIA/PITX and Tutuban branches) are overlaid on the bus map and listed in a **Rail lines** sidebar section. They can be highlighted, inspected in the details panel, clicked on the map, and shown as callout stations. A **Rail map** button (sidebar or map controls) opens the full supplied rail map as a zoomable reference photo.
 - **Plan a trip (From → To)** — searchable From and To comboboxes:
+  - a **Best route** toggle switches between **Buses only** and **Include trains** (the default includes trains); the selected mode is applied to the planner graph, best route and optional routes,
   - pressing the field or its search icon opens route groups collapsed by default; click a route header to expand/collapse its stops (with a stop count and chevron),
   - typing filters directly, with matching stops first and route-name matches after,
   - the best route is highlighted automatically and both **Best route** and **Optional routes** are clickable to switch the map highlight,
@@ -58,6 +60,8 @@ assets/
   symbols/<id>.webp     Symbol highlight cutouts (8 symbols)
   route-stops.json / .js  Ordered stop names per route + canonical stop index
   route-paths.json / .js  Ordered route centerlines used to clip used trip segments
+  rail-lines.json / .js  Curated rail lines, services and planner stops on the bus-map coords
+  rail-map.webp          Full rail map reference photo (half-resolution)
   favicon.svg
 source/
   FINAL_METRO MANILA BUS MAP.png   Original source image
@@ -70,6 +74,7 @@ tools/
   order_stops.py        Orders each route's stops along the route shape
   build_route_data.py   Applies manual clean-up and writes route-stops data
   build_route_paths.py  Builds route centerline polylines for segment clipping
+  build_rail_data.py    Builds rail-lines data, matching shared bus/rail stations
   clean_base_map.py     Rebuilds map.webp with the baked notes box removed
 ```
 
@@ -96,6 +101,8 @@ python tools/ocr_merge_halfonly.py
 python tools/build_stops_draft.py
 python tools/order_stops.py
 python tools/build_route_data.py
+python tools/build_rail_data.py
+python tools/build_route_paths.py
 ```
 
 `build_assets.py` reads `source/FINAL_METRO MANILA BUS MAP.png`. The OCR scripts expect the OCR JSON outputs described in the script headers / temporary folder used during extraction.

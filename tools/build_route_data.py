@@ -36,6 +36,11 @@ CUSTOM={
  'Tandang Sora (Commonwealth Ave)': {'text':'Tandang Sora (Commonwealth Ave)','x':3149,'y':3070,'w':82,'h':45,'cx':3190.0,'cy':3092.5,'parent':None},
  'Tandang Sora (Mindanao Ave)': {'text':'Tandang Sora (Mindanao Ave)','x':2521,'y':2807,'w':167,'h':29,'cx':2604.5,'cy':2821.5,'parent':None},
  'SM Southmall': {'text':'SM Southmall','x':1820.2,'y':6022,'w':60.2,'h':39,'cx':1850.2,'cy':6041.5,'parent':None},
+ 'North EDSA / SM North': {'text':'North EDSA / SM North','x':2555,'y':3175,'w':134,'h':25,'cx':2622.0,'cy':3187.5,'parent':None},
+ 'Doroteo Jose / Recto': {'text':'Doroteo Jose / Recto','x':1538,'y':3894,'w':289,'h':46,'cx':1682.5,'cy':3917.0,'parent':None},
+ 'V. Mapa': {'text':'V. Mapa','x':2431,'y':3828,'w':97,'h':28,'cx':2479.5,'cy':3842.0,'parent':None},
+ 'Cainta Junction': {'text':'Cainta Junction','x':3734,'y':4079,'w':100,'h':26,'cx':3784.0,'cy':4092.0,'parent':None},
+ 'Quezon Memorial Circle': {'text':'Quezon Memorial Circle','x':2947,'y':3273,'w':73,'h':26,'cx':2983.5,'cy':3286.0,'parent':None},
 }
 def lookup(name):
     k=re.sub(r'[^a-z0-9]','',name.lower())
@@ -73,6 +78,18 @@ RENAMES={
  ('TF','Tandang Sora'): 'Tandang Sora (Commonwealth Ave)',
  ('23','South Station'): 'SM Southmall',
  ('KA','South Station'): 'SM Southmall',
+ ('1','SM North'): 'North EDSA / SM North',
+ ('18','SM North'): 'North EDSA / SM North',
+ ('33','SM North'): 'North EDSA / SM North',
+ ('64','SM North'): 'North EDSA / SM North',
+ ('19','Doroteo Jose'): 'Doroteo Jose / Recto',
+ ('21','Doroteo Jose'): 'Doroteo Jose / Recto',
+ ('42','Doroteo Jose'): 'Doroteo Jose / Recto',
+ ('2','Mapa'): 'V. Mapa',
+ ('2','Junction'): 'Cainta Junction',
+ ('65','Junction'): 'Cainta Junction',
+ ('6A','Elliptical'): 'Quezon Memorial Circle',
+ ('TF','Elliptical'): 'Quezon Memorial Circle',
 }
 
 # per-route full ordered overrides

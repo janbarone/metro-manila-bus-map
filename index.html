@@ -85,6 +85,13 @@
             </div>
           </div>
         </div>
+        <div class="planner-mode" role="group" aria-label="Best route mode">
+          <span class="planner-mode-label">Best route</span>
+          <div class="mode-switch">
+            <button id="mode-bus" class="mode-btn" type="button" aria-pressed="false">Buses only</button>
+            <button id="mode-rail" class="mode-btn active" type="button" aria-pressed="true">Include trains</button>
+          </div>
+        </div>
         <div id="planner-result" class="planner-result" aria-live="polite" hidden></div>
       </section>
 
@@ -96,6 +103,12 @@
           <span class="overview-text"><strong>No highlight</strong><small>Show the full original map</small></span>
           <span class="overview-check" aria-hidden="true">✓</span>
         </button>
+
+        <div class="list-section-head rail-section-head">
+          <span>Rail lines</span>
+          <span class="rail-head-right"><span class="list-count" id="rail-count-label">9</span><button id="rail-map-open-sidebar" class="link-btn rail-map-link" type="button" title="Open the Metro Manila rail map">Rail map ↗</button></span>
+        </div>
+        <div id="rail-rows" role="group" aria-label="Metro Manila rail lines"></div>
 
         <div class="list-section-head">
           <span>Routes</span>
@@ -115,15 +128,15 @@
         <details>
           <summary>Important notes</summary>
           <ul>
-            <li>The Greater Capital Region Railway System is not shown on this map.</li>
-            <li>P2P bus routes, <span class="inline-logo">BGC bus</span>, ferries and train services are not included.</li>
-            <li>Map is not drawn to scale.</li>
+            <li>Bus routes are from the supplied bus map. Metro Manila rail lines (LRT-1, LRT-2, MRT-3, MRT-4, MRT-7, MRT-9 and NSCR) are overlaid from the supplied December 2026 rail map; station positions are approximate where the two maps use different schematic layouts.</li>
+            <li>PNR inter-provincial commuter and out-of-Metro rail corridors are shown in the rail map reference. P2P bus routes, <span class="inline-logo">BGC bus</span> and ferries are not included.</li>
+            <li>Maps are not drawn to scale.</li>
             <li>Actual route may vary and not all stops are included. Kindly consult your bus conductor regarding your destination.</li>
             <li>This is an unofficial map for informational purposes only.</li>
           </ul>
           <p class="notes-sub"><strong>Station data</strong><br>Stop names and route order are read from the map labels; minor omissions or merged names are possible.</p>
         </details>
-        <p class="credit">Unofficial map · <span id="route-total">40</span> routes</p>
+        <p class="credit">Unofficial map · <span id="route-total">40</span> routes · <span id="rail-total">9</span> rail services</p>
       </footer>
     </aside>
 
@@ -143,11 +156,12 @@
         <img id="base-map" src="assets/map.webp" alt="Greater Manila Area City Bus System map" draggable="false" width="5469" height="7985">
         <div id="dim-layer" aria-hidden="true"></div>
         <div id="overlay-layer" aria-hidden="true"></div>
+        <svg id="rail-layer" class="rail-layer" viewBox="0 0 5469 7985" aria-hidden="true"></svg>
       </div>
 
       <div id="callout-layer" class="callout-layer" aria-label="Route place labels"></div>
       <div id="map-tooltip" class="map-tooltip" role="tooltip" hidden></div>
-      <div id="map-hint" class="map-hint" aria-hidden="true">Click a route to highlight · Click a station label to set trip From/To</div>
+      <div id="map-hint" class="map-hint" aria-hidden="true">Click a route or rail line to highlight · Click a station label to set trip From/To</div>
       <div id="map-pick-banner" class="map-pick-banner" role="status" aria-live="polite" hidden>
         <span class="map-pick-dot" aria-hidden="true"></span>
         <span id="map-pick-banner-text">Click a station label on the map</span>
@@ -168,6 +182,9 @@
         </button>
         <button id="zoom-fit" class="floating-btn" type="button" title="Fit map to screen" aria-label="Fit map to screen">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="rail-map-open" class="floating-btn" type="button" title="Open Metro Manila rail map" aria-label="Open Metro Manila rail map">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 11h8M8 17l-2 3M16 17l2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="14" r="1.1" fill="currentColor"/><circle cx="15.5" cy="14" r="1.1" fill="currentColor"/></svg>
         </button>
         <button id="fullscreen" class="floating-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -229,11 +246,34 @@
     </div>
   </div>
 
+  <div id="rail-map-modal" class="rail-map-modal" hidden>
+    <div class="rail-map-backdrop" data-rail-close></div>
+    <div class="rail-map-card" role="dialog" aria-modal="true" aria-label="Metro Manila rail map">
+      <header class="rail-map-head">
+        <div class="rail-map-title">
+          <strong>Metro Manila Rail Map</strong>
+          <span>Rail transportation system in the Greater Manila Area · as of December 2026</span>
+        </div>
+        <div class="rail-map-head-actions">
+          <button id="rail-map-zoom-out" class="floating-btn" type="button" title="Zoom out" aria-label="Zoom out rail map">−</button>
+          <span id="rail-map-zoom-label" class="rail-zoom-label">100%</span>
+          <button id="rail-map-zoom-in" class="floating-btn" type="button" title="Zoom in" aria-label="Zoom in rail map">+</button>
+          <button id="rail-map-zoom-fit" class="floating-btn rail-fit-btn" type="button" title="Fit rail map to frame" aria-label="Fit rail map to frame">Fit</button>
+          <button id="rail-map-close" class="icon-close" type="button" title="Close rail map" aria-label="Close rail map">×</button>
+        </div>
+      </header>
+      <div id="rail-map-stage" class="rail-map-stage">
+        <img id="rail-map-img" src="assets/rail-map.webp" alt="Rail transportation system in the Greater Manila Area, December 2026" draggable="false">
+      </div>
+    </div>
+  </div>
+
   <noscript><div class="noscript">This route explorer needs JavaScript enabled.</div></noscript>
   <script src="assets/routes.js"></script>
   <script src="assets/symbols.js"></script>
   <script src="assets/route-stops.js"></script>
   <script src="assets/route-paths.js"></script>
+  <script src="assets/rail-lines.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
