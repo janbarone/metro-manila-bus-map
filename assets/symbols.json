@@ -1,0 +1,90 @@
+[
+ {
+  "id": "origin",
+  "name": "Origin / Destination",
+  "color": "#e11d74",
+  "file": "assets/symbols/origin.webp",
+  "x": 536,
+  "y": 853,
+  "w": 4058,
+  "h": 6165,
+  "count": 9
+ },
+ {
+  "id": "bus_stops",
+  "name": "Bus Stops",
+  "color": "#0ea5a4",
+  "file": "assets/symbols/bus_stops.webp",
+  "x": 1390,
+  "y": 874,
+  "w": 3212,
+  "h": 6289,
+  "count": 96
+ },
+ {
+  "id": "connecting_stops",
+  "name": "Connecting Stops",
+  "color": "#1d4ed8",
+  "file": "assets/symbols/connecting_stops.webp",
+  "x": 1330,
+  "y": 654,
+  "w": 3275,
+  "h": 6520,
+  "count": 55
+ },
+ {
+  "id": "lrt1",
+  "name": "LRT-1",
+  "color": "#047443",
+  "file": "assets/symbols/lrt1.webp",
+  "x": 1329,
+  "y": 2995,
+  "w": 1841,
+  "h": 2437,
+  "count": 22
+ },
+ {
+  "id": "lrt2",
+  "name": "LRT-2",
+  "color": "#a200eb",
+  "file": "assets/symbols/lrt2.webp",
+  "x": 2234,
+  "y": 3570,
+  "w": 1796,
+  "h": 334,
+  "count": 9
+ },
+ {
+  "id": "mrt3",
+  "name": "MRT-3",
+  "color": "#eab308",
+  "file": "assets/symbols/mrt3.webp",
+  "x": 1915,
+  "y": 3169,
+  "w": 1325,
+  "h": 1845,
+  "count": 11
+ },
+ {
+  "id": "airport",
+  "name": "Airport",
+  "color": "#f59e0b",
+  "file": "assets/symbols/airport.webp",
+  "x": 1796,
+  "y": 5403,
+  "w": 194,
+  "h": 81,
+  "count": 2
+ },
+ {
+  "id": "ferry",
+  "name": "Pasig River Ferry",
+  "color": "#0b64a8",
+  "file": "assets/symbols/ferry.webp",
+  "x": 1499,
+  "y": 3949,
+  "w": 1662,
+  "h": 559,
+  "count": 4
+ }
+]

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive route explorer for the Greater Manila Area City Bus System map (as of December 2026). Select routes or map symbols to highlight them, search for stops, and plan a trip.">
+  <title>Greater Manila Area City Bus System — Route Explorer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar" class="sidebar" aria-label="Route selector">
+      <header class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="46" height="46">
+            <rect x="6" y="10" width="52" height="36" rx="7" fill="#320090"/>
+            <rect x="11" y="15" width="42" height="17" rx="3" fill="#c0d6f7"/>
+            <rect x="14" y="19" width="16" height="9" rx="1.5" fill="#fff"/>
+            <rect x="34" y="19" width="16" height="9" rx="1.5" fill="#fff"/>
+            <circle cx="16" cy="48" r="7" fill="#320090"/>
+            <circle cx="16" cy="48" r="3" fill="#fff"/>
+            <circle cx="48" cy="48" r="7" fill="#320090"/>
+            <circle cx="48" cy="48" r="3" fill="#fff"/>
+            <rect x="14" y="32" width="8" height="3" rx="1.5" fill="#fff"/>
+            <rect x="42" y="32" width="8" height="3" rx="1.5" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="eyebrow">Greater Manila Area</p>
+          <h1>City Bus System</h1>
+          <p class="asof">As of December 2026</p>
+        </div>
+      </header>
+
+      <div class="picker-head">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="route-search" type="search" placeholder="Search route, place, symbol or via…" autocomplete="off" aria-label="Search routes, stops and symbols">
+        </div>
+        <div class="quick-actions">
+          <button id="select-all" class="btn btn-ghost" type="button">Select all</button>
+          <button id="clear-all" class="btn btn-ghost" type="button">Clear</button>
+        </div>
+        <div class="selection-summary" id="selection-summary" aria-live="polite">
+          <span id="summary-text">All routes visible</span>
+          <span class="summary-hint">Click a route to highlight it</span>
+        </div>
+      </div>
+
+      <section class="planner" aria-label="Trip planner">
+        <div class="planner-head">
+          <span class="planner-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3v18M18 3v18M6 8h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="2.2" fill="currentColor"/><circle cx="18" cy="16" r="2.2" fill="currentColor"/></svg>
+            Plan a trip
+          </span>
+          <button id="plan-clear" class="link-btn" type="button">Reset</button>
+        </div>
+        <div class="planner-grid">
+          <label class="planner-field">
+            <span>From</span>
+            <select id="from-stop" aria-label="From stop"></select>
+          </label>
+          <button id="plan-swap" class="swap-btn" type="button" title="Swap from and to" aria-label="Swap from and to">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l-3 3M17 7l3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <label class="planner-field">
+            <span>To</span>
+            <select id="to-stop" aria-label="To stop"></select>
+          </label>
+        </div>
+        <div id="planner-result" class="planner-result" aria-live="polite" hidden></div>
+      </section>
+
+      <div id="route-list" class="route-list" aria-label="Routes and symbols">
+        <button id="no-highlight" class="overview-row active" type="button" aria-pressed="true">
+          <span class="overview-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>
+          </span>
+          <span class="overview-text"><strong>No highlight</strong><small>Show the full original map</small></span>
+          <span class="overview-check" aria-hidden="true">✓</span>
+        </button>
+
+        <div class="list-section-head">
+          <span>Routes</span>
+          <span class="list-count" id="route-count-label">40</span>
+        </div>
+        <div id="route-rows" role="group" aria-label="Bus routes"></div>
+        <p id="no-results" class="no-results" hidden>No routes match your search.</p>
+
+        <div class="list-section-head">
+          <span>Symbols</span>
+          <span class="list-count" id="symbol-count-label">8</span>
+        </div>
+        <div id="symbol-rows" role="group" aria-label="Map symbols"></div>
+      </div>
+
+      <footer class="sidebar-footer">
+        <details>
+          <summary>Important notes</summary>
+          <ul>
+            <li>The Greater Capital Region Railway System is not shown on this map.</li>
+            <li>P2P bus routes, <span class="inline-logo">BGC bus</span>, ferries and train services are not included.</li>
+            <li>Map is not drawn to scale.</li>
+            <li>Actual route may vary and not all stops are included. Kindly consult your bus conductor regarding your destination.</li>
+            <li>This is an unofficial map for informational purposes only.</li>
+          </ul>
+        </details>
+        <p class="credit">Unofficial map · <span id="route-total">40</span> routes</p>
+      </footer>
+    </aside>
+
+    <main id="viewport" aria-label="Bus map">
+      <button id="sidebar-toggle" class="sidebar-toggle floating-btn" type="button" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Routes</span>
+      </button>
+
+      <div id="selected-bar" class="selected-bar" hidden>
+        <span class="selected-label">Highlighting</span>
+        <div id="selected-chips" class="selected-chips"></div>
+        <button id="selected-clear" class="selected-clear" type="button" title="Clear selection">Clear</button>
+      </div>
+
+      <div id="map-world" aria-label="Map">
+        <img id="base-map" src="assets/map.webp" alt="Greater Manila Area City Bus System map" draggable="false" width="5469" height="7985">
+        <div id="dim-layer" aria-hidden="true"></div>
+        <div id="label-layer" aria-hidden="true"></div>
+        <div id="overlay-layer" aria-hidden="true"></div>
+      </div>
+
+      <div id="map-tooltip" class="map-tooltip" role="tooltip" hidden></div>
+      <div id="map-hint" class="map-hint" aria-hidden="true">Drag to pan · Scroll to zoom · Click a route to highlight</div>
+
+      <div class="map-controls" role="group" aria-label="Map zoom controls">
+        <button id="zoom-in" class="floating-btn" type="button" title="Zoom in" aria-label="Zoom in">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="zoom-out" class="floating-btn" type="button" title="Zoom out" aria-label="Zoom out">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="zoom-fit" class="floating-btn" type="button" title="Fit map to screen" aria-label="Fit map to screen">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="fullscreen" class="floating-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    </main>
+
+    <aside id="detail" class="detail-panel" aria-label="Route details">
+      <header class="detail-head">
+        <div class="detail-title-wrap">
+          <span id="detail-badge" class="route-badge"></span>
+          <div class="detail-title-text">
+            <h2 id="detail-name"></h2>
+            <p id="detail-via"></p>
+          </div>
+        </div>
+        <button id="detail-close" class="icon-close" type="button" title="Close route details" aria-label="Close route details">×</button>
+      </header>
+      <div class="detail-shape-card">
+        <div class="detail-card-label">Route shape</div>
+        <div class="detail-shape-wrap"><img id="detail-shape" alt="Route shape" draggable="false"></div>
+        <div class="detail-shape-actions">
+          <button id="detail-focus" class="btn btn-ghost btn-sm" type="button">Show on map</button>
+          <span id="detail-stop-count" class="detail-count"></span>
+        </div>
+      </div>
+      <div class="detail-stops-head">Stations <span class="detail-stops-hint">in order · click a stop to find it</span></div>
+      <ol id="detail-stops" class="detail-stops"></ol>
+      <p class="detail-note">Stop names are read from the map labels; minor omissions are possible.</p>
+    </aside>
+  </div>
+
+  <noscript><div class="noscript">This route explorer needs JavaScript enabled.</div></noscript>
+  <script src="assets/routes.js"></script>
+  <script src="assets/symbols.js"></script>
+  <script src="assets/route-stops.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

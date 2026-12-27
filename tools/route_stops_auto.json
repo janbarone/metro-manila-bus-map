@@ -1,0 +1,6452 @@
+{
+ "1": [
+  {
+   "name": "Monumento",
+   "x": 1541,
+   "y": 3085,
+   "w": 415,
+   "h": 42,
+   "cx": 1748.5,
+   "cy": 3106.0,
+   "parent": null
+  },
+  {
+   "name": "Bagong Barrio",
+   "x": 2010,
+   "y": 3175,
+   "w": 91,
+   "h": 48,
+   "cx": 2055.5,
+   "cy": 3199.0,
+   "parent": null
+  },
+  {
+   "name": "Balintawak",
+   "x": 1984,
+   "y": 3050,
+   "w": 130,
+   "h": 22,
+   "cx": 2049.0,
+   "cy": 3061.0,
+   "parent": null
+  },
+  {
+   "name": "Kaingin",
+   "x": 2278,
+   "y": 3174,
+   "w": 87,
+   "h": 28,
+   "cx": 2321.5,
+   "cy": 3188.0,
+   "parent": null
+  },
+  {
+   "name": "SM North",
+   "x": 2555,
+   "y": 3175,
+   "w": 134,
+   "h": 25,
+   "cx": 2622.0,
+   "cy": 3187.5,
+   "parent": null
+  },
+  {
+   "name": "PhilAM QC",
+   "x": 2598,
+   "y": 3235,
+   "w": 131,
+   "h": 22,
+   "cx": 2663.5,
+   "cy": 3246.0,
+   "parent": null
+  },
+  {
+   "name": "Quezon Ave",
+   "x": 2829,
+   "y": 3357,
+   "w": 95,
+   "h": 14,
+   "cx": 2876.5,
+   "cy": 3364.0,
+   "parent": null
+  },
+  {
+   "name": "Kamuning NIA",
+   "x": 2697,
+   "y": 3420,
+   "w": 94,
+   "h": 41,
+   "cx": 2744.0,
+   "cy": 3440.5,
+   "parent": null
+  },
+  {
+   "name": "Q-Mart",
+   "x": 2922,
+   "y": 3538,
+   "w": 89,
+   "h": 22,
+   "cx": 2966.5,
+   "cy": 3549.0,
+   "parent": null
+  },
+  {
+   "name": "Monte de Piedad Cubao",
+   "x": 2740,
+   "y": 3669,
+   "w": 167,
+   "h": 49,
+   "cx": 2823.5,
+   "cy": 3693.5,
+   "parent": null
+  },
+  {
+   "name": "Main Ave",
+   "x": 3001,
+   "y": 3865,
+   "w": 111,
+   "h": 21,
+   "cx": 3056.5,
+   "cy": 3875.5,
+   "parent": null
+  },
+  {
+   "name": "Santolan- Annapolis",
+   "x": 3006,
+   "y": 3939,
+   "w": 121,
+   "h": 56,
+   "cx": 3066.5,
+   "cy": 3967.0,
+   "parent": null
+  },
+  {
+   "name": "EDSA Ortigas",
+   "x": 2866,
+   "y": 4178,
+   "w": 86,
+   "h": 55,
+   "cx": 2909.0,
+   "cy": 4205.5,
+   "parent": null
+  },
+  {
+   "name": "Guadalupe",
+   "x": 2916,
+   "y": 4456,
+   "w": 131,
+   "h": 30,
+   "cx": 2981.5,
+   "cy": 4471.0,
+   "parent": null
+  },
+  {
+   "name": "Buendia",
+   "x": 2738,
+   "y": 4715,
+   "w": 98,
+   "h": 22,
+   "cx": 2787.0,
+   "cy": 4726.0,
+   "parent": null
+  },
+  {
+   "name": "Magallanes/ Mantrade",
+   "x": 1962,
+   "y": 4783,
+   "w": 136,
+   "h": 46,
+   "cx": 2030.0,
+   "cy": 4806.0,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "SM Mall of Asia",
+   "x": 1338,
+   "y": 4801,
+   "w": 93,
+   "h": 43,
+   "cx": 1384.5,
+   "cy": 4822.5,
+   "parent": null
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "2": [
+  {
+   "name": "Puregold Taytay",
+   "x": 4596,
+   "y": 4384,
+   "w": 108,
+   "h": 56,
+   "cx": 4650.0,
+   "cy": 4412.0,
+   "parent": null
+  },
+  {
+   "name": "Taytay Terminal",
+   "x": 4552,
+   "y": 4474,
+   "w": 412,
+   "h": 53,
+   "cx": 4758.0,
+   "cy": 4500.5,
+   "parent": null
+  },
+  {
+   "name": "Taytay Tiangge",
+   "x": 4586,
+   "y": 4275,
+   "w": 95,
+   "h": 55,
+   "cx": 4633.5,
+   "cy": 4302.5,
+   "parent": null
+  },
+  {
+   "name": "Waltermart Taytay",
+   "x": 4321.2,
+   "y": 4103,
+   "w": 129.6,
+   "h": 32,
+   "cx": 4386.0,
+   "cy": 4119.0,
+   "parent": "Sierra Valley Taytay"
+  },
+  {
+   "name": "Sierra Valley",
+   "x": 4200.8,
+   "y": 4103,
+   "w": 129.6,
+   "h": 32,
+   "cx": 4265.6,
+   "cy": 4119.0,
+   "parent": "Sierra Valley Taytay"
+  },
+  {
+   "name": "Don Tuazon Ave",
+   "x": 4000.3,
+   "y": 4083,
+   "w": 133.3,
+   "h": 21,
+   "cx": 4067.0,
+   "cy": 4093.5,
+   "parent": "Don Tuazon"
+  },
+  {
+   "name": "Junction",
+   "x": 3734,
+   "y": 4079,
+   "w": 100,
+   "h": 26,
+   "cx": 3784.0,
+   "cy": 4092.0,
+   "parent": null
+  },
+  {
+   "name": "East Ortigas",
+   "x": 3587.0,
+   "y": 4077,
+   "w": 125.0,
+   "h": 56,
+   "cx": 3649.5,
+   "cy": 4105.0,
+   "parent": "SM Rosario East Ortigas"
+  },
+  {
+   "name": "SM Rosario",
+   "x": 3479.0,
+   "y": 4077,
+   "w": 125.0,
+   "h": 56,
+   "cx": 3541.5,
+   "cy": 4105.0,
+   "parent": "SM Rosario East Ortigas"
+  },
+  {
+   "name": "Medical",
+   "x": 3144,
+   "y": 4098,
+   "w": 94,
+   "h": 22,
+   "cx": 3191.0,
+   "cy": 4109.0,
+   "parent": null
+  },
+  {
+   "name": "Meralco City",
+   "x": 3034,
+   "y": 4122,
+   "w": 180,
+   "h": 32,
+   "cx": 3124.0,
+   "cy": 4138.0,
+   "parent": null
+  },
+  {
+   "name": "EDSA Ortigas",
+   "x": 2866,
+   "y": 4178,
+   "w": 86,
+   "h": 55,
+   "cx": 2909.0,
+   "cy": 4205.5,
+   "parent": null
+  },
+  {
+   "name": "DMW POEA",
+   "x": 2813,
+   "y": 4107,
+   "w": 71,
+   "h": 48,
+   "cx": 2848.5,
+   "cy": 4131.0,
+   "parent": null
+  },
+  {
+   "name": "Greenhills",
+   "x": 2727,
+   "y": 4046,
+   "w": 121,
+   "h": 22,
+   "cx": 2787.5,
+   "cy": 4057.0,
+   "parent": null
+  },
+  {
+   "name": "Bonny Serrano",
+   "x": 2668,
+   "y": 3938,
+   "w": 94,
+   "h": 48,
+   "cx": 2715.0,
+   "cy": 3962.0,
+   "parent": null
+  },
+  {
+   "name": "Pinaglabanan",
+   "x": 2629,
+   "y": 3756,
+   "w": 162,
+   "h": 29,
+   "cx": 2710.0,
+   "cy": 3770.5,
+   "parent": null
+  },
+  {
+   "name": "SM Sta. Mesa",
+   "x": 2506,
+   "y": 3801,
+   "w": 139,
+   "h": 18,
+   "cx": 2575.5,
+   "cy": 3810.0,
+   "parent": null
+  },
+  {
+   "name": "Mapa",
+   "x": 2431,
+   "y": 3828,
+   "w": 97,
+   "h": 28,
+   "cx": 2479.5,
+   "cy": 3842.0,
+   "parent": null
+  },
+  {
+   "name": "Magsaysay",
+   "x": 2450,
+   "y": 3915,
+   "w": 93,
+   "h": 43,
+   "cx": 2496.5,
+   "cy": 3936.5,
+   "parent": null
+  },
+  {
+   "name": "Pureza",
+   "x": 2329,
+   "y": 3871,
+   "w": 81,
+   "h": 21,
+   "cx": 2369.5,
+   "cy": 3881.5,
+   "parent": null
+  },
+  {
+   "name": "Legarda",
+   "x": 2220,
+   "y": 3894,
+   "w": 95,
+   "h": 29,
+   "cx": 2267.5,
+   "cy": 3908.5,
+   "parent": null
+  },
+  {
+   "name": "Mendiola",
+   "x": 2117,
+   "y": 3917,
+   "w": 113,
+   "h": 23,
+   "cx": 2173.5,
+   "cy": 3928.5,
+   "parent": null
+  },
+  {
+   "name": "Quiapo",
+   "x": 2021,
+   "y": 3952,
+   "w": 135,
+   "h": 29,
+   "cx": 2088.5,
+   "cy": 3966.5,
+   "parent": null
+  }
+ ],
+ "3": [
+  {
+   "name": "Robinsons Antipolo",
+   "x": 4602,
+   "y": 3809,
+   "w": 442,
+   "h": 53,
+   "cx": 4823.0,
+   "cy": 3835.5,
+   "parent": null
+  },
+  {
+   "name": "Olalia",
+   "x": 4395,
+   "y": 3837,
+   "w": 70,
+   "h": 22,
+   "cx": 4430.0,
+   "cy": 3848.0,
+   "parent": null
+  },
+  {
+   "name": "Dela Paz",
+   "x": 4276,
+   "y": 3802,
+   "w": 105,
+   "h": 22,
+   "cx": 4328.5,
+   "cy": 3813.0,
+   "parent": null
+  },
+  {
+   "name": "Cloud",
+   "x": 4170,
+   "y": 3765,
+   "w": 93,
+   "h": 23,
+   "cx": 4216.5,
+   "cy": 3776.5,
+   "parent": null
+  },
+  {
+   "name": "Xentro Mall",
+   "x": 4056,
+   "y": 3718,
+   "w": 81,
+   "h": 48,
+   "cx": 4096.5,
+   "cy": 3742.0,
+   "parent": null
+  },
+  {
+   "name": "Masinag",
+   "x": 3949,
+   "y": 3686,
+   "w": 91,
+   "h": 26,
+   "cx": 3994.5,
+   "cy": 3699.0,
+   "parent": null
+  },
+  {
+   "name": "Filinvest East",
+   "x": 3839,
+   "y": 3559,
+   "w": 99,
+   "h": 49,
+   "cx": 3888.5,
+   "cy": 3583.5,
+   "parent": null
+  },
+  {
+   "name": "Sta. Lucia Tropical",
+   "x": 3757,
+   "y": 3682,
+   "w": 87,
+   "h": 41,
+   "cx": 3800.5,
+   "cy": 3702.5,
+   "parent": null
+  },
+  {
+   "name": "Ayala Malls Feliz",
+   "x": 3640,
+   "y": 3564,
+   "w": 127,
+   "h": 44,
+   "cx": 3703.5,
+   "cy": 3586.0,
+   "parent": null
+  },
+  {
+   "name": "Santolan",
+   "x": 3425,
+   "y": 3587,
+   "w": 107,
+   "h": 22,
+   "cx": 3478.5,
+   "cy": 3598.0,
+   "parent": null
+  },
+  {
+   "name": "Katipunan",
+   "x": 3369,
+   "y": 3722,
+   "w": 122,
+   "h": 28,
+   "cx": 3430.0,
+   "cy": 3736.0,
+   "parent": null
+  },
+  {
+   "name": "Anonas Ave",
+   "x": 3021,
+   "y": 3638,
+   "w": 161,
+   "h": 50,
+   "cx": 3101.5,
+   "cy": 3663.0,
+   "parent": null
+  },
+  {
+   "name": "Aurora",
+   "x": 3094,
+   "y": 3735,
+   "w": 101,
+   "h": 36,
+   "cx": 3144.5,
+   "cy": 3753.0,
+   "parent": null
+  },
+  {
+   "name": "Cubao",
+   "x": 2987,
+   "y": 3787,
+   "w": 196,
+   "h": 45,
+   "cx": 3085.0,
+   "cy": 3809.5,
+   "parent": null
+  }
+ ],
+ "6": [
+  {
+   "name": "Sapang Palay",
+   "x": 3509,
+   "y": 1153,
+   "w": 304,
+   "h": 53,
+   "cx": 3661.0,
+   "cy": 1179.5,
+   "parent": null
+  },
+  {
+   "name": "Starmall Kaypian",
+   "x": 3295,
+   "y": 1337,
+   "w": 102,
+   "h": 56,
+   "cx": 3346.0,
+   "cy": 1365.0,
+   "parent": null
+  },
+  {
+   "name": "Francisco Homes",
+   "x": 3284,
+   "y": 1431,
+   "w": 113,
+   "h": 48,
+   "cx": 3340.5,
+   "cy": 1455.0,
+   "parent": null
+  },
+  {
+   "name": "SM Tungko",
+   "x": 3265,
+   "y": 1535,
+   "w": 136,
+   "h": 30,
+   "cx": 3333.0,
+   "cy": 1550.0,
+   "parent": null
+  },
+  {
+   "name": "Malanday",
+   "x": 3313,
+   "y": 1637,
+   "w": 87,
+   "h": 22,
+   "cx": 3356.5,
+   "cy": 1648.0,
+   "parent": null
+  },
+  {
+   "name": "Pangarap",
+   "x": 3285,
+   "y": 1776,
+   "w": 112,
+   "h": 28,
+   "cx": 3341.0,
+   "cy": 1790.0,
+   "parent": null
+  },
+  {
+   "name": "Amparo",
+   "x": 3303,
+   "y": 1873,
+   "w": 98,
+   "h": 28,
+   "cx": 3352.0,
+   "cy": 1887.0,
+   "parent": null
+  },
+  {
+   "name": "Lagro",
+   "x": 3480,
+   "y": 1965,
+   "w": 65,
+   "h": 28,
+   "cx": 3512.5,
+   "cy": 1979.0,
+   "parent": null
+  },
+  {
+   "name": "Fairview",
+   "x": 3095,
+   "y": 2005.3,
+   "w": 286,
+   "h": 33.3,
+   "cx": 3195.1,
+   "cy": 2022.0,
+   "parent": "Fairview Zabarte Nova Stop"
+  },
+  {
+   "name": "Zabarte Nova Stop",
+   "x": 3095,
+   "y": 2044.9,
+   "w": 286,
+   "h": 33.3,
+   "cx": 3252.3,
+   "cy": 2061.6,
+   "parent": "Fairview Zabarte Nova Stop"
+  },
+  {
+   "name": "Pearl Drive",
+   "x": 3365,
+   "y": 2335,
+   "w": 117,
+   "h": 22,
+   "cx": 3423.5,
+   "cy": 2346.0,
+   "parent": null
+  },
+  {
+   "name": "Doña Carmen",
+   "x": 3385,
+   "y": 2392,
+   "w": 167,
+   "h": 22,
+   "cx": 3468.5,
+   "cy": 2403.0,
+   "parent": null
+  },
+  {
+   "name": "Litex",
+   "x": 3544,
+   "y": 2433,
+   "w": 56,
+   "h": 21,
+   "cx": 3572.0,
+   "cy": 2443.5,
+   "parent": null
+  },
+  {
+   "name": "Sandiganbayan Batasan",
+   "x": 3177,
+   "y": 2665,
+   "w": 169,
+   "h": 46,
+   "cx": 3261.5,
+   "cy": 2688.0,
+   "parent": null
+  },
+  {
+   "name": "Ever/Don Antonio",
+   "x": 3155,
+   "y": 2736,
+   "w": 102,
+   "h": 43,
+   "cx": 3206.0,
+   "cy": 2757.5,
+   "parent": null
+  },
+  {
+   "name": "Kamuning NIA",
+   "x": 2697,
+   "y": 3420,
+   "w": 94,
+   "h": 41,
+   "cx": 2744.0,
+   "cy": 3440.5,
+   "parent": null
+  },
+  {
+   "name": "Fisher Mall Tomas",
+   "x": 2540,
+   "y": 3525,
+   "w": 237,
+   "h": 25,
+   "cx": 2658.5,
+   "cy": 3537.5,
+   "parent": null
+  },
+  {
+   "name": "Sto. Domingo",
+   "x": 2529,
+   "y": 3586,
+   "w": 167,
+   "h": 28,
+   "cx": 2612.5,
+   "cy": 3600.0,
+   "parent": null
+  },
+  {
+   "name": "Banawe",
+   "x": 2442,
+   "y": 3647,
+   "w": 95,
+   "h": 21,
+   "cx": 2489.5,
+   "cy": 3657.5,
+   "parent": null
+  },
+  {
+   "name": "Welcome Rotonda",
+   "x": 2397,
+   "y": 3698,
+   "w": 172,
+   "h": 20,
+   "cx": 2483.0,
+   "cy": 3708.0,
+   "parent": null
+  },
+  {
+   "name": "Blumentritt",
+   "x": 2315,
+   "y": 3753,
+   "w": 115,
+   "h": 19,
+   "cx": 2372.5,
+   "cy": 3762.5,
+   "parent": null
+  },
+  {
+   "name": "Lacson",
+   "x": 2249,
+   "y": 3799,
+   "w": 72,
+   "h": 19,
+   "cx": 2285.0,
+   "cy": 3808.5,
+   "parent": null
+  },
+  {
+   "name": "UST",
+   "x": 2083,
+   "y": 3764,
+   "w": 51,
+   "h": 21,
+   "cx": 2108.5,
+   "cy": 3774.5,
+   "parent": null
+  },
+  {
+   "name": "Morayta",
+   "x": 2011,
+   "y": 3823,
+   "w": 62,
+   "h": 17,
+   "cx": 2042.0,
+   "cy": 3831.5,
+   "parent": null
+  },
+  {
+   "name": "Quiapo",
+   "x": 2021,
+   "y": 3952,
+   "w": 135,
+   "h": 29,
+   "cx": 2088.5,
+   "cy": 3966.5,
+   "parent": null
+  },
+  {
+   "name": "United Nations",
+   "x": 2068,
+   "y": 4156,
+   "w": 92,
+   "h": 49,
+   "cx": 2114.0,
+   "cy": 4180.5,
+   "parent": null
+  },
+  {
+   "name": "Lawton",
+   "x": 1669,
+   "y": 4098,
+   "w": 161,
+   "h": 38,
+   "cx": 1749.5,
+   "cy": 4117.0,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  },
+  {
+   "name": "Vito Cruz",
+   "x": 1813,
+   "y": 4426,
+   "w": 112,
+   "h": 22,
+   "cx": 1869.0,
+   "cy": 4437.0,
+   "parent": null
+  },
+  {
+   "name": "Cityland Dela Rosa",
+   "x": 2062,
+   "y": 4477,
+   "w": 121,
+   "h": 50,
+   "cx": 2122.5,
+   "cy": 4502.0,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "SM Mall of Asia",
+   "x": 1338,
+   "y": 4801,
+   "w": 93,
+   "h": 43,
+   "cx": 1384.5,
+   "cy": 4822.5,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "6A": [
+  {
+   "name": "Sapang Palay",
+   "x": 3509,
+   "y": 1153,
+   "w": 304,
+   "h": 53,
+   "cx": 3661.0,
+   "cy": 1179.5,
+   "parent": null
+  },
+  {
+   "name": "Starmall Kaypian",
+   "x": 3295,
+   "y": 1337,
+   "w": 102,
+   "h": 56,
+   "cx": 3346.0,
+   "cy": 1365.0,
+   "parent": null
+  },
+  {
+   "name": "Francisco Homes",
+   "x": 3284,
+   "y": 1431,
+   "w": 113,
+   "h": 48,
+   "cx": 3340.5,
+   "cy": 1455.0,
+   "parent": null
+  },
+  {
+   "name": "SM Tungko",
+   "x": 3265,
+   "y": 1535,
+   "w": 136,
+   "h": 30,
+   "cx": 3333.0,
+   "cy": 1550.0,
+   "parent": null
+  },
+  {
+   "name": "Malanday",
+   "x": 3313,
+   "y": 1637,
+   "w": 87,
+   "h": 22,
+   "cx": 3356.5,
+   "cy": 1648.0,
+   "parent": null
+  },
+  {
+   "name": "Pangarap",
+   "x": 3285,
+   "y": 1776,
+   "w": 112,
+   "h": 28,
+   "cx": 3341.0,
+   "cy": 1790.0,
+   "parent": null
+  },
+  {
+   "name": "Amparo",
+   "x": 3303,
+   "y": 1873,
+   "w": 98,
+   "h": 28,
+   "cx": 3352.0,
+   "cy": 1887.0,
+   "parent": null
+  },
+  {
+   "name": "Lagro",
+   "x": 3480,
+   "y": 1965,
+   "w": 65,
+   "h": 28,
+   "cx": 3512.5,
+   "cy": 1979.0,
+   "parent": null
+  },
+  {
+   "name": "Fairview",
+   "x": 3095,
+   "y": 2005.3,
+   "w": 286,
+   "h": 33.3,
+   "cx": 3195.1,
+   "cy": 2022.0,
+   "parent": "Fairview Zabarte Nova Stop"
+  },
+  {
+   "name": "Zabarte Nova Stop",
+   "x": 3095,
+   "y": 2044.9,
+   "w": 286,
+   "h": 33.3,
+   "cx": 3252.3,
+   "cy": 2061.6,
+   "parent": "Fairview Zabarte Nova Stop"
+  },
+  {
+   "name": "Manggahan",
+   "x": 3640,
+   "y": 2561,
+   "w": 140,
+   "h": 30,
+   "cx": 3710.0,
+   "cy": 2576.0,
+   "parent": null
+  },
+  {
+   "name": "COA",
+   "x": 3517,
+   "y": 2685,
+   "w": 56,
+   "h": 22,
+   "cx": 3545.0,
+   "cy": 2696.0,
+   "parent": null
+  },
+  {
+   "name": "Central",
+   "x": 3093,
+   "y": 3126,
+   "w": 87,
+   "h": 22,
+   "cx": 3136.5,
+   "cy": 3137.0,
+   "parent": null
+  },
+  {
+   "name": "Philcoa",
+   "x": 2968,
+   "y": 3230,
+   "w": 87,
+   "h": 23,
+   "cx": 3011.5,
+   "cy": 3241.5,
+   "parent": null
+  },
+  {
+   "name": "Quezon Ave",
+   "x": 2829,
+   "y": 3357,
+   "w": 95,
+   "h": 14,
+   "cx": 2876.5,
+   "cy": 3364.0,
+   "parent": null
+  },
+  {
+   "name": "Elliptical",
+   "x": 2947,
+   "y": 3273,
+   "w": 73,
+   "h": 26,
+   "cx": 2983.5,
+   "cy": 3286.0,
+   "parent": null
+  },
+  {
+   "name": "Heart Center / PSA / LTO",
+   "x": 2969,
+   "y": 3449,
+   "w": 162,
+   "h": 49,
+   "cx": 3050.0,
+   "cy": 3473.5,
+   "parent": null
+  }
+ ],
+ "7": [
+  {
+   "name": "Zabarte Nova Stop",
+   "x": 3095,
+   "y": 2044.9,
+   "w": 286,
+   "h": 33.3,
+   "cx": 3252.3,
+   "cy": 2061.6,
+   "parent": "Fairview Zabarte Nova Stop"
+  },
+  {
+   "name": "Atherton",
+   "x": 3271,
+   "y": 2226,
+   "w": 108,
+   "h": 23,
+   "cx": 3325.0,
+   "cy": 2237.5,
+   "parent": null
+  },
+  {
+   "name": "Fairview",
+   "x": 3095,
+   "y": 2004,
+   "w": 150,
+   "h": 36,
+   "cx": 3170,
+   "cy": 2022,
+   "parent": null
+  },
+  {
+   "name": "FCM",
+   "x": 3375,
+   "y": 2286,
+   "w": 53,
+   "h": 22,
+   "cx": 3401.5,
+   "cy": 2297.0,
+   "parent": null
+  },
+  {
+   "name": "Pearl Drive",
+   "x": 3365,
+   "y": 2335,
+   "w": 117,
+   "h": 22,
+   "cx": 3423.5,
+   "cy": 2346.0,
+   "parent": null
+  },
+  {
+   "name": "Doña Carmen",
+   "x": 3385,
+   "y": 2392,
+   "w": 167,
+   "h": 22,
+   "cx": 3468.5,
+   "cy": 2403.0,
+   "parent": null
+  },
+  {
+   "name": "Litex",
+   "x": 3544,
+   "y": 2433,
+   "w": 56,
+   "h": 21,
+   "cx": 3572.0,
+   "cy": 2443.5,
+   "parent": null
+  },
+  {
+   "name": "Sandiganbayan Batasan",
+   "x": 3177,
+   "y": 2665,
+   "w": 169,
+   "h": 46,
+   "cx": 3261.5,
+   "cy": 2688.0,
+   "parent": null
+  },
+  {
+   "name": "Ever/Don Antonio",
+   "x": 3155,
+   "y": 2736,
+   "w": 102,
+   "h": 43,
+   "cx": 3206.0,
+   "cy": 2757.5,
+   "parent": null
+  },
+  {
+   "name": "Kamuning NIA",
+   "x": 2697,
+   "y": 3420,
+   "w": 94,
+   "h": 41,
+   "cx": 2744.0,
+   "cy": 3440.5,
+   "parent": null
+  },
+  {
+   "name": "Delta",
+   "x": 2520,
+   "y": 3386,
+   "w": 65,
+   "h": 23,
+   "cx": 2552.5,
+   "cy": 3397.5,
+   "parent": null
+  },
+  {
+   "name": "Fisher Mall Tomas",
+   "x": 2540,
+   "y": 3525,
+   "w": 237,
+   "h": 25,
+   "cx": 2658.5,
+   "cy": 3537.5,
+   "parent": null
+  },
+  {
+   "name": "Banawe",
+   "x": 2442,
+   "y": 3647,
+   "w": 95,
+   "h": 21,
+   "cx": 2489.5,
+   "cy": 3657.5,
+   "parent": null
+  },
+  {
+   "name": "Blumentritt",
+   "x": 2315,
+   "y": 3753,
+   "w": 115,
+   "h": 19,
+   "cx": 2372.5,
+   "cy": 3762.5,
+   "parent": null
+  },
+  {
+   "name": "Lacson",
+   "x": 2249,
+   "y": 3799,
+   "w": 72,
+   "h": 19,
+   "cx": 2285.0,
+   "cy": 3808.5,
+   "parent": null
+  },
+  {
+   "name": "UST",
+   "x": 2083,
+   "y": 3764,
+   "w": 51,
+   "h": 21,
+   "cx": 2108.5,
+   "cy": 3774.5,
+   "parent": null
+  },
+  {
+   "name": "Morayta",
+   "x": 2011,
+   "y": 3823,
+   "w": 62,
+   "h": 17,
+   "cx": 2042.0,
+   "cy": 3831.5,
+   "parent": null
+  },
+  {
+   "name": "Quiapo",
+   "x": 2021,
+   "y": 3952,
+   "w": 135,
+   "h": 29,
+   "cx": 2088.5,
+   "cy": 3966.5,
+   "parent": null
+  },
+  {
+   "name": "United Nations",
+   "x": 2068,
+   "y": 4156,
+   "w": 92,
+   "h": 49,
+   "cx": 2114.0,
+   "cy": 4180.5,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  },
+  {
+   "name": "Cityland Dela Rosa",
+   "x": 2062,
+   "y": 4477,
+   "w": 121,
+   "h": 50,
+   "cx": 2122.5,
+   "cy": 4502.0,
+   "parent": null
+  },
+  {
+   "name": "Vito Cruz",
+   "x": 1813,
+   "y": 4426,
+   "w": 112,
+   "h": 22,
+   "cx": 1869.0,
+   "cy": 4437.0,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "8": [
+  {
+   "name": "Angat",
+   "x": 3402,
+   "y": 610,
+   "w": 131,
+   "h": 51,
+   "cx": 3467.5,
+   "cy": 635.5,
+   "parent": null
+  },
+  {
+   "name": "Partida",
+   "x": 3301,
+   "y": 975,
+   "w": 84,
+   "h": 23,
+   "cx": 3343.0,
+   "cy": 986.5,
+   "parent": null
+  },
+  {
+   "name": "Garden",
+   "x": 3124,
+   "y": 979,
+   "w": 161,
+   "h": 41,
+   "cx": 3204.5,
+   "cy": 999.5,
+   "parent": null
+  },
+  {
+   "name": "Buhangin",
+   "x": 3041.5,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 3098.1,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Homes",
+   "x": 2937.7,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2994.2,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Caypombo",
+   "x": 2797.1,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2853.7,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Guyong",
+   "x": 2662.7,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2719.3,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Caysio",
+   "x": 2540.5,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2597.1,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Sta. Maria",
+   "x": 2384,
+   "y": 857,
+   "w": 119,
+   "h": 22,
+   "cx": 2443.5,
+   "cy": 868.0,
+   "parent": null
+  },
+  {
+   "name": "Balintawak",
+   "x": 1984,
+   "y": 3050,
+   "w": 130,
+   "h": 22,
+   "cx": 2049.0,
+   "cy": 3061.0,
+   "parent": null
+  },
+  {
+   "name": "Abad Santos",
+   "x": 1896,
+   "y": 3434,
+   "w": 155,
+   "h": 22,
+   "cx": 1973.5,
+   "cy": 3445.0,
+   "parent": null
+  },
+  {
+   "name": "5th Ave",
+   "x": 1669,
+   "y": 3264,
+   "w": 259,
+   "h": 51,
+   "cx": 1798.5,
+   "cy": 3289.5,
+   "parent": null
+  },
+  {
+   "name": "R. Papa",
+   "x": 1736,
+   "y": 3358,
+   "w": 90,
+   "h": 27,
+   "cx": 1781.0,
+   "cy": 3371.5,
+   "parent": null
+  },
+  {
+   "name": "Blumentritt",
+   "x": 1695,
+   "y": 3500,
+   "w": 138,
+   "h": 22,
+   "cx": 1764.0,
+   "cy": 3511.0,
+   "parent": null
+  },
+  {
+   "name": "Solis",
+   "x": 1443,
+   "y": 3525,
+   "w": 57,
+   "h": 22,
+   "cx": 1471.5,
+   "cy": 3536.0,
+   "parent": null
+  },
+  {
+   "name": "Yuseco",
+   "x": 1408,
+   "y": 3608,
+   "w": 88,
+   "h": 21,
+   "cx": 1452.0,
+   "cy": 3618.5,
+   "parent": null
+  },
+  {
+   "name": "Quiricada",
+   "x": 1380,
+   "y": 3709,
+   "w": 117,
+   "h": 22,
+   "cx": 1438.5,
+   "cy": 3720.0,
+   "parent": null
+  },
+  {
+   "name": "Tutuban",
+   "x": 1314,
+   "y": 3795,
+   "w": 239,
+   "h": 48,
+   "cx": 1433.5,
+   "cy": 3819.0,
+   "parent": null
+  },
+  {
+   "name": "Doroteo Jose",
+   "x": 1538,
+   "y": 3894,
+   "w": 289,
+   "h": 46,
+   "cx": 1682.5,
+   "cy": 3917.0,
+   "parent": null
+  }
+ ],
+ "9": [
+  {
+   "name": "Angat",
+   "x": 3402,
+   "y": 610,
+   "w": 131,
+   "h": 51,
+   "cx": 3467.5,
+   "cy": 635.5,
+   "parent": null
+  },
+  {
+   "name": "Partida",
+   "x": 3301,
+   "y": 975,
+   "w": 84,
+   "h": 23,
+   "cx": 3343.0,
+   "cy": 986.5,
+   "parent": null
+  },
+  {
+   "name": "Garden",
+   "x": 3124,
+   "y": 979,
+   "w": 161,
+   "h": 41,
+   "cx": 3204.5,
+   "cy": 999.5,
+   "parent": null
+  },
+  {
+   "name": "Buhangin",
+   "x": 3041.5,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 3098.1,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Homes",
+   "x": 2937.7,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2994.2,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Caypombo",
+   "x": 2797.1,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2853.7,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Guyong",
+   "x": 2662.7,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2719.3,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Caysio",
+   "x": 2540.5,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2597.1,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Sta. Maria",
+   "x": 2384,
+   "y": 857,
+   "w": 119,
+   "h": 22,
+   "cx": 2443.5,
+   "cy": 868.0,
+   "parent": null
+  },
+  {
+   "name": "Monumento",
+   "x": 1541,
+   "y": 3085,
+   "w": 415,
+   "h": 42,
+   "cx": 1748.5,
+   "cy": 3106.0,
+   "parent": null
+  },
+  {
+   "name": "5th Ave",
+   "x": 1669,
+   "y": 3264,
+   "w": 259,
+   "h": 51,
+   "cx": 1798.5,
+   "cy": 3289.5,
+   "parent": null
+  }
+ ],
+ "10": [
+  {
+   "name": "Chino Roces",
+   "x": 2325,
+   "y": 4482,
+   "w": 72,
+   "h": 49,
+   "cx": 2361.0,
+   "cy": 4506.5,
+   "parent": null
+  },
+  {
+   "name": "Paseo PBCom",
+   "x": 2541,
+   "y": 4701,
+   "w": 90,
+   "h": 48,
+   "cx": 2586.0,
+   "cy": 4725.0,
+   "parent": null
+  },
+  {
+   "name": "Pasay",
+   "x": 2267,
+   "y": 4726,
+   "w": 69,
+   "h": 28,
+   "cx": 2301.5,
+   "cy": 4740.0,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  },
+  {
+   "name": "Gil Puyat",
+   "x": 1891,
+   "y": 4672,
+   "w": 215,
+   "h": 50,
+   "cx": 1998.5,
+   "cy": 4697.0,
+   "parent": null
+  },
+  {
+   "name": "Bicutan",
+   "x": 1967,
+   "y": 5681,
+   "w": 91,
+   "h": 21,
+   "cx": 2012.5,
+   "cy": 5691.5,
+   "parent": null
+  },
+  {
+   "name": "Sucat",
+   "x": 1984,
+   "y": 5815,
+   "w": 69,
+   "h": 22,
+   "cx": 2018.5,
+   "cy": 5826.0,
+   "parent": null
+  },
+  {
+   "name": "Alabang",
+   "x": 2257,
+   "y": 5955,
+   "w": 237,
+   "h": 61,
+   "cx": 2375.5,
+   "cy": 5985.5,
+   "parent": null
+  }
+ ],
+ "11": [
+  {
+   "name": "Chino Roces",
+   "x": 2325,
+   "y": 4482,
+   "w": 72,
+   "h": 49,
+   "cx": 2361.0,
+   "cy": 4506.5,
+   "parent": null
+  },
+  {
+   "name": "Paseo PBCom",
+   "x": 2541,
+   "y": 4701,
+   "w": 90,
+   "h": 48,
+   "cx": 2586.0,
+   "cy": 4725.0,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  },
+  {
+   "name": "Pasay",
+   "x": 2267,
+   "y": 4726,
+   "w": 69,
+   "h": 28,
+   "cx": 2301.5,
+   "cy": 4740.0,
+   "parent": null
+  },
+  {
+   "name": "Gil Puyat",
+   "x": 1891,
+   "y": 4672,
+   "w": 215,
+   "h": 50,
+   "cx": 1998.5,
+   "cy": 4697.0,
+   "parent": null
+  },
+  {
+   "name": "Bicutan",
+   "x": 1967,
+   "y": 5681,
+   "w": 91,
+   "h": 21,
+   "cx": 2012.5,
+   "cy": 5691.5,
+   "parent": null
+  },
+  {
+   "name": "Sucat",
+   "x": 1984,
+   "y": 5815,
+   "w": 69,
+   "h": 22,
+   "cx": 2018.5,
+   "cy": 5826.0,
+   "parent": null
+  },
+  {
+   "name": "Carmona",
+   "x": 2006.6,
+   "y": 7027,
+   "w": 99.7,
+   "h": 27,
+   "cx": 2056.4,
+   "cy": 7040.5,
+   "parent": "Bancal Terraverde Carmona"
+  },
+  {
+   "name": "Coca-Cola Factory",
+   "x": 2129.2,
+   "y": 7157,
+   "w": 187.5,
+   "h": 57,
+   "cx": 2222.9,
+   "cy": 7185.5,
+   "parent": "Coca-Cola Enchanted Kingdom/ Factory Waltermart Sta. Rosa"
+  },
+  {
+   "name": "Paseo de Carmona",
+   "x": 2224.9,
+   "y": 7018,
+   "w": 119.4,
+   "h": 39,
+   "cx": 2284.7,
+   "cy": 7037.5,
+   "parent": "Paseo de Napocor Olivarez"
+  },
+  {
+   "name": "Napocor",
+   "x": 2348.8,
+   "y": 7018,
+   "w": 119.4,
+   "h": 39,
+   "cx": 2408.5,
+   "cy": 7037.5,
+   "parent": "Paseo de Napocor Olivarez"
+  },
+  {
+   "name": "Enchanted Kingdom / Waltermart Sta. Rosa",
+   "x": 2323.6,
+   "y": 7157,
+   "w": 187.5,
+   "h": 57,
+   "cx": 2417.3,
+   "cy": 7185.5,
+   "parent": "Coca-Cola Enchanted Kingdom/ Factory Waltermart Sta. Rosa"
+  },
+  {
+   "name": "Balibago",
+   "x": 2674,
+   "y": 7094,
+   "w": 193,
+   "h": 53,
+   "cx": 2770.5,
+   "cy": 7120.5,
+   "parent": null
+  }
+ ],
+ "12": [
+  {
+   "name": "Paseo PBCom",
+   "x": 2541,
+   "y": 4701,
+   "w": 90,
+   "h": 48,
+   "cx": 2586.0,
+   "cy": 4725.0,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  },
+  {
+   "name": "Pasay",
+   "x": 2267,
+   "y": 4726,
+   "w": 69,
+   "h": 28,
+   "cx": 2301.5,
+   "cy": 4740.0,
+   "parent": null
+  },
+  {
+   "name": "Gil Puyat",
+   "x": 1891,
+   "y": 4672,
+   "w": 215,
+   "h": 50,
+   "cx": 1998.5,
+   "cy": 4697.0,
+   "parent": null
+  },
+  {
+   "name": "Susana Heights",
+   "x": 2250,
+   "y": 6650,
+   "w": 172,
+   "h": 27,
+   "cx": 2336.0,
+   "cy": 6663.5,
+   "parent": null
+  },
+  {
+   "name": "Southwoods",
+   "x": 2193,
+   "y": 6910,
+   "w": 131,
+   "h": 20,
+   "cx": 2258.5,
+   "cy": 6920.0,
+   "parent": null
+  },
+  {
+   "name": "Olivarez",
+   "x": 2476.5,
+   "y": 7018,
+   "w": 119.4,
+   "h": 39,
+   "cx": 2536.2,
+   "cy": 7037.5,
+   "parent": "Paseo de Napocor Olivarez"
+  },
+  {
+   "name": "Biñan",
+   "x": 2668,
+   "y": 6967,
+   "w": 124,
+   "h": 38,
+   "cx": 2730.0,
+   "cy": 6986.0,
+   "parent": null
+  }
+ ],
+ "14": [
+  {
+   "name": "Balagtas",
+   "x": 1670,
+   "y": 864,
+   "w": 229,
+   "h": 53,
+   "cx": 1784.5,
+   "cy": 890.5,
+   "parent": null
+  },
+  {
+   "name": "Wakas",
+   "x": 1773,
+   "y": 951,
+   "w": 79,
+   "h": 23,
+   "cx": 1812.5,
+   "cy": 962.5,
+   "parent": null
+  },
+  {
+   "name": "Bocaue Crossing",
+   "x": 1646,
+   "y": 1035,
+   "w": 199,
+   "h": 29,
+   "cx": 1745.5,
+   "cy": 1049.5,
+   "parent": null
+  },
+  {
+   "name": "Joners Supermart",
+   "x": 1639,
+   "y": 1152,
+   "w": 214,
+   "h": 28,
+   "cx": 1746.0,
+   "cy": 1166.0,
+   "parent": null
+  },
+  {
+   "name": "Robinsons Easymart Marilao",
+   "x": 1507,
+   "y": 1275,
+   "w": 345,
+   "h": 29,
+   "cx": 1679.5,
+   "cy": 1289.5,
+   "parent": null
+  },
+  {
+   "name": "Marilao Public Market",
+   "x": 1582,
+   "y": 1384,
+   "w": 263,
+   "h": 22,
+   "cx": 1713.5,
+   "cy": 1395.0,
+   "parent": null
+  },
+  {
+   "name": "SM Marilao",
+   "x": 1579,
+   "y": 1495,
+   "w": 297,
+   "h": 41,
+   "cx": 1727.5,
+   "cy": 1515.5,
+   "parent": null
+  },
+  {
+   "name": "Sullera",
+   "x": 1764,
+   "y": 1633,
+   "w": 83,
+   "h": 23,
+   "cx": 1805.5,
+   "cy": 1644.5,
+   "parent": null
+  },
+  {
+   "name": "Malhacan",
+   "x": 1731,
+   "y": 1765,
+   "w": 115,
+   "h": 22,
+   "cx": 1788.5,
+   "cy": 1776.0,
+   "parent": null
+  },
+  {
+   "name": "Meycauayan Doctors Hospital",
+   "x": 1483,
+   "y": 1888,
+   "w": 364,
+   "h": 29,
+   "cx": 1665.0,
+   "cy": 1902.5,
+   "parent": null
+  },
+  {
+   "name": "Malanday",
+   "x": 1726,
+   "y": 2011,
+   "w": 119,
+   "h": 29,
+   "cx": 1785.5,
+   "cy": 2025.5,
+   "parent": null
+  },
+  {
+   "name": "T. Santiago",
+   "x": 1703,
+   "y": 2161,
+   "w": 135,
+   "h": 28,
+   "cx": 1770.5,
+   "cy": 2175.0,
+   "parent": null
+  },
+  {
+   "name": "Dalandanan",
+   "x": 1691,
+   "y": 2279,
+   "w": 145,
+   "h": 23,
+   "cx": 1763.5,
+   "cy": 2290.5,
+   "parent": null
+  },
+  {
+   "name": "Valenzuela City Hall",
+   "x": 1598,
+   "y": 2405,
+   "w": 242,
+   "h": 29,
+   "cx": 1719.0,
+   "cy": 2419.5,
+   "parent": null
+  },
+  {
+   "name": "Karuhatan",
+   "x": 1713,
+   "y": 2522,
+   "w": 122,
+   "h": 22,
+   "cx": 1774.0,
+   "cy": 2533.0,
+   "parent": null
+  },
+  {
+   "name": "SM Valenzuela",
+   "x": 1658,
+   "y": 2645,
+   "w": 179,
+   "h": 23,
+   "cx": 1747.5,
+   "cy": 2656.5,
+   "parent": null
+  },
+  {
+   "name": "Our Lady of Fatima University",
+   "x": 1473,
+   "y": 2764,
+   "w": 364,
+   "h": 29,
+   "cx": 1655.0,
+   "cy": 2778.5,
+   "parent": null
+  },
+  {
+   "name": "Marulas",
+   "x": 1746,
+   "y": 2873,
+   "w": 92,
+   "h": 23,
+   "cx": 1792.0,
+   "cy": 2884.5,
+   "parent": null
+  },
+  {
+   "name": "Victoneta Ave",
+   "x": 1669,
+   "y": 2988,
+   "w": 169,
+   "h": 21,
+   "cx": 1753.5,
+   "cy": 2998.5,
+   "parent": null
+  },
+  {
+   "name": "Monumento",
+   "x": 1541,
+   "y": 3085,
+   "w": 415,
+   "h": 42,
+   "cx": 1748.5,
+   "cy": 3106.0,
+   "parent": null
+  },
+  {
+   "name": "5th Ave",
+   "x": 1669,
+   "y": 3264,
+   "w": 259,
+   "h": 51,
+   "cx": 1798.5,
+   "cy": 3289.5,
+   "parent": null
+  },
+  {
+   "name": "R. Papa",
+   "x": 1736,
+   "y": 3358,
+   "w": 90,
+   "h": 27,
+   "cx": 1781.0,
+   "cy": 3371.5,
+   "parent": null
+  },
+  {
+   "name": "Blumentritt",
+   "x": 1695,
+   "y": 3500,
+   "w": 138,
+   "h": 22,
+   "cx": 1764.0,
+   "cy": 3511.0,
+   "parent": null
+  },
+  {
+   "name": "Abad Santos",
+   "x": 1896,
+   "y": 3434,
+   "w": 155,
+   "h": 22,
+   "cx": 1973.5,
+   "cy": 3445.0,
+   "parent": null
+  },
+  {
+   "name": "Retiro",
+   "x": 2061,
+   "y": 3504,
+   "w": 71,
+   "h": 21,
+   "cx": 2096.5,
+   "cy": 3514.5,
+   "parent": null
+  },
+  {
+   "name": "LTO La Loma",
+   "x": 2257,
+   "y": 3479,
+   "w": 124,
+   "h": 17,
+   "cx": 2319.0,
+   "cy": 3487.5,
+   "parent": null
+  },
+  {
+   "name": "Dapitan / Dangwa",
+   "x": 1982,
+   "y": 3630,
+   "w": 174,
+   "h": 26,
+   "cx": 2069.0,
+   "cy": 3643.0,
+   "parent": null
+  },
+  {
+   "name": "Central",
+   "x": 2025,
+   "y": 3789,
+   "w": 59,
+   "h": 16,
+   "cx": 2054.5,
+   "cy": 3797.0,
+   "parent": null
+  },
+  {
+   "name": "Morayta",
+   "x": 2011,
+   "y": 3823,
+   "w": 62,
+   "h": 17,
+   "cx": 2042.0,
+   "cy": 3831.5,
+   "parent": null
+  },
+  {
+   "name": "Quiapo",
+   "x": 2021,
+   "y": 3952,
+   "w": 135,
+   "h": 29,
+   "cx": 2088.5,
+   "cy": 3966.5,
+   "parent": null
+  },
+  {
+   "name": "United Nations",
+   "x": 2068,
+   "y": 4156,
+   "w": 92,
+   "h": 49,
+   "cx": 2114.0,
+   "cy": 4180.5,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  },
+  {
+   "name": "Cityland Dela Rosa",
+   "x": 2062,
+   "y": 4477,
+   "w": 121,
+   "h": 50,
+   "cx": 2122.5,
+   "cy": 4502.0,
+   "parent": null
+  },
+  {
+   "name": "Vito Cruz",
+   "x": 1813,
+   "y": 4426,
+   "w": 112,
+   "h": 22,
+   "cx": 1869.0,
+   "cy": 4437.0,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "SM Mall of Asia",
+   "x": 1338,
+   "y": 4801,
+   "w": 93,
+   "h": 43,
+   "cx": 1384.5,
+   "cy": 4822.5,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "15": [
+  {
+   "name": "Market! Market!",
+   "x": 3307,
+   "y": 4701,
+   "w": 165,
+   "h": 97,
+   "cx": 3389,
+   "cy": 4750,
+   "parent": null
+  },
+  {
+   "name": "Diego Silang",
+   "x": 2777,
+   "y": 5121,
+   "w": 152,
+   "h": 30,
+   "cx": 2853.0,
+   "cy": 5136.0,
+   "parent": null
+  },
+  {
+   "name": "Waterfun",
+   "x": 2625,
+   "y": 5237,
+   "w": 114,
+   "h": 22,
+   "cx": 2682.0,
+   "cy": 5248.0,
+   "parent": null
+  },
+  {
+   "name": "Taguig-Pateros Hospital",
+   "x": 2373,
+   "y": 5423,
+   "w": 172,
+   "h": 54,
+   "cx": 2459.0,
+   "cy": 5450.0,
+   "parent": null
+  },
+  {
+   "name": "Alabang",
+   "x": 2257,
+   "y": 5955,
+   "w": 237,
+   "h": 61,
+   "cx": 2375.5,
+   "cy": 5985.5,
+   "parent": null
+  }
+ ],
+ "18": [
+  {
+   "name": "Senatorial",
+   "x": 2586,
+   "y": 2895,
+   "w": 123,
+   "h": 23,
+   "cx": 2647.5,
+   "cy": 2906.5,
+   "parent": null
+  },
+  {
+   "name": "Shorthorn Drive",
+   "x": 2456,
+   "y": 2924,
+   "w": 223,
+   "h": 22,
+   "cx": 2567.5,
+   "cy": 2935.0,
+   "parent": null
+  },
+  {
+   "name": "SM North",
+   "x": 2555,
+   "y": 3175,
+   "w": 134,
+   "h": 25,
+   "cx": 2622.0,
+   "cy": 3187.5,
+   "parent": null
+  },
+  {
+   "name": "Visayas Ave",
+   "x": 2759,
+   "y": 2858,
+   "w": 82,
+   "h": 43,
+   "cx": 2800.0,
+   "cy": 2879.5,
+   "parent": null
+  },
+  {
+   "name": "Tandang Sora",
+   "x": 2810,
+   "y": 2800,
+   "w": 96,
+   "h": 45,
+   "cx": 2858.0,
+   "cy": 2822.5,
+   "parent": null
+  },
+  {
+   "name": "Luzon Ave",
+   "x": 2956,
+   "y": 2743,
+   "w": 114,
+   "h": 19,
+   "cx": 3013.0,
+   "cy": 2752.5,
+   "parent": null
+  },
+  {
+   "name": "Diliman Doctors",
+   "x": 3094,
+   "y": 2800,
+   "w": 86,
+   "h": 45,
+   "cx": 3137.0,
+   "cy": 2822.5,
+   "parent": null
+  },
+  {
+   "name": "Matandang Balara",
+   "x": 3301,
+   "y": 3014,
+   "w": 137,
+   "h": 50,
+   "cx": 3369.5,
+   "cy": 3039.0,
+   "parent": null
+  },
+  {
+   "name": "MWSS/Nawasa",
+   "x": 3360,
+   "y": 3207,
+   "w": 187,
+   "h": 24,
+   "cx": 3453.5,
+   "cy": 3219.0,
+   "parent": null
+  },
+  {
+   "name": "UP Town Center",
+   "x": 3358,
+   "y": 3316,
+   "w": 110,
+   "h": 48,
+   "cx": 3413.0,
+   "cy": 3340.0,
+   "parent": null
+  },
+  {
+   "name": "Miriam College",
+   "x": 3353,
+   "y": 3448,
+   "w": 182,
+   "h": 29,
+   "cx": 3444.0,
+   "cy": 3462.5,
+   "parent": null
+  },
+  {
+   "name": "Ateneo de Manila",
+   "x": 3360,
+   "y": 3542,
+   "w": 214,
+   "h": 22,
+   "cx": 3467.0,
+   "cy": 3553.0,
+   "parent": null
+  },
+  {
+   "name": "Katipunan",
+   "x": 3369,
+   "y": 3722,
+   "w": 122,
+   "h": 28,
+   "cx": 3430.0,
+   "cy": 3736.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino Memorial Medical Center",
+   "x": 3374,
+   "y": 3793,
+   "w": 213,
+   "h": 49,
+   "cx": 3480.5,
+   "cy": 3817.5,
+   "parent": null
+  },
+  {
+   "name": "Eastwood",
+   "x": 3375,
+   "y": 3904,
+   "w": 118,
+   "h": 23,
+   "cx": 3434.0,
+   "cy": 3915.5,
+   "parent": null
+  },
+  {
+   "name": "Green Meadows",
+   "x": 3374,
+   "y": 3981,
+   "w": 197,
+   "h": 23,
+   "cx": 3472.5,
+   "cy": 3992.5,
+   "parent": null
+  },
+  {
+   "name": "Bridgetowne",
+   "x": 3376,
+   "y": 4059,
+   "w": 153,
+   "h": 29,
+   "cx": 3452.5,
+   "cy": 4073.5,
+   "parent": null
+  },
+  {
+   "name": "c-5 Ortigas",
+   "x": 3375,
+   "y": 4195,
+   "w": 87,
+   "h": 56,
+   "cx": 3418.5,
+   "cy": 4223.0,
+   "parent": null
+  },
+  {
+   "name": "Tiendesitas",
+   "x": 3111,
+   "y": 4253,
+   "w": 138,
+   "h": 22,
+   "cx": 3180.0,
+   "cy": 4264.0,
+   "parent": null
+  },
+  {
+   "name": "Julia Vargas",
+   "x": 3386,
+   "y": 4303,
+   "w": 139,
+   "h": 29,
+   "cx": 3455.5,
+   "cy": 4317.5,
+   "parent": null
+  },
+  {
+   "name": "Arcovia",
+   "x": 3385,
+   "y": 4365,
+   "w": 91,
+   "h": 21,
+   "cx": 3430.5,
+   "cy": 4375.5,
+   "parent": null
+  },
+  {
+   "name": "McKinley",
+   "x": 3024,
+   "y": 4999,
+   "w": 112,
+   "h": 29,
+   "cx": 3080.0,
+   "cy": 5013.5,
+   "parent": null
+  },
+  {
+   "name": "Venice",
+   "x": 2647,
+   "y": 4934,
+   "w": 81,
+   "h": 21,
+   "cx": 2687.5,
+   "cy": 4944.5,
+   "parent": null
+  },
+  {
+   "name": "Gate",
+   "x": 2365,
+   "y": 5109,
+   "w": 78,
+   "h": 22,
+   "cx": 2404.0,
+   "cy": 5120.0,
+   "parent": null
+  },
+  {
+   "name": "Redemptorist / Park / DFA / Baclaran",
+   "x": 1718,
+   "y": 5078,
+   "w": 215,
+   "h": 42,
+   "cx": 1825.5,
+   "cy": 5099.0,
+   "parent": null
+  },
+  {
+   "name": "Domestic",
+   "x": 1764,
+   "y": 5281,
+   "w": 116,
+   "h": 21,
+   "cx": 1822.0,
+   "cy": 5291.5,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "19": [
+  {
+   "name": "Sapang Palay",
+   "x": 3509,
+   "y": 1153,
+   "w": 304,
+   "h": 53,
+   "cx": 3661.0,
+   "cy": 1179.5,
+   "parent": null
+  },
+  {
+   "name": "Palay Proper",
+   "x": 3265,
+   "y": 1228,
+   "w": 80,
+   "h": 56,
+   "cx": 3305.0,
+   "cy": 1256.0,
+   "parent": null
+  },
+  {
+   "name": "Metrogate San Jose",
+   "x": 3165,
+   "y": 1047,
+   "w": 125,
+   "h": 53,
+   "cx": 3227.5,
+   "cy": 1073.5,
+   "parent": null
+  },
+  {
+   "name": "San Jose Bayan",
+   "x": 3076,
+   "y": 1236,
+   "w": 102,
+   "h": 55,
+   "cx": 3127.0,
+   "cy": 1263.5,
+   "parent": null
+  },
+  {
+   "name": "Muzon",
+   "x": 2925,
+   "y": 1232,
+   "w": 82,
+   "h": 21,
+   "cx": 2966.0,
+   "cy": 1242.5,
+   "parent": null
+  },
+  {
+   "name": "View",
+   "x": 2792,
+   "y": 1256,
+   "w": 54,
+   "h": 19,
+   "cx": 2819.0,
+   "cy": 1265.5,
+   "parent": null
+  },
+  {
+   "name": "Mountain View",
+   "x": 2765.6,
+   "y": 1232,
+   "w": 101.4,
+   "h": 43,
+   "cx": 2816.2,
+   "cy": 1253.5,
+   "parent": "Loma de Mountain Gato"
+  },
+  {
+   "name": "Loma de Gato",
+   "x": 2656.1,
+   "y": 1232,
+   "w": 101.4,
+   "h": 43,
+   "cx": 2706.8,
+   "cy": 1253.5,
+   "parent": "Loma de Mountain Gato"
+  },
+  {
+   "name": "Prenza",
+   "x": 2525,
+   "y": 1234,
+   "w": 82,
+   "h": 21,
+   "cx": 2566.0,
+   "cy": 1244.5,
+   "parent": null
+  },
+  {
+   "name": "Divine Mercy",
+   "x": 2397,
+   "y": 1231,
+   "w": 77,
+   "h": 55,
+   "cx": 2435.5,
+   "cy": 1258.5,
+   "parent": null
+  },
+  {
+   "name": "Vitarich",
+   "x": 2244,
+   "y": 1226,
+   "w": 92,
+   "h": 23,
+   "cx": 2290.0,
+   "cy": 1237.5,
+   "parent": null
+  },
+  {
+   "name": "Rivera",
+   "x": 2260,
+   "y": 3282,
+   "w": 128,
+   "h": 28,
+   "cx": 2324.0,
+   "cy": 3296.0,
+   "parent": null
+  },
+  {
+   "name": "LTO La Loma",
+   "x": 2257,
+   "y": 3479,
+   "w": 124,
+   "h": 17,
+   "cx": 2319.0,
+   "cy": 3487.5,
+   "parent": null
+  },
+  {
+   "name": "Retiro",
+   "x": 2061,
+   "y": 3504,
+   "w": 71,
+   "h": 21,
+   "cx": 2096.5,
+   "cy": 3514.5,
+   "parent": null
+  },
+  {
+   "name": "Dapitan / Dangwa",
+   "x": 1982,
+   "y": 3630,
+   "w": 174,
+   "h": 26,
+   "cx": 2069.0,
+   "cy": 3643.0,
+   "parent": null
+  },
+  {
+   "name": "Doroteo Jose",
+   "x": 1538,
+   "y": 3894,
+   "w": 289,
+   "h": 46,
+   "cx": 1682.5,
+   "cy": 3917.0,
+   "parent": null
+  }
+ ],
+ "21": [
+  {
+   "name": "Sapang Palay",
+   "x": 3509,
+   "y": 1153,
+   "w": 304,
+   "h": 53,
+   "cx": 3661.0,
+   "cy": 1179.5,
+   "parent": null
+  },
+  {
+   "name": "Palay Proper",
+   "x": 3265,
+   "y": 1228,
+   "w": 80,
+   "h": 56,
+   "cx": 3305.0,
+   "cy": 1256.0,
+   "parent": null
+  },
+  {
+   "name": "Metrogate San Jose",
+   "x": 3165,
+   "y": 1047,
+   "w": 125,
+   "h": 53,
+   "cx": 3227.5,
+   "cy": 1073.5,
+   "parent": null
+  },
+  {
+   "name": "Bulac",
+   "x": 2943,
+   "y": 1093,
+   "w": 64,
+   "h": 23,
+   "cx": 2975.0,
+   "cy": 1104.5,
+   "parent": null
+  },
+  {
+   "name": "Catmon",
+   "x": 2763.6,
+   "y": 1042,
+   "w": 113.9,
+   "h": 56,
+   "cx": 2820.5,
+   "cy": 1070.0,
+   "parent": "Cabuco Hospital Catmon"
+  },
+  {
+   "name": "Cabuco Hospital",
+   "x": 2640.6,
+   "y": 1042,
+   "w": 113.9,
+   "h": 56,
+   "cx": 2697.5,
+   "cy": 1070.0,
+   "parent": "Cabuco Hospital Catmon"
+  },
+  {
+   "name": "Caysio",
+   "x": 2540.5,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2597.1,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Sta. Maria Proper",
+   "x": 2445,
+   "y": 1023,
+   "w": 118,
+   "h": 55,
+   "cx": 2504.0,
+   "cy": 1050.5,
+   "parent": null
+  },
+  {
+   "name": "Sta. Maria",
+   "x": 2384,
+   "y": 857,
+   "w": 119,
+   "h": 22,
+   "cx": 2443.5,
+   "cy": 868.0,
+   "parent": null
+  },
+  {
+   "name": "Bagong Barrio",
+   "x": 2010,
+   "y": 3175,
+   "w": 91,
+   "h": 48,
+   "cx": 2055.5,
+   "cy": 3199.0,
+   "parent": null
+  },
+  {
+   "name": "LTO La Loma",
+   "x": 2257,
+   "y": 3479,
+   "w": 124,
+   "h": 17,
+   "cx": 2319.0,
+   "cy": 3487.5,
+   "parent": null
+  },
+  {
+   "name": "Retiro",
+   "x": 2061,
+   "y": 3504,
+   "w": 71,
+   "h": 21,
+   "cx": 2096.5,
+   "cy": 3514.5,
+   "parent": null
+  },
+  {
+   "name": "Dapitan / Dangwa",
+   "x": 1982,
+   "y": 3630,
+   "w": 174,
+   "h": 26,
+   "cx": 2069.0,
+   "cy": 3643.0,
+   "parent": null
+  },
+  {
+   "name": "Doroteo Jose",
+   "x": 1538,
+   "y": 3894,
+   "w": 289,
+   "h": 46,
+   "cx": 1682.5,
+   "cy": 3917.0,
+   "parent": null
+  }
+ ],
+ "23": [
+  {
+   "name": "Alabang",
+   "x": 2257,
+   "y": 5955,
+   "w": 237,
+   "h": 61,
+   "cx": 2375.5,
+   "cy": 5985.5,
+   "parent": null
+  },
+  {
+   "name": "ATC",
+   "x": 1917,
+   "y": 6027,
+   "w": 116,
+   "h": 24,
+   "cx": 1975.0,
+   "cy": 6039.0,
+   "parent": null
+  },
+  {
+   "name": "South Station",
+   "x": 1820.2,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1850.2,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Marcos Alvarez",
+   "x": 1771.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1801.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Casimiro",
+   "x": 1706.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1736.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Perpetual Help",
+   "x": 1631.7,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1661.8,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Longos",
+   "x": 1598,
+   "y": 5940,
+   "w": 69,
+   "h": 22,
+   "cx": 1632.5,
+   "cy": 5951.0,
+   "parent": null
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "Vito Cruz",
+   "x": 1813,
+   "y": 4426,
+   "w": 112,
+   "h": 22,
+   "cx": 1869.0,
+   "cy": 4437.0,
+   "parent": null
+  },
+  {
+   "name": "Cityland Dela Rosa",
+   "x": 2062,
+   "y": 4477,
+   "w": 121,
+   "h": 50,
+   "cx": 2122.5,
+   "cy": 4502.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "United Nations",
+   "x": 2068,
+   "y": 4156,
+   "w": 92,
+   "h": 49,
+   "cx": 2114.0,
+   "cy": 4180.5,
+   "parent": null
+  },
+  {
+   "name": "Lawton",
+   "x": 1669,
+   "y": 4098,
+   "w": 161,
+   "h": 38,
+   "cx": 1749.5,
+   "cy": 4117.0,
+   "parent": null
+  }
+ ],
+ "24": [
+  {
+   "name": "Alabang",
+   "x": 2257,
+   "y": 5955,
+   "w": 237,
+   "h": 61,
+   "cx": 2375.5,
+   "cy": 5985.5,
+   "parent": null
+  },
+  {
+   "name": "Pasay",
+   "x": 2267,
+   "y": 4726,
+   "w": 69,
+   "h": 28,
+   "cx": 2301.5,
+   "cy": 4740.0,
+   "parent": null
+  },
+  {
+   "name": "Gil Puyat",
+   "x": 1891,
+   "y": 4672,
+   "w": 215,
+   "h": 50,
+   "cx": 1998.5,
+   "cy": 4697.0,
+   "parent": null
+  },
+  {
+   "name": "Vito Cruz/Zobel Roxas",
+   "x": 2232,
+   "y": 4438,
+   "w": 269,
+   "h": 25,
+   "cx": 2366.5,
+   "cy": 4450.5,
+   "parent": null
+  },
+  {
+   "name": "San Andres",
+   "x": 2231,
+   "y": 4383,
+   "w": 138,
+   "h": 23,
+   "cx": 2300.0,
+   "cy": 4394.5,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "United Nations",
+   "x": 2068,
+   "y": 4156,
+   "w": 92,
+   "h": 49,
+   "cx": 2114.0,
+   "cy": 4180.5,
+   "parent": null
+  },
+  {
+   "name": "Lawton",
+   "x": 1669,
+   "y": 4098,
+   "w": 161,
+   "h": 38,
+   "cx": 1749.5,
+   "cy": 4117.0,
+   "parent": null
+  }
+ ],
+ "26": [
+  {
+   "name": "Cavite City",
+   "x": 931,
+   "y": 5710,
+   "w": 243,
+   "h": 52,
+   "cx": 1052.5,
+   "cy": 5736.0,
+   "parent": null
+  },
+  {
+   "name": "Ronquillo",
+   "x": 874,
+   "y": 5859,
+   "w": 115,
+   "h": 30,
+   "cx": 931.5,
+   "cy": 5874.0,
+   "parent": null
+  },
+  {
+   "name": "Cavite Medical Center",
+   "x": 725,
+   "y": 5939,
+   "w": 265,
+   "h": 23,
+   "cx": 857.5,
+   "cy": 5950.5,
+   "parent": null
+  },
+  {
+   "name": "Noveleta",
+   "x": 923,
+   "y": 6020,
+   "w": 108,
+   "h": 23,
+   "cx": 977.0,
+   "cy": 6031.5,
+   "parent": null
+  },
+  {
+   "name": "Kawit",
+   "x": 998,
+   "y": 6091,
+   "w": 66,
+   "h": 21,
+   "cx": 1031.0,
+   "cy": 6101.5,
+   "parent": null
+  },
+  {
+   "name": "Zeus",
+   "x": 1079,
+   "y": 6152,
+   "w": 49,
+   "h": 18,
+   "cx": 1103.5,
+   "cy": 6161.0,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "27": [
+  {
+   "name": "Pala-Pala",
+   "x": 1383,
+   "y": 7020,
+   "w": 212,
+   "h": 40,
+   "cx": 1489.0,
+   "cy": 7040.0,
+   "parent": null
+  },
+  {
+   "name": "Walter Dasma/ Dasma Bayan",
+   "x": 1523,
+   "y": 6824,
+   "w": 171,
+   "h": 52,
+   "cx": 1608.5,
+   "cy": 6850.0,
+   "parent": null
+  },
+  {
+   "name": "Salitran",
+   "x": 1530,
+   "y": 6725,
+   "w": 91,
+   "h": 23,
+   "cx": 1575.5,
+   "cy": 6736.5,
+   "parent": null
+  },
+  {
+   "name": "The District Imus",
+   "x": 1529,
+   "y": 6593,
+   "w": 140,
+   "h": 50,
+   "cx": 1599.0,
+   "cy": 6618.0,
+   "parent": null
+  },
+  {
+   "name": "Robinsons Imus",
+   "x": 1530,
+   "y": 6499,
+   "w": 125,
+   "h": 50,
+   "cx": 1592.5,
+   "cy": 6524.0,
+   "parent": null
+  },
+  {
+   "name": "Lumina",
+   "x": 1531,
+   "y": 6446,
+   "w": 89,
+   "h": 22,
+   "cx": 1575.5,
+   "cy": 6457.0,
+   "parent": null
+  },
+  {
+   "name": "Palico",
+   "x": 1529,
+   "y": 6377,
+   "w": 71,
+   "h": 22,
+   "cx": 1564.5,
+   "cy": 6388.0,
+   "parent": null
+  },
+  {
+   "name": "Angelus",
+   "x": 1523,
+   "y": 6299,
+   "w": 97,
+   "h": 29,
+   "cx": 1571.5,
+   "cy": 6313.5,
+   "parent": null
+  },
+  {
+   "name": "Habay",
+   "x": 1372,
+   "y": 6240,
+   "w": 53,
+   "h": 20,
+   "cx": 1398.5,
+   "cy": 6250.0,
+   "parent": null
+  },
+  {
+   "name": "Niog",
+   "x": 1364,
+   "y": 6123,
+   "w": 55,
+   "h": 28,
+   "cx": 1391.5,
+   "cy": 6137.0,
+   "parent": null
+  },
+  {
+   "name": "Talaba",
+   "x": 1550.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1580.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "Manila Zoo",
+   "x": 1745,
+   "y": 4302,
+   "w": 125,
+   "h": 21,
+   "cx": 1807.5,
+   "cy": 4312.5,
+   "parent": null
+  },
+  {
+   "name": "Lawton",
+   "x": 1669,
+   "y": 4098,
+   "w": 161,
+   "h": 38,
+   "cx": 1749.5,
+   "cy": 4117.0,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  }
+ ],
+ "28": [
+  {
+   "name": "Naic",
+   "x": 475,
+   "y": 6932,
+   "w": 95,
+   "h": 38,
+   "cx": 522.5,
+   "cy": 6951.0,
+   "parent": null
+  },
+  {
+   "name": "Capipisa",
+   "x": 525,
+   "y": 6758,
+   "w": 103,
+   "h": 28,
+   "cx": 576.5,
+   "cy": 6772.0,
+   "parent": null
+  },
+  {
+   "name": "Amaya",
+   "x": 661,
+   "y": 6614,
+   "w": 85,
+   "h": 28,
+   "cx": 703.5,
+   "cy": 6628.0,
+   "parent": null
+  },
+  {
+   "name": "Tanza",
+   "x": 763,
+   "y": 6508,
+   "w": 72,
+   "h": 21,
+   "cx": 799.0,
+   "cy": 6518.5,
+   "parent": null
+  },
+  {
+   "name": "Tejero",
+   "x": 824,
+   "y": 6433,
+   "w": 74,
+   "h": 28,
+   "cx": 861.0,
+   "cy": 6447.0,
+   "parent": null
+  },
+  {
+   "name": "EPZA",
+   "x": 895,
+   "y": 6370,
+   "w": 64,
+   "h": 21,
+   "cx": 927.0,
+   "cy": 6380.5,
+   "parent": null
+  },
+  {
+   "name": "Evo City",
+   "x": 862,
+   "y": 6255,
+   "w": 185,
+   "h": 51,
+   "cx": 954.5,
+   "cy": 6280.5,
+   "parent": null
+  },
+  {
+   "name": "Gahak",
+   "x": 1026,
+   "y": 6189,
+   "w": 75,
+   "h": 23,
+   "cx": 1063.5,
+   "cy": 6200.5,
+   "parent": null
+  },
+  {
+   "name": "Zeus",
+   "x": 1079,
+   "y": 6152,
+   "w": 49,
+   "h": 18,
+   "cx": 1103.5,
+   "cy": 6161.0,
+   "parent": null
+  },
+  {
+   "name": "Island Cove",
+   "x": 1217,
+   "y": 6159,
+   "w": 96,
+   "h": 15,
+   "cx": 1265.0,
+   "cy": 6166.5,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "30": [
+  {
+   "name": "Balibago",
+   "x": 2674,
+   "y": 7094,
+   "w": 193,
+   "h": 53,
+   "cx": 2770.5,
+   "cy": 7120.5,
+   "parent": null
+  },
+  {
+   "name": "Enchanted Kingdom / Waltermart Sta. Rosa",
+   "x": 2323.6,
+   "y": 7157,
+   "w": 187.5,
+   "h": 57,
+   "cx": 2417.3,
+   "cy": 7185.5,
+   "parent": "Coca-Cola Enchanted Kingdom/ Factory Waltermart Sta. Rosa"
+  },
+  {
+   "name": "Napocor",
+   "x": 2348.8,
+   "y": 7018,
+   "w": 119.4,
+   "h": 39,
+   "cx": 2408.5,
+   "cy": 7037.5,
+   "parent": "Paseo de Napocor Olivarez"
+  },
+  {
+   "name": "Paseo de Carmona",
+   "x": 2224.9,
+   "y": 7018,
+   "w": 119.4,
+   "h": 39,
+   "cx": 2284.7,
+   "cy": 7037.5,
+   "parent": "Paseo de Napocor Olivarez"
+  },
+  {
+   "name": "Coca-Cola Factory",
+   "x": 2129.2,
+   "y": 7157,
+   "w": 187.5,
+   "h": 57,
+   "cx": 2222.9,
+   "cy": 7185.5,
+   "parent": "Coca-Cola Enchanted Kingdom/ Factory Waltermart Sta. Rosa"
+  },
+  {
+   "name": "Southwoods",
+   "x": 2193,
+   "y": 6910,
+   "w": 131,
+   "h": 20,
+   "cx": 2258.5,
+   "cy": 6920.0,
+   "parent": null
+  },
+  {
+   "name": "Susana Heights",
+   "x": 2250,
+   "y": 6650,
+   "w": 172,
+   "h": 27,
+   "cx": 2336.0,
+   "cy": 6663.5,
+   "parent": null
+  },
+  {
+   "name": "Pasay",
+   "x": 2267,
+   "y": 4726,
+   "w": 69,
+   "h": 28,
+   "cx": 2301.5,
+   "cy": 4740.0,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "Gil Puyat",
+   "x": 1891,
+   "y": 4672,
+   "w": 215,
+   "h": 50,
+   "cx": 1998.5,
+   "cy": 4697.0,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "31": [
+  {
+   "name": "Trece Martires",
+   "x": 735,
+   "y": 6959,
+   "w": 314,
+   "h": 38,
+   "cx": 892.0,
+   "cy": 6978.0,
+   "parent": null
+  },
+  {
+   "name": "H. Perez",
+   "x": 1146.6,
+   "y": 7027,
+   "w": 96.8,
+   "h": 25,
+   "cx": 1195.0,
+   "cy": 7039.5,
+   "parent": "H. Perez Manggahan"
+  },
+  {
+   "name": "Manggahan",
+   "x": 1230.2,
+   "y": 7027,
+   "w": 96.8,
+   "h": 25,
+   "cx": 1278.6,
+   "cy": 7039.5,
+   "parent": "H. Perez Manggahan"
+  },
+  {
+   "name": "Langkaan",
+   "x": 1324,
+   "y": 6943,
+   "w": 28,
+   "h": 14,
+   "cx": 1338.0,
+   "cy": 6950.0,
+   "parent": null
+  },
+  {
+   "name": "Pala-Pala",
+   "x": 1383,
+   "y": 7020,
+   "w": 212,
+   "h": 40,
+   "cx": 1489.0,
+   "cy": 7040.0,
+   "parent": null
+  },
+  {
+   "name": "Walter Dasma/ Dasma Bayan",
+   "x": 1523,
+   "y": 6824,
+   "w": 171,
+   "h": 52,
+   "cx": 1608.5,
+   "cy": 6850.0,
+   "parent": null
+  },
+  {
+   "name": "Salitran",
+   "x": 1530,
+   "y": 6725,
+   "w": 91,
+   "h": 23,
+   "cx": 1575.5,
+   "cy": 6736.5,
+   "parent": null
+  },
+  {
+   "name": "The District Imus",
+   "x": 1529,
+   "y": 6593,
+   "w": 140,
+   "h": 50,
+   "cx": 1599.0,
+   "cy": 6618.0,
+   "parent": null
+  },
+  {
+   "name": "Robinsons Imus",
+   "x": 1530,
+   "y": 6499,
+   "w": 125,
+   "h": 50,
+   "cx": 1592.5,
+   "cy": 6524.0,
+   "parent": null
+  },
+  {
+   "name": "Lumina",
+   "x": 1531,
+   "y": 6446,
+   "w": 89,
+   "h": 22,
+   "cx": 1575.5,
+   "cy": 6457.0,
+   "parent": null
+  },
+  {
+   "name": "Palico",
+   "x": 1529,
+   "y": 6377,
+   "w": 71,
+   "h": 22,
+   "cx": 1564.5,
+   "cy": 6388.0,
+   "parent": null
+  },
+  {
+   "name": "Angelus",
+   "x": 1523,
+   "y": 6299,
+   "w": 97,
+   "h": 29,
+   "cx": 1571.5,
+   "cy": 6313.5,
+   "parent": null
+  },
+  {
+   "name": "Habay",
+   "x": 1372,
+   "y": 6240,
+   "w": 53,
+   "h": 20,
+   "cx": 1398.5,
+   "cy": 6250.0,
+   "parent": null
+  },
+  {
+   "name": "Niog",
+   "x": 1364,
+   "y": 6123,
+   "w": 55,
+   "h": 28,
+   "cx": 1391.5,
+   "cy": 6137.0,
+   "parent": null
+  },
+  {
+   "name": "Talaba",
+   "x": 1550.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1580.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "32": [
+  {
+   "name": "Puregold Paliparan",
+   "x": 1769,
+   "y": 6779,
+   "w": 111,
+   "h": 56,
+   "cx": 1824.5,
+   "cy": 6807.0,
+   "parent": null
+  },
+  {
+   "name": "Gen. Mariano Alvarez",
+   "x": 1830,
+   "y": 6864,
+   "w": 215,
+   "h": 63,
+   "cx": 1937.5,
+   "cy": 6895.5,
+   "parent": null
+  },
+  {
+   "name": "Salawag",
+   "x": 1768,
+   "y": 6675,
+   "w": 100,
+   "h": 29,
+   "cx": 1818.0,
+   "cy": 6689.5,
+   "parent": null
+  },
+  {
+   "name": "The District Dasma",
+   "x": 1765,
+   "y": 6587,
+   "w": 139,
+   "h": 50,
+   "cx": 1834.5,
+   "cy": 6612.0,
+   "parent": null
+  },
+  {
+   "name": "SM Molino / SOMO",
+   "x": 1771,
+   "y": 6508,
+   "w": 142,
+   "h": 50,
+   "cx": 1842.0,
+   "cy": 6533.0,
+   "parent": null
+  },
+  {
+   "name": "Avenida Rizal",
+   "x": 1774,
+   "y": 6388,
+   "w": 163,
+   "h": 23,
+   "cx": 1855.5,
+   "cy": 6399.5,
+   "parent": null
+  },
+  {
+   "name": "Bacoor City Hall",
+   "x": 1682,
+   "y": 6237,
+   "w": 142,
+   "h": 23,
+   "cx": 1753.0,
+   "cy": 6248.5,
+   "parent": null
+  },
+  {
+   "name": "Niog",
+   "x": 1578,
+   "y": 6248,
+   "w": 31,
+   "h": 22,
+   "cx": 1593.5,
+   "cy": 6259.0,
+   "parent": null
+  },
+  {
+   "name": "NOMO",
+   "x": 1635,
+   "y": 6166,
+   "w": 85,
+   "h": 22,
+   "cx": 1677.5,
+   "cy": 6177.0,
+   "parent": null
+  },
+  {
+   "name": "Talaba",
+   "x": 1550.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1580.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "33": [
+  {
+   "name": "SM North",
+   "x": 2555,
+   "y": 3175,
+   "w": 134,
+   "h": 25,
+   "cx": 2622.0,
+   "cy": 3187.5,
+   "parent": null
+  },
+  {
+   "name": "Shorthorn Drive",
+   "x": 2456,
+   "y": 2924,
+   "w": 223,
+   "h": 22,
+   "cx": 2567.5,
+   "cy": 2935.0,
+   "parent": null
+  },
+  {
+   "name": "Senatorial",
+   "x": 2586,
+   "y": 2895,
+   "w": 123,
+   "h": 23,
+   "cx": 2647.5,
+   "cy": 2906.5,
+   "parent": null
+  },
+  {
+   "name": "Visayas Ave",
+   "x": 2759,
+   "y": 2858,
+   "w": 82,
+   "h": 43,
+   "cx": 2800.0,
+   "cy": 2879.5,
+   "parent": null
+  },
+  {
+   "name": "Tandang Sora",
+   "x": 2521,
+   "y": 2807,
+   "w": 167,
+   "h": 29,
+   "cx": 2604.5,
+   "cy": 2821.5,
+   "parent": null
+  },
+  {
+   "name": "Sauyo",
+   "x": 2646,
+   "y": 2632,
+   "w": 74,
+   "h": 29,
+   "cx": 2683.0,
+   "cy": 2646.5,
+   "parent": null
+  },
+  {
+   "name": "Bernardino General Hospital",
+   "x": 2569,
+   "y": 2513,
+   "w": 203,
+   "h": 56,
+   "cx": 2670.5,
+   "cy": 2541.0,
+   "parent": null
+  },
+  {
+   "name": "Diamond Ave",
+   "x": 2686,
+   "y": 2395,
+   "w": 163,
+   "h": 23,
+   "cx": 2767.5,
+   "cy": 2406.5,
+   "parent": null
+  },
+  {
+   "name": "Nitang Ave",
+   "x": 2773,
+   "y": 2279,
+   "w": 130,
+   "h": 28,
+   "cx": 2838.0,
+   "cy": 2293.0,
+   "parent": null
+  },
+  {
+   "name": "Novaliches Bayan",
+   "x": 2735,
+   "y": 2198,
+   "w": 213,
+   "h": 29,
+   "cx": 2841.5,
+   "cy": 2212.5,
+   "parent": null
+  },
+  {
+   "name": "Jordan Plains",
+   "x": 2835,
+   "y": 2117,
+   "w": 158,
+   "h": 27,
+   "cx": 2914.0,
+   "cy": 2130.5,
+   "parent": null
+  },
+  {
+   "name": "Zabarte Nova Stop",
+   "x": 3095,
+   "y": 2044.9,
+   "w": 286,
+   "h": 33.3,
+   "cx": 3252.3,
+   "cy": 2061.6,
+   "parent": "Fairview Zabarte Nova Stop"
+  },
+  {
+   "name": "Fairview",
+   "x": 3095,
+   "y": 2004,
+   "w": 150,
+   "h": 36,
+   "cx": 3170,
+   "cy": 2022,
+   "parent": null
+  }
+ ],
+ "37": [
+  {
+   "name": "VGC",
+   "x": 2270,
+   "y": 2451,
+   "w": 219,
+   "h": 96,
+   "cx": 2379.5,
+   "cy": 2499.0,
+   "parent": null
+  },
+  {
+   "name": "Rivera",
+   "x": 2260,
+   "y": 3282,
+   "w": 128,
+   "h": 28,
+   "cx": 2324.0,
+   "cy": 3296.0,
+   "parent": null
+  },
+  {
+   "name": "5th Ave",
+   "x": 1669,
+   "y": 3264,
+   "w": 259,
+   "h": 51,
+   "cx": 1798.5,
+   "cy": 3289.5,
+   "parent": null
+  },
+  {
+   "name": "Monumento",
+   "x": 1541,
+   "y": 3085,
+   "w": 415,
+   "h": 42,
+   "cx": 1748.5,
+   "cy": 3106.0,
+   "parent": null
+  }
+ ],
+ "39": [
+  {
+   "name": "Pacita",
+   "x": 2712,
+   "y": 6862,
+   "w": 134,
+   "h": 38,
+   "cx": 2779.0,
+   "cy": 6881.0,
+   "parent": null
+  },
+  {
+   "name": "Rosario Chrysanthemum",
+   "x": 2310,
+   "y": 6842,
+   "w": 276,
+   "h": 27,
+   "cx": 2448.0,
+   "cy": 6855.5,
+   "parent": null
+  },
+  {
+   "name": "Southwoods",
+   "x": 2193,
+   "y": 6910,
+   "w": 131,
+   "h": 20,
+   "cx": 2258.5,
+   "cy": 6920.0,
+   "parent": null
+  },
+  {
+   "name": "Susana Heights",
+   "x": 2250,
+   "y": 6650,
+   "w": 172,
+   "h": 27,
+   "cx": 2336.0,
+   "cy": 6663.5,
+   "parent": null
+  },
+  {
+   "name": "Alabang",
+   "x": 2257,
+   "y": 5955,
+   "w": 237,
+   "h": 61,
+   "cx": 2375.5,
+   "cy": 5985.5,
+   "parent": null
+  },
+  {
+   "name": "Market! Market!",
+   "x": 3307,
+   "y": 4701,
+   "w": 165,
+   "h": 97,
+   "cx": 3389,
+   "cy": 4750,
+   "parent": null
+  }
+ ],
+ "40": [
+  {
+   "name": "Buendia",
+   "x": 2738,
+   "y": 4715,
+   "w": 98,
+   "h": 22,
+   "cx": 2787,
+   "cy": 4726,
+   "parent": null
+  },
+  {
+   "name": "Alabang",
+   "x": 2257,
+   "y": 5955,
+   "w": 237,
+   "h": 61,
+   "cx": 2375.5,
+   "cy": 5985.5,
+   "parent": null
+  }
+ ],
+ "42": [
+  {
+   "name": "SM Marilao",
+   "x": 1579,
+   "y": 1495,
+   "w": 297,
+   "h": 41,
+   "cx": 1727.5,
+   "cy": 1515.5,
+   "parent": null
+  },
+  {
+   "name": "Sullera",
+   "x": 1764,
+   "y": 1633,
+   "w": 83,
+   "h": 23,
+   "cx": 1805.5,
+   "cy": 1644.5,
+   "parent": null
+  },
+  {
+   "name": "Malhacan",
+   "x": 1731,
+   "y": 1765,
+   "w": 115,
+   "h": 22,
+   "cx": 1788.5,
+   "cy": 1776.0,
+   "parent": null
+  },
+  {
+   "name": "Meycauayan Doctors Hospital",
+   "x": 1483,
+   "y": 1888,
+   "w": 364,
+   "h": 29,
+   "cx": 1665.0,
+   "cy": 1902.5,
+   "parent": null
+  },
+  {
+   "name": "Malanday",
+   "x": 1726,
+   "y": 2011,
+   "w": 119,
+   "h": 29,
+   "cx": 1785.5,
+   "cy": 2025.5,
+   "parent": null
+  },
+  {
+   "name": "T. Santiago",
+   "x": 1703,
+   "y": 2161,
+   "w": 135,
+   "h": 28,
+   "cx": 1770.5,
+   "cy": 2175.0,
+   "parent": null
+  },
+  {
+   "name": "Dalandanan",
+   "x": 1691,
+   "y": 2279,
+   "w": 145,
+   "h": 23,
+   "cx": 1763.5,
+   "cy": 2290.5,
+   "parent": null
+  },
+  {
+   "name": "Valenzuela City Hall",
+   "x": 1598,
+   "y": 2405,
+   "w": 242,
+   "h": 29,
+   "cx": 1719.0,
+   "cy": 2419.5,
+   "parent": null
+  },
+  {
+   "name": "Karuhatan",
+   "x": 1713,
+   "y": 2522,
+   "w": 122,
+   "h": 22,
+   "cx": 1774.0,
+   "cy": 2533.0,
+   "parent": null
+  },
+  {
+   "name": "SM Valenzuela",
+   "x": 1658,
+   "y": 2645,
+   "w": 179,
+   "h": 23,
+   "cx": 1747.5,
+   "cy": 2656.5,
+   "parent": null
+  },
+  {
+   "name": "Our Lady of Fatima University",
+   "x": 1473,
+   "y": 2764,
+   "w": 364,
+   "h": 29,
+   "cx": 1655.0,
+   "cy": 2778.5,
+   "parent": null
+  },
+  {
+   "name": "Marulas",
+   "x": 1746,
+   "y": 2873,
+   "w": 92,
+   "h": 23,
+   "cx": 1792.0,
+   "cy": 2884.5,
+   "parent": null
+  },
+  {
+   "name": "Victoneta Ave",
+   "x": 1669,
+   "y": 2988,
+   "w": 169,
+   "h": 21,
+   "cx": 1753.5,
+   "cy": 2998.5,
+   "parent": null
+  },
+  {
+   "name": "Monumento",
+   "x": 1541,
+   "y": 3085,
+   "w": 415,
+   "h": 42,
+   "cx": 1748.5,
+   "cy": 3106.0,
+   "parent": null
+  },
+  {
+   "name": "5th Ave",
+   "x": 1669,
+   "y": 3264,
+   "w": 259,
+   "h": 51,
+   "cx": 1798.5,
+   "cy": 3289.5,
+   "parent": null
+  },
+  {
+   "name": "R. Papa",
+   "x": 1736,
+   "y": 3358,
+   "w": 90,
+   "h": 27,
+   "cx": 1781.0,
+   "cy": 3371.5,
+   "parent": null
+  },
+  {
+   "name": "Abad Santos",
+   "x": 1896,
+   "y": 3434,
+   "w": 155,
+   "h": 22,
+   "cx": 1973.5,
+   "cy": 3445.0,
+   "parent": null
+  },
+  {
+   "name": "Blumentritt",
+   "x": 1695,
+   "y": 3500,
+   "w": 138,
+   "h": 22,
+   "cx": 1764.0,
+   "cy": 3511.0,
+   "parent": null
+  },
+  {
+   "name": "Tayuman",
+   "x": 1737,
+   "y": 3591,
+   "w": 97,
+   "h": 22,
+   "cx": 1785.5,
+   "cy": 3602.0,
+   "parent": null
+  },
+  {
+   "name": "Bambang",
+   "x": 1700,
+   "y": 3679,
+   "w": 115,
+   "h": 29,
+   "cx": 1757.5,
+   "cy": 3693.5,
+   "parent": null
+  },
+  {
+   "name": "Doroteo Jose",
+   "x": 1538,
+   "y": 3894,
+   "w": 289,
+   "h": 46,
+   "cx": 1682.5,
+   "cy": 3917.0,
+   "parent": null
+  },
+  {
+   "name": "Carriedo/Escolta",
+   "x": 1632,
+   "y": 3978,
+   "w": 201,
+   "h": 25,
+   "cx": 1732.5,
+   "cy": 3990.5,
+   "parent": null
+  },
+  {
+   "name": "United Nations",
+   "x": 2068,
+   "y": 4156,
+   "w": 92,
+   "h": 49,
+   "cx": 2114.0,
+   "cy": 4180.5,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  },
+  {
+   "name": "Vito Cruz",
+   "x": 1813,
+   "y": 4426,
+   "w": 112,
+   "h": 22,
+   "cx": 1869.0,
+   "cy": 4437.0,
+   "parent": null
+  },
+  {
+   "name": "Cityland Dela Rosa",
+   "x": 2062,
+   "y": 4477,
+   "w": 121,
+   "h": 50,
+   "cx": 2122.5,
+   "cy": 4502.0,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  }
+ ],
+ "45": [
+  {
+   "name": "Paseo PBCom",
+   "x": 2541,
+   "y": 4701,
+   "w": 90,
+   "h": 48,
+   "cx": 2586.0,
+   "cy": 4725.0,
+   "parent": null
+  },
+  {
+   "name": "Buendia",
+   "x": 2738,
+   "y": 4715,
+   "w": 98,
+   "h": 22,
+   "cx": 2787,
+   "cy": 4726,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  },
+  {
+   "name": "Gate",
+   "x": 2365,
+   "y": 5109,
+   "w": 78,
+   "h": 22,
+   "cx": 2404.0,
+   "cy": 5120.0,
+   "parent": null
+  },
+  {
+   "name": "Taguig-Pateros Hospital",
+   "x": 2373,
+   "y": 5423,
+   "w": 172,
+   "h": 54,
+   "cx": 2459.0,
+   "cy": 5450.0,
+   "parent": null
+  },
+  {
+   "name": "Arca South",
+   "x": 2577,
+   "y": 5556,
+   "w": 116,
+   "h": 19,
+   "cx": 2635,
+   "cy": 5566,
+   "parent": null
+  }
+ ],
+ "48": [
+  {
+   "name": "Pacita",
+   "x": 2712,
+   "y": 6862,
+   "w": 134,
+   "h": 38,
+   "cx": 2779.0,
+   "cy": 6881.0,
+   "parent": null
+  },
+  {
+   "name": "Susana Heights",
+   "x": 2250,
+   "y": 6650,
+   "w": 172,
+   "h": 27,
+   "cx": 2336.0,
+   "cy": 6663.5,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  },
+  {
+   "name": "Pasay",
+   "x": 2267,
+   "y": 4726,
+   "w": 69,
+   "h": 28,
+   "cx": 2301.5,
+   "cy": 4740.0,
+   "parent": null
+  },
+  {
+   "name": "Paseo PBCom",
+   "x": 2541,
+   "y": 4701,
+   "w": 90,
+   "h": 48,
+   "cx": 2586.0,
+   "cy": 4725.0,
+   "parent": null
+  },
+  {
+   "name": "Gil Puyat",
+   "x": 1891,
+   "y": 4672,
+   "w": 215,
+   "h": 50,
+   "cx": 1998.5,
+   "cy": 4697.0,
+   "parent": null
+  },
+  {
+   "name": "Cityland Dela Rosa",
+   "x": 2062,
+   "y": 4477,
+   "w": 121,
+   "h": 50,
+   "cx": 2122.5,
+   "cy": 4502.0,
+   "parent": null
+  },
+  {
+   "name": "Vito Cruz",
+   "x": 1813,
+   "y": 4426,
+   "w": 112,
+   "h": 22,
+   "cx": 1869.0,
+   "cy": 4437.0,
+   "parent": null
+  },
+  {
+   "name": "Quirino",
+   "x": 2068,
+   "y": 4311,
+   "w": 90,
+   "h": 21,
+   "cx": 2113.0,
+   "cy": 4321.5,
+   "parent": null
+  },
+  {
+   "name": "Pedro Gil",
+   "x": 2066,
+   "y": 4250,
+   "w": 109,
+   "h": 22,
+   "cx": 2120.5,
+   "cy": 4261.0,
+   "parent": null
+  },
+  {
+   "name": "United Nations",
+   "x": 2068,
+   "y": 4156,
+   "w": 92,
+   "h": 49,
+   "cx": 2114.0,
+   "cy": 4180.5,
+   "parent": null
+  },
+  {
+   "name": "Lawton",
+   "x": 1669,
+   "y": 4098,
+   "w": 161,
+   "h": 38,
+   "cx": 1749.5,
+   "cy": 4117.0,
+   "parent": null
+  }
+ ],
+ "55": [
+  {
+   "name": "Lancaster",
+   "x": 1069,
+   "y": 6527,
+   "w": 213,
+   "h": 38,
+   "cx": 1175.5,
+   "cy": 6546.0,
+   "parent": null
+  },
+  {
+   "name": "Evo City",
+   "x": 862,
+   "y": 6255,
+   "w": 185,
+   "h": 51,
+   "cx": 954.5,
+   "cy": 6280.5,
+   "parent": null
+  },
+  {
+   "name": "Gahak",
+   "x": 1026,
+   "y": 6189,
+   "w": 75,
+   "h": 23,
+   "cx": 1063.5,
+   "cy": 6200.5,
+   "parent": null
+  },
+  {
+   "name": "Zeus",
+   "x": 1079,
+   "y": 6152,
+   "w": 49,
+   "h": 18,
+   "cx": 1103.5,
+   "cy": 6161.0,
+   "parent": null
+  },
+  {
+   "name": "Island Cove",
+   "x": 1217,
+   "y": 6159,
+   "w": 96,
+   "h": 15,
+   "cx": 1265.0,
+   "cy": 6166.5,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  }
+ ],
+ "59": [
+  {
+   "name": "Anonas Ave",
+   "x": 3021,
+   "y": 3638,
+   "w": 161,
+   "h": 50,
+   "cx": 3101.5,
+   "cy": 3663.0,
+   "parent": null
+  },
+  {
+   "name": "Aurora",
+   "x": 3094,
+   "y": 3735,
+   "w": 101,
+   "h": 36,
+   "cx": 3144.5,
+   "cy": 3753.0,
+   "parent": null
+  },
+  {
+   "name": "Katipunan",
+   "x": 3369,
+   "y": 3722,
+   "w": 122,
+   "h": 28,
+   "cx": 3430.0,
+   "cy": 3736.0,
+   "parent": null
+  },
+  {
+   "name": "Cubao",
+   "x": 2987,
+   "y": 3787,
+   "w": 196,
+   "h": 45,
+   "cx": 3085.0,
+   "cy": 3809.5,
+   "parent": null
+  },
+  {
+   "name": "Quirino Memorial Medical Center",
+   "x": 3374,
+   "y": 3793,
+   "w": 213,
+   "h": 49,
+   "cx": 3480.5,
+   "cy": 3817.5,
+   "parent": null
+  },
+  {
+   "name": "Bridgetowne",
+   "x": 3376,
+   "y": 4059,
+   "w": 153,
+   "h": 29,
+   "cx": 3452.5,
+   "cy": 4073.5,
+   "parent": null
+  },
+  {
+   "name": "c-5 Ortigas",
+   "x": 3375,
+   "y": 4195,
+   "w": 87,
+   "h": 56,
+   "cx": 3418.5,
+   "cy": 4223.0,
+   "parent": null
+  },
+  {
+   "name": "Tiendesitas",
+   "x": 3111,
+   "y": 4253,
+   "w": 138,
+   "h": 22,
+   "cx": 3180.0,
+   "cy": 4264.0,
+   "parent": null
+  },
+  {
+   "name": "Julia Vargas",
+   "x": 3386,
+   "y": 4303,
+   "w": 139,
+   "h": 29,
+   "cx": 3455.5,
+   "cy": 4317.5,
+   "parent": null
+  },
+  {
+   "name": "Arcovia",
+   "x": 3385,
+   "y": 4365,
+   "w": 91,
+   "h": 21,
+   "cx": 3430.5,
+   "cy": 4375.5,
+   "parent": null
+  },
+  {
+   "name": "Villamor",
+   "x": 1973,
+   "y": 5234,
+   "w": 93,
+   "h": 20,
+   "cx": 2019.5,
+   "cy": 5244.0,
+   "parent": null
+  },
+  {
+   "name": "Bicutan",
+   "x": 1967,
+   "y": 5681,
+   "w": 91,
+   "h": 21,
+   "cx": 2012.5,
+   "cy": 5691.5,
+   "parent": null
+  },
+  {
+   "name": "Sucat",
+   "x": 1984,
+   "y": 5815,
+   "w": 69,
+   "h": 22,
+   "cx": 2018.5,
+   "cy": 5826.0,
+   "parent": null
+  },
+  {
+   "name": "Carmona",
+   "x": 2006.6,
+   "y": 7027,
+   "w": 99.7,
+   "h": 27,
+   "cx": 2056.4,
+   "cy": 7040.5,
+   "parent": "Bancal Terraverde Carmona"
+  },
+  {
+   "name": "Terraverde",
+   "x": 1893.5,
+   "y": 7027,
+   "w": 99.7,
+   "h": 27,
+   "cx": 1943.3,
+   "cy": 7040.5,
+   "parent": "Bancal Terraverde Carmona"
+  },
+  {
+   "name": "Bancal",
+   "x": 1796.6,
+   "y": 7027,
+   "w": 99.7,
+   "h": 27,
+   "cx": 1846.5,
+   "cy": 7040.5,
+   "parent": "Bancal Terraverde Carmona"
+  },
+  {
+   "name": "Unitop Paliparan",
+   "x": 1674,
+   "y": 7028,
+   "w": 110,
+   "h": 55,
+   "cx": 1729.0,
+   "cy": 7055.5,
+   "parent": null
+  },
+  {
+   "name": "Manila Memorial",
+   "x": 1576,
+   "y": 6929,
+   "w": 93,
+   "h": 39,
+   "cx": 1622.5,
+   "cy": 6948.5,
+   "parent": null
+  },
+  {
+   "name": "Pala-Pala",
+   "x": 1383,
+   "y": 7020,
+   "w": 212,
+   "h": 40,
+   "cx": 1489.0,
+   "cy": 7040.0,
+   "parent": null
+  }
+ ],
+ "64": [
+  {
+   "name": "Sta. Maria",
+   "x": 2384,
+   "y": 857,
+   "w": 119,
+   "h": 22,
+   "cx": 2443.5,
+   "cy": 868.0,
+   "parent": null
+  },
+  {
+   "name": "Caysio",
+   "x": 2540.5,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2597.1,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Guyong",
+   "x": 2662.7,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2719.3,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Caypombo",
+   "x": 2797.1,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2853.7,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Homes",
+   "x": 2937.7,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 2994.2,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Buhangin",
+   "x": 3041.5,
+   "y": 848,
+   "w": 113.1,
+   "h": 38,
+   "cx": 3098.1,
+   "cy": 867.0,
+   "parent": "Caysio Guyong Caypombo Homes Buhangn"
+  },
+  {
+   "name": "Garden",
+   "x": 3124,
+   "y": 979,
+   "w": 161,
+   "h": 41,
+   "cx": 3204.5,
+   "cy": 999.5,
+   "parent": null
+  },
+  {
+   "name": "Balintawak",
+   "x": 1984,
+   "y": 3050,
+   "w": 130,
+   "h": 22,
+   "cx": 2049.0,
+   "cy": 3061.0,
+   "parent": null
+  },
+  {
+   "name": "Bagong Barrio",
+   "x": 2010,
+   "y": 3175,
+   "w": 91,
+   "h": 48,
+   "cx": 2055.5,
+   "cy": 3199.0,
+   "parent": null
+  },
+  {
+   "name": "Del Monte",
+   "x": 2242,
+   "y": 3413,
+   "w": 99,
+   "h": 18,
+   "cx": 2291.5,
+   "cy": 3422.0,
+   "parent": null
+  },
+  {
+   "name": "Rivera",
+   "x": 2260,
+   "y": 3282,
+   "w": 128,
+   "h": 28,
+   "cx": 2324.0,
+   "cy": 3296.0,
+   "parent": null
+  },
+  {
+   "name": "Shorthorn Drive",
+   "x": 2456,
+   "y": 2924,
+   "w": 223,
+   "h": 22,
+   "cx": 2567.5,
+   "cy": 2935.0,
+   "parent": null
+  },
+  {
+   "name": "Senatorial",
+   "x": 2586,
+   "y": 2895,
+   "w": 123,
+   "h": 23,
+   "cx": 2647.5,
+   "cy": 2906.5,
+   "parent": null
+  },
+  {
+   "name": "SM North",
+   "x": 2555,
+   "y": 3175,
+   "w": 134,
+   "h": 25,
+   "cx": 2622.0,
+   "cy": 3187.5,
+   "parent": null
+  },
+  {
+   "name": "Delta",
+   "x": 2520,
+   "y": 3386,
+   "w": 65,
+   "h": 23,
+   "cx": 2552.5,
+   "cy": 3397.5,
+   "parent": null
+  },
+  {
+   "name": "Sto. Domingo",
+   "x": 2529,
+   "y": 3586,
+   "w": 167,
+   "h": 28,
+   "cx": 2612.5,
+   "cy": 3600.0,
+   "parent": null
+  },
+  {
+   "name": "Banawe",
+   "x": 2442,
+   "y": 3647,
+   "w": 95,
+   "h": 21,
+   "cx": 2489.5,
+   "cy": 3657.5,
+   "parent": null
+  }
+ ],
+ "65": [
+  {
+   "name": "Robinsons Antipolo",
+   "x": 4602,
+   "y": 3809,
+   "w": 442,
+   "h": 53,
+   "cx": 4823.0,
+   "cy": 3835.5,
+   "parent": null
+  },
+  {
+   "name": "SM Cherry Sumulong",
+   "x": 4598,
+   "y": 3922,
+   "w": 261,
+   "h": 29,
+   "cx": 4728.5,
+   "cy": 3936.5,
+   "parent": null
+  },
+  {
+   "name": "Shopwise Antipolo",
+   "x": 4593,
+   "y": 3983,
+   "w": 229,
+   "h": 30,
+   "cx": 4707.5,
+   "cy": 3998.0,
+   "parent": null
+  },
+  {
+   "name": "Evergreen",
+   "x": 4599,
+   "y": 4060,
+   "w": 121,
+   "h": 28,
+   "cx": 4659.5,
+   "cy": 4074.0,
+   "parent": null
+  },
+  {
+   "name": "Tikling",
+   "x": 4600,
+   "y": 4163,
+   "w": 79,
+   "h": 29,
+   "cx": 4639.5,
+   "cy": 4177.5,
+   "parent": null
+  },
+  {
+   "name": "Waltermart Taytay",
+   "x": 4321.2,
+   "y": 4103,
+   "w": 129.6,
+   "h": 32,
+   "cx": 4386.0,
+   "cy": 4119.0,
+   "parent": "Sierra Valley Taytay"
+  },
+  {
+   "name": "Sierra Valley",
+   "x": 4200.8,
+   "y": 4103,
+   "w": 129.6,
+   "h": 32,
+   "cx": 4265.6,
+   "cy": 4119.0,
+   "parent": "Sierra Valley Taytay"
+  },
+  {
+   "name": "Don Tuazon Ave",
+   "x": 4000.3,
+   "y": 4083,
+   "w": 133.3,
+   "h": 21,
+   "cx": 4067.0,
+   "cy": 4093.5,
+   "parent": "Don Tuazon"
+  },
+  {
+   "name": "Junction",
+   "x": 3734,
+   "y": 4079,
+   "w": 100,
+   "h": 26,
+   "cx": 3784.0,
+   "cy": 4092.0,
+   "parent": null
+  },
+  {
+   "name": "East Ortigas",
+   "x": 3587.0,
+   "y": 4077,
+   "w": 125.0,
+   "h": 56,
+   "cx": 3649.5,
+   "cy": 4105.0,
+   "parent": "SM Rosario East Ortigas"
+  },
+  {
+   "name": "SM Rosario",
+   "x": 3479.0,
+   "y": 4077,
+   "w": 125.0,
+   "h": 56,
+   "cx": 3541.5,
+   "cy": 4105.0,
+   "parent": "SM Rosario East Ortigas"
+  },
+  {
+   "name": "c-5 Ortigas",
+   "x": 3375,
+   "y": 4195,
+   "w": 87,
+   "h": 56,
+   "cx": 3418.5,
+   "cy": 4223.0,
+   "parent": null
+  },
+  {
+   "name": "Tiendesitas",
+   "x": 3111,
+   "y": 4253,
+   "w": 138,
+   "h": 22,
+   "cx": 3180.0,
+   "cy": 4264.0,
+   "parent": null
+  },
+  {
+   "name": "Julia Vargas",
+   "x": 3386,
+   "y": 4303,
+   "w": 139,
+   "h": 29,
+   "cx": 3455.5,
+   "cy": 4317.5,
+   "parent": null
+  },
+  {
+   "name": "Arcovia",
+   "x": 3385,
+   "y": 4365,
+   "w": 91,
+   "h": 21,
+   "cx": 3430.5,
+   "cy": 4375.5,
+   "parent": null
+  },
+  {
+   "name": "Market! Market!",
+   "x": 3307,
+   "y": 4701,
+   "w": 165,
+   "h": 41,
+   "cx": 3389.5,
+   "cy": 4721.5,
+   "parent": null
+  },
+  {
+   "name": "McKinley",
+   "x": 3024,
+   "y": 4999,
+   "w": 112,
+   "h": 29,
+   "cx": 3080.0,
+   "cy": 5013.5,
+   "parent": null
+  },
+  {
+   "name": "Venice",
+   "x": 2647,
+   "y": 4934,
+   "w": 81,
+   "h": 21,
+   "cx": 2687.5,
+   "cy": 4944.5,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Domestic",
+   "x": 1764,
+   "y": 5281,
+   "w": 116,
+   "h": 21,
+   "cx": 1822.0,
+   "cy": 5291.5,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "Manila Zoo",
+   "x": 1745,
+   "y": 4302,
+   "w": 125,
+   "h": 21,
+   "cx": 1807.5,
+   "cy": 4312.5,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  }
+ ],
+ "AP": [
+  {
+   "name": "Robinsons Antipolo",
+   "x": 4602,
+   "y": 3809,
+   "w": 442,
+   "h": 53,
+   "cx": 4823.0,
+   "cy": 3835.5,
+   "parent": null
+  },
+  {
+   "name": "SM Cherry Sumulong",
+   "x": 4598,
+   "y": 3922,
+   "w": 261,
+   "h": 29,
+   "cx": 4728.5,
+   "cy": 3936.5,
+   "parent": null
+  },
+  {
+   "name": "Shopwise Antipolo",
+   "x": 4593,
+   "y": 3983,
+   "w": 229,
+   "h": 30,
+   "cx": 4707.5,
+   "cy": 3998.0,
+   "parent": null
+  },
+  {
+   "name": "Evergreen",
+   "x": 4599,
+   "y": 4060,
+   "w": 121,
+   "h": 28,
+   "cx": 4659.5,
+   "cy": 4074.0,
+   "parent": null
+  },
+  {
+   "name": "Taytay Tiangge",
+   "x": 4586,
+   "y": 4275,
+   "w": 95,
+   "h": 55,
+   "cx": 4633.5,
+   "cy": 4302.5,
+   "parent": null
+  },
+  {
+   "name": "Loyola Memorial",
+   "x": 4315,
+   "y": 4329,
+   "w": 116,
+   "h": 49,
+   "cx": 4373.0,
+   "cy": 4353.5,
+   "parent": null
+  },
+  {
+   "name": "Rizal Technopark",
+   "x": 4227,
+   "y": 4407,
+   "w": 144,
+   "h": 56,
+   "cx": 4299.0,
+   "cy": 4435.0,
+   "parent": null
+  },
+  {
+   "name": "Barkadahan Floodway",
+   "x": 4161,
+   "y": 4504,
+   "w": 144,
+   "h": 56,
+   "cx": 4233.0,
+   "cy": 4532.0,
+   "parent": null
+  },
+  {
+   "name": "Greenwoods",
+   "x": 4079,
+   "y": 4594,
+   "w": 154,
+   "h": 22,
+   "cx": 4156.0,
+   "cy": 4605.0,
+   "parent": null
+  },
+  {
+   "name": "Lupang Arenda",
+   "x": 4075,
+   "y": 4654,
+   "w": 90,
+   "h": 47,
+   "cx": 4120.0,
+   "cy": 4677.5,
+   "parent": null
+  },
+  {
+   "name": "Kenneth",
+   "x": 4000,
+   "y": 4765,
+   "w": 101,
+   "h": 23,
+   "cx": 4050.5,
+   "cy": 4776.5,
+   "parent": null
+  },
+  {
+   "name": "Napindan",
+   "x": 3855,
+   "y": 4903,
+   "w": 117,
+   "h": 30,
+   "cx": 3913.5,
+   "cy": 4918.0,
+   "parent": null
+  },
+  {
+   "name": "Earthville",
+   "x": 3784,
+   "y": 4992,
+   "w": 115,
+   "h": 22,
+   "cx": 3841.5,
+   "cy": 5003.0,
+   "parent": null
+  },
+  {
+   "name": "Calzada",
+   "x": 3686,
+   "y": 5134,
+   "w": 98,
+   "h": 23,
+   "cx": 3735.0,
+   "cy": 5145.5,
+   "parent": null
+  },
+  {
+   "name": "Villamor",
+   "x": 1973,
+   "y": 5234,
+   "w": 93,
+   "h": 20,
+   "cx": 2019.5,
+   "cy": 5244.0,
+   "parent": null
+  },
+  {
+   "name": "Santa Ana",
+   "x": 3555,
+   "y": 5262,
+   "w": 125,
+   "h": 22,
+   "cx": 3617.5,
+   "cy": 5273.0,
+   "parent": null
+  },
+  {
+   "name": "PITX",
+   "x": 1307,
+   "y": 5335,
+   "w": 109,
+   "h": 39,
+   "cx": 1361.5,
+   "cy": 5354.5,
+   "parent": null
+  },
+  {
+   "name": "DATEM Yard",
+   "x": 3430,
+   "y": 5380,
+   "w": 153,
+   "h": 22,
+   "cx": 3506.5,
+   "cy": 5391.0,
+   "parent": null
+  },
+  {
+   "name": "NAIA T3",
+   "x": 1916,
+   "y": 5402,
+   "w": 99,
+   "h": 22,
+   "cx": 1965.5,
+   "cy": 5413.0,
+   "parent": null
+  },
+  {
+   "name": "Taguig-Pateros Hospital",
+   "x": 2373,
+   "y": 5423,
+   "w": 172,
+   "h": 54,
+   "cx": 2459.0,
+   "cy": 5450.0,
+   "parent": null
+  },
+  {
+   "name": "C-6 Hagonoy",
+   "x": 3318,
+   "y": 5505,
+   "w": 164,
+   "h": 29,
+   "cx": 3400.0,
+   "cy": 5519.5,
+   "parent": null
+  },
+  {
+   "name": "General Santos Ave",
+   "x": 2843,
+   "y": 5627,
+   "w": 220,
+   "h": 23,
+   "cx": 2953.0,
+   "cy": 5638.5,
+   "parent": null
+  },
+  {
+   "name": "TLC Park",
+   "x": 3283,
+   "y": 5723,
+   "w": 109,
+   "h": 23,
+   "cx": 3337.5,
+   "cy": 5734.5,
+   "parent": null
+  },
+  {
+   "name": "DOST",
+   "x": 2690,
+   "y": 5725,
+   "w": 73,
+   "h": 22,
+   "cx": 2726.5,
+   "cy": 5736.0,
+   "parent": null
+  },
+  {
+   "name": "Camp Bagong Diwa",
+   "x": 2844,
+   "y": 5721,
+   "w": 171,
+   "h": 48,
+   "cx": 2929.5,
+   "cy": 5745.0,
+   "parent": null
+  },
+  {
+   "name": "Lower Bicutan",
+   "x": 3076,
+   "y": 5723,
+   "w": 89,
+   "h": 48,
+   "cx": 3120.5,
+   "cy": 5747.0,
+   "parent": null
+  }
+ ],
+ "DA": [
+  {
+   "name": "Walter Dasma/ Dasma Bayan",
+   "x": 1523,
+   "y": 6824,
+   "w": 171,
+   "h": 52,
+   "cx": 1608.5,
+   "cy": 6850.0,
+   "parent": null
+  },
+  {
+   "name": "Pala-Pala",
+   "x": 1383,
+   "y": 7020,
+   "w": 212,
+   "h": 40,
+   "cx": 1489.0,
+   "cy": 7040.0,
+   "parent": null
+  },
+  {
+   "name": "Salitran",
+   "x": 1530,
+   "y": 6725,
+   "w": 91,
+   "h": 23,
+   "cx": 1575.5,
+   "cy": 6736.5,
+   "parent": null
+  },
+  {
+   "name": "The District Imus",
+   "x": 1529,
+   "y": 6593,
+   "w": 140,
+   "h": 50,
+   "cx": 1599.0,
+   "cy": 6618.0,
+   "parent": null
+  },
+  {
+   "name": "Robinsons Imus",
+   "x": 1530,
+   "y": 6499,
+   "w": 125,
+   "h": 50,
+   "cx": 1592.5,
+   "cy": 6524.0,
+   "parent": null
+  },
+  {
+   "name": "Lumina",
+   "x": 1531,
+   "y": 6446,
+   "w": 89,
+   "h": 22,
+   "cx": 1575.5,
+   "cy": 6457.0,
+   "parent": null
+  },
+  {
+   "name": "Palico",
+   "x": 1529,
+   "y": 6377,
+   "w": 71,
+   "h": 22,
+   "cx": 1564.5,
+   "cy": 6388.0,
+   "parent": null
+  },
+  {
+   "name": "Angelus",
+   "x": 1523,
+   "y": 6299,
+   "w": 97,
+   "h": 29,
+   "cx": 1571.5,
+   "cy": 6313.5,
+   "parent": null
+  },
+  {
+   "name": "Habay",
+   "x": 1372,
+   "y": 6240,
+   "w": 53,
+   "h": 20,
+   "cx": 1398.5,
+   "cy": 6250.0,
+   "parent": null
+  },
+  {
+   "name": "Niog",
+   "x": 1364,
+   "y": 6123,
+   "w": 55,
+   "h": 28,
+   "cx": 1391.5,
+   "cy": 6137.0,
+   "parent": null
+  },
+  {
+   "name": "Talaba",
+   "x": 1550.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1580.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "Redemptorist / Park / DFA / Baclaran",
+   "x": 1718,
+   "y": 5078,
+   "w": 215,
+   "h": 42,
+   "cx": 1825.5,
+   "cy": 5099.0,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Paseo PBCom",
+   "x": 2541,
+   "y": 4701,
+   "w": 90,
+   "h": 48,
+   "cx": 2586.0,
+   "cy": 4725.0,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  }
+ ],
+ "KA": [
+  {
+   "name": "Island Cove",
+   "x": 1217,
+   "y": 6159,
+   "w": 96,
+   "h": 15,
+   "cx": 1265.0,
+   "cy": 6166.5,
+   "parent": null
+  },
+  {
+   "name": "Evo City",
+   "x": 862,
+   "y": 6255,
+   "w": 185,
+   "h": 51,
+   "cx": 954.5,
+   "cy": 6280.5,
+   "parent": null
+  },
+  {
+   "name": "Habay",
+   "x": 1372,
+   "y": 6240,
+   "w": 53,
+   "h": 20,
+   "cx": 1398.5,
+   "cy": 6250.0,
+   "parent": null
+  },
+  {
+   "name": "Niog",
+   "x": 1364,
+   "y": 6123,
+   "w": 55,
+   "h": 28,
+   "cx": 1391.5,
+   "cy": 6137.0,
+   "parent": null
+  },
+  {
+   "name": "Talaba",
+   "x": 1550.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1580.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Longos",
+   "x": 1598,
+   "y": 5940,
+   "w": 69,
+   "h": 22,
+   "cx": 1632.5,
+   "cy": 5951.0,
+   "parent": null
+  },
+  {
+   "name": "Perpetual Help",
+   "x": 1631.7,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1661.8,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Casimiro",
+   "x": 1706.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1736.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Marcos Alvarez",
+   "x": 1771.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1801.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "South Station",
+   "x": 1820.2,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1850.2,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "ATC",
+   "x": 1917,
+   "y": 6027,
+   "w": 116,
+   "h": 24,
+   "cx": 1975.0,
+   "cy": 6039.0,
+   "parent": null
+  },
+  {
+   "name": "Alabang",
+   "x": 2257,
+   "y": 5955,
+   "w": 237,
+   "h": 61,
+   "cx": 2375.5,
+   "cy": 5985.5,
+   "parent": null
+  }
+ ],
+ "TA": [
+  {
+   "name": "Trece Martires",
+   "x": 735,
+   "y": 6959,
+   "w": 314,
+   "h": 38,
+   "cx": 892.0,
+   "cy": 6978.0,
+   "parent": null
+  },
+  {
+   "name": "H. Perez",
+   "x": 1146.6,
+   "y": 7027,
+   "w": 96.8,
+   "h": 25,
+   "cx": 1195.0,
+   "cy": 7039.5,
+   "parent": "H. Perez Manggahan"
+  },
+  {
+   "name": "Manggahan",
+   "x": 1230.2,
+   "y": 7027,
+   "w": 96.8,
+   "h": 25,
+   "cx": 1278.6,
+   "cy": 7039.5,
+   "parent": "H. Perez Manggahan"
+  },
+  {
+   "name": "Langkaan",
+   "x": 1324,
+   "y": 6943,
+   "w": 28,
+   "h": 14,
+   "cx": 1338.0,
+   "cy": 6950.0,
+   "parent": null
+  },
+  {
+   "name": "Pala-Pala",
+   "x": 1383,
+   "y": 7020,
+   "w": 212,
+   "h": 40,
+   "cx": 1489.0,
+   "cy": 7040.0,
+   "parent": null
+  },
+  {
+   "name": "Walter Dasma/ Dasma Bayan",
+   "x": 1523,
+   "y": 6824,
+   "w": 171,
+   "h": 52,
+   "cx": 1608.5,
+   "cy": 6850.0,
+   "parent": null
+  },
+  {
+   "name": "Salitran",
+   "x": 1530,
+   "y": 6725,
+   "w": 91,
+   "h": 23,
+   "cx": 1575.5,
+   "cy": 6736.5,
+   "parent": null
+  },
+  {
+   "name": "The District Imus",
+   "x": 1529,
+   "y": 6593,
+   "w": 140,
+   "h": 50,
+   "cx": 1599.0,
+   "cy": 6618.0,
+   "parent": null
+  },
+  {
+   "name": "Robinsons Imus",
+   "x": 1530,
+   "y": 6499,
+   "w": 125,
+   "h": 50,
+   "cx": 1592.5,
+   "cy": 6524.0,
+   "parent": null
+  },
+  {
+   "name": "Lumina",
+   "x": 1531,
+   "y": 6446,
+   "w": 89,
+   "h": 22,
+   "cx": 1575.5,
+   "cy": 6457.0,
+   "parent": null
+  },
+  {
+   "name": "Palico",
+   "x": 1529,
+   "y": 6377,
+   "w": 71,
+   "h": 22,
+   "cx": 1564.5,
+   "cy": 6388.0,
+   "parent": null
+  },
+  {
+   "name": "Angelus",
+   "x": 1523,
+   "y": 6299,
+   "w": 97,
+   "h": 29,
+   "cx": 1571.5,
+   "cy": 6313.5,
+   "parent": null
+  },
+  {
+   "name": "Habay",
+   "x": 1372,
+   "y": 6240,
+   "w": 53,
+   "h": 20,
+   "cx": 1398.5,
+   "cy": 6250.0,
+   "parent": null
+  },
+  {
+   "name": "Niog",
+   "x": 1364,
+   "y": 6123,
+   "w": 55,
+   "h": 28,
+   "cx": 1391.5,
+   "cy": 6137.0,
+   "parent": null
+  },
+  {
+   "name": "Talaba",
+   "x": 1550.4,
+   "y": 6022,
+   "w": 60.2,
+   "h": 39,
+   "cx": 1580.5,
+   "cy": 6041.5,
+   "parent": "Talaba Vefitpual Casimiro Marcos"
+  },
+  {
+   "name": "Ayala Malls Manila Bay/ City of Dreams",
+   "x": 1234,
+   "y": 5193,
+   "w": 236,
+   "h": 46,
+   "cx": 1352.0,
+   "cy": 5216.0,
+   "parent": null
+  },
+  {
+   "name": "Rizal Stadium",
+   "x": 1680,
+   "y": 4490,
+   "w": 110,
+   "h": 15,
+   "cx": 1735.0,
+   "cy": 4497.5,
+   "parent": null
+  },
+  {
+   "name": "Heritage",
+   "x": 1714,
+   "y": 4968,
+   "w": 71,
+   "h": 19,
+   "cx": 1749.5,
+   "cy": 4977.5,
+   "parent": null
+  },
+  {
+   "name": "Harrison Leveriza",
+   "x": 1725,
+   "y": 4668,
+   "w": 88,
+   "h": 42,
+   "cx": 1769.0,
+   "cy": 4689.0,
+   "parent": null
+  },
+  {
+   "name": "Double Dragon/ Taft Ave Tramo",
+   "x": 1714,
+   "y": 4936,
+   "w": 356,
+   "h": 33,
+   "cx": 1892.0,
+   "cy": 4952.5,
+   "parent": null
+  },
+  {
+   "name": "Magallanes/ Mantrade",
+   "x": 1962,
+   "y": 4783,
+   "w": 136,
+   "h": 46,
+   "cx": 2030.0,
+   "cy": 4806.0,
+   "parent": null
+  },
+  {
+   "name": "Paseo PBCom",
+   "x": 2541,
+   "y": 4701,
+   "w": 90,
+   "h": 48,
+   "cx": 2586.0,
+   "cy": 4725.0,
+   "parent": null
+  },
+  {
+   "name": "Ayala",
+   "x": 2397,
+   "y": 4947,
+   "w": 125,
+   "h": 53,
+   "cx": 2459.5,
+   "cy": 4973.5,
+   "parent": null
+  }
+ ],
+ "TF": [
+  {
+   "name": "Heart Center / PSA / LTO",
+   "x": 2969,
+   "y": 3449,
+   "w": 162,
+   "h": 49,
+   "cx": 3050.0,
+   "cy": 3473.5,
+   "parent": null
+  },
+  {
+   "name": "Kamuning NIA",
+   "x": 2697,
+   "y": 3420,
+   "w": 94,
+   "h": 41,
+   "cx": 2744.0,
+   "cy": 3440.5,
+   "parent": null
+  },
+  {
+   "name": "Fisher Mall Tomas",
+   "x": 2540,
+   "y": 3525,
+   "w": 237,
+   "h": 25,
+   "cx": 2658.5,
+   "cy": 3537.5,
+   "parent": null
+  },
+  {
+   "name": "Elliptical",
+   "x": 2947,
+   "y": 3273,
+   "w": 73,
+   "h": 26,
+   "cx": 2983.5,
+   "cy": 3286.0,
+   "parent": null
+  },
+  {
+   "name": "Philcoa",
+   "x": 2968,
+   "y": 3230,
+   "w": 87,
+   "h": 23,
+   "cx": 3011.5,
+   "cy": 3241.5,
+   "parent": null
+  },
+  {
+   "name": "Technohub",
+   "x": 3027,
+   "y": 3178,
+   "w": 135,
+   "h": 23,
+   "cx": 3094.5,
+   "cy": 3189.5,
+   "parent": null
+  },
+  {
+   "name": "Central",
+   "x": 3093,
+   "y": 3126,
+   "w": 87,
+   "h": 22,
+   "cx": 3136.5,
+   "cy": 3137.0,
+   "parent": null
+  },
+  {
+   "name": "Tandang Sora",
+   "x": 3149,
+   "y": 3070,
+   "w": 82,
+   "h": 45,
+   "cx": 3190.0,
+   "cy": 3092.5,
+   "parent": null
+  },
+  {
+   "name": "COA",
+   "x": 3517,
+   "y": 2685,
+   "w": 56,
+   "h": 22,
+   "cx": 3545.0,
+   "cy": 2696.0,
+   "parent": null
+  },
+  {
+   "name": "Manggahan",
+   "x": 3640,
+   "y": 2561,
+   "w": 140,
+   "h": 30,
+   "cx": 3710.0,
+   "cy": 2576.0,
+   "parent": null
+  },
+  {
+   "name": "Fairview",
+   "x": 3095,
+   "y": 2004,
+   "w": 150,
+   "h": 36,
+   "cx": 3170,
+   "cy": 2022,
+   "parent": null
+  }
+ ]
+}
