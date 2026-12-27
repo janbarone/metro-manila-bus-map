@@ -1,5 +1,5 @@
 """Build web assets (base map + per-route highlight cutouts) from the source PNG."""
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageDraw
 import numpy as np, json, os, sys, time
 from pathlib import Path
 Image.MAX_IMAGE_PIXELS = None
@@ -210,6 +210,11 @@ def route_mask(code):
 half_w, half_h = (W+1)//2, (H+1)//2
 base_path = OUT / 'map.webp'
 im_half = im.resize((half_w, half_h), Image.LANCZOS)
+# blank out the baked-in LEGEND panel (bottom-right) and IMPORTANT NOTES box (bottom-left);
+# both are rendered as UI panels in the app instead.
+_d = ImageDraw.Draw(im_half)
+_d.rectangle([2970, 5800, half_w, half_h], fill=(255, 255, 255))
+_d.rectangle([150, 7290, 1710, 7910], fill=(255, 255, 255))
 im_half.save(base_path, 'WEBP', quality=90, method=6)
 print('base map', base_path, base_path.stat().st_size, round(time.time()-t0,1),'s', flush=True)
 

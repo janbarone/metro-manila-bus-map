@@ -65,11 +65,15 @@
   const detailBadge = $('#detail-badge');
   const detailName = $('#detail-name');
   const detailVia = $('#detail-via');
-  const detailShape = $('#detail-shape');
   const detailClose = $('#detail-close');
   const detailStops = $('#detail-stops');
   const detailStopCount = $('#detail-stop-count');
   const detailDirection = $('#detail-direction');
+  const legendOpen = $('#legend-open');
+  const legendModal = $('#legend-modal');
+  const legendClose = $('#legend-close');
+  const legendRoutesEl = $('#legend-routes');
+  const legendSymbolsEl = $('#legend-symbols');
   const detailToggle = $('#detail-toggle');
   const detailToggleText = $('#detail-toggle-text');
   const fromCombo = $('#from-combo');
@@ -251,6 +255,60 @@
   }
   symbolRowsEl.appendChild(symbolFrag);
 
+  // ── legend modal (moved out of the map image) ─────────────────────
+  function populateLegend() {
+    if (legendRoutesEl.childElementCount === 0) {
+      for (const r of routes) {
+        const item = document.createElement('div');
+        item.className = 'legend-route-item';
+        const badge = document.createElement('span');
+        badge.className = 'legend-route-badge';
+        badge.textContent = r.code;
+        badge.style.background = r.color;
+        badge.style.color = contrastText(r.color);
+        const txt = document.createElement('span');
+        txt.className = 'legend-route-text';
+        const nm = document.createElement('strong');
+        nm.textContent = r.name;
+        txt.appendChild(nm);
+        if (r.via) {
+          const via = document.createElement('small');
+          via.textContent = r.via;
+          txt.appendChild(via);
+        }
+        item.append(badge, txt);
+        legendRoutesEl.appendChild(item);
+      }
+    }
+    if (legendSymbolsEl.childElementCount === 0) {
+      for (const s of SYMBOLS) {
+        const ui = SYMBOL_UI[s.id] || { glyph: '•', sub: '' };
+        const item = document.createElement('div');
+        item.className = 'legend-symbol-item';
+        const g = document.createElement('span');
+        g.className = 'legend-symbol-glyph';
+        g.textContent = ui.glyph;
+        g.style.background = s.color;
+        g.style.color = contrastText(s.color);
+        const txt = document.createElement('span');
+        txt.textContent = ui.sub ? `${s.name} — ${ui.sub}` : s.name;
+        item.append(g, txt);
+        legendSymbolsEl.appendChild(item);
+      }
+    }
+  }
+  function openLegend() {
+    populateLegend();
+    legendModal.hidden = false;
+    legendClose.focus({ preventScroll: true });
+  }
+  function closeLegend() { legendModal.hidden = true; }
+  legendOpen.addEventListener('click', openLegend);
+  legendClose.addEventListener('click', closeLegend);
+  legendModal.addEventListener('click', ev => {
+    if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-legend-close')) closeLegend();
+  });
+
   // ── overlays (routes + symbols; place labels are DOM callouts) ────
   function ensureRouteOverlay(code) {
     if (routeOverlays.has(code)) return routeOverlays.get(code);
@@ -293,15 +351,24 @@
     return img;
   }
 
+  function primaryRouteSet() {
+    if (!activeItinerary) return null;
+    const set = new Set();
+    for (const leg of activeItinerary.legs || []) set.add(leg.route);
+    return set;
+  }
+
   function syncOverlays() {
     for (const code of selectedRoutes) ensureRouteOverlay(code);
     for (const id of selectedSymbols) {
       const sym = symbolById.get(id);
       if (sym) ensureSymbolOverlay(sym);
     }
+    const primary = primaryRouteSet();
     for (const [code, img] of routeOverlays) {
       if (selectedRoutes.has(code) && img.complete && img.naturalWidth) img.classList.add('loaded');
       else if (!selectedRoutes.has(code)) img.classList.remove('loaded');
+      img.classList.toggle('context-route', !!(primary && selectedRoutes.has(code) && !primary.has(code)));
     }
     for (const [id, img] of symbolOverlays) {
       if (selectedSymbols.has(id) && img.complete && img.naturalWidth) img.classList.add('loaded');
@@ -392,7 +459,9 @@
     baseFitScale = f.scale;
     const rect = f.rect;
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const code of selectedRoutes) {
+    const primary = primaryRouteSet();
+    const focusSet = (primary && primary.size) ? primary : selectedRoutes;
+    for (const code of focusSet) {
       const r = routeByCode.get(code);
       if (!r) continue;
       x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y);
@@ -428,7 +497,6 @@
 
   // ── selection logic ───────────────────────────────────────────────
   function handleRouteRowClick(code) {
-    activeItinerary = null;
     if (!selectedRoutes.has(code)) {
       selectedRoutes.add(code);
       activeRoute = code;
@@ -449,7 +517,6 @@
 
   function removeRoute(code) {
     if (!selectedRoutes.has(code)) return;
-    activeItinerary = null;
     selectedRoutes.delete(code);
     if (activeRoute === code) {
       activeRoute = lastSelectedRoute();
@@ -483,7 +550,6 @@
   }
 
   function handleMapRouteClick(code) {
-    activeItinerary = null;
     if (selectedRoutes.has(code)) {
       selectedRoutes.delete(code);
       if (activeRoute === code) activeRoute = lastSelectedRoute();
@@ -500,7 +566,6 @@
   }
 
   function selectVisible() {
-    activeItinerary = null;
     for (const code of visibleRoutes) {
       if (!selectedRoutes.has(code)) selectedRoutes.add(code);
     }
@@ -514,7 +579,6 @@
   }
 
   function deselectVisible() {
-    activeItinerary = null;
     for (const code of visibleRoutes) selectedRoutes.delete(code);
     for (const id of visibleSymbols) selectedSymbols.delete(id);
     if (activeRoute && !selectedRoutes.has(activeRoute)) activeRoute = lastSelectedRoute();
@@ -601,9 +665,11 @@
       // label color: active route if it serves this stop, else first selected route serving it
       const themed = (activeRoute && item.routeCodes.includes(activeRoute)) ? activeRoute : item.routeCodes[0];
       const themeColor = routeByCode.get(themed)?.color || '#320090';
+      const primary = primaryRouteSet();
+      const isContext = !!(primary && !item.routeCodes.some(c => primary.has(c)));
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = 'map-callout' + (highlightedStopKey === item.key ? ' highlighted' : '');
+      el.className = 'map-callout' + (highlightedStopKey === item.key ? ' highlighted' : '') + (isContext ? ' context-callout' : '');
       el.style.setProperty('--callout-color', themeColor);
       el.textContent = item.name;
       el.title = `Highlight ${item.name}`;
@@ -731,7 +797,6 @@
     const routeChanged = target !== activeRoute;
     if (routeChanged) {
       activeRoute = target;
-      if (activeItinerary && !activeItinerary.legs.some(l => l.route === target)) activeItinerary = null;
     }
     highlightedStopKey = toggledOn ? key : null;
     const openChanged = toggledOn && !detailOpen;
@@ -930,7 +995,6 @@
     const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[code]) || [];
     const newStop = stops.find(s => normKey(s.name) === normKey(stopName));
     if (!newStop) return;
-    if (activeItinerary && !activeItinerary.legs.some(l => l.route === code)) activeItinerary = null;
     selectedRoutes.add(code);
     activeRoute = code;
     detailOpen = true;
@@ -980,8 +1044,6 @@
     detailBadge.style.color = contrastText(r.color);
     detailName.textContent = r.name;
     detailVia.textContent = r.via || 'City bus route';
-    if (detailShape.getAttribute('src') !== r.file) detailShape.src = r.file;
-    detailShape.alt = `Shape of route ${r.code} — ${r.name}`;
 
     if (activeRoute !== lastDetailRoute || activeItinerary !== lastDetailItinerary) {
       stationReversed = defaultStationReversed(activeRoute);
@@ -991,7 +1053,16 @@
     detailDirection.setAttribute('aria-pressed', stationReversed ? 'true' : 'false');
     detailDirection.title = stationReversed ? 'Show origin-to-destination order' : 'Reverse station direction';
 
-    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
+    const allStops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
+    let stops = allStops;
+    if (activeItinerary) {
+      const leg = (activeItinerary.legs || []).find(l => l.route === activeRoute);
+      if (leg) {
+        const fi = allStops.findIndex(s => normKey(s.name) === leg.fromKey);
+        const ti = allStops.findIndex(s => normKey(s.name) === leg.toKey);
+        if (fi >= 0 && ti >= 0) stops = allStops.slice(Math.min(fi, ti), Math.max(fi, ti) + 1);
+      }
+    }
     const orderedStops = stationReversed ? stops.slice().reverse() : stops.slice();
     detailStops.textContent = '';
     orderedStops.forEach((s, i) => {
@@ -1073,7 +1144,7 @@
         lbl.className = 'transfer-avail-text';
         lbl.textContent = 'Available route to transfer:';
         trow.appendChild(lbl);
-        for (const rr of other) trow.appendChild(makeBadge(rr, true));
+        for (const rr of other) trow.appendChild(makeBadge(rr, false));
         body.appendChild(trow);
       }
 
@@ -1086,7 +1157,7 @@
       });
       detailStops.appendChild(li);
     });
-    detailStopCount.textContent = stops.length ? `${stops.length} stations` : 'No station labels found';
+    detailStopCount.textContent = stops.length ? `${stops.length} stops` : '';
     if (detailOpen && highlightedStopKey) {
       requestAnimationFrame(() => {
         const li = detailStops.querySelector(`li[data-key="${cssEscape(highlightedStopKey)}"]`);
@@ -1103,6 +1174,7 @@
       renderDetail();
     }
     updateStopHighlightUI(false);
+    if (selectedRoutes.size) focusSelectedRoutes(true);
   }
 
   detailToggle.addEventListener('click', () => {
@@ -1557,9 +1629,15 @@
 
   function applyItinerary(it) {
     if (!it) return;
-    selectedRoutes.clear();
+    const newLegs = new Set(it.legs.map(l => l.route));
+    if (activeItinerary) {
+      const oldLegs = new Set((activeItinerary.legs || []).map(l => l.route));
+      for (const r of oldLegs) {
+        if (!newLegs.has(r)) selectedRoutes.delete(r);
+      }
+    }
     selectedSymbols.clear();
-    for (const leg of it.legs) selectedRoutes.add(leg.route);
+    for (const r of newLegs) selectedRoutes.add(r);
     activeRoute = it.legs[0].route;
     activeItinerary = it;
     detailOpen = true;
@@ -2073,6 +2151,7 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
+      if (!legendModal.hidden) { closeLegend(); return; }
       if (!popout.hidden) { closePopout(); return; }
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.combo')) return;
       if (document.activeElement === searchInput) return;

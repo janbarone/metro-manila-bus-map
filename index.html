@@ -31,6 +31,10 @@
           <h1>City Bus System</h1>
           <p class="asof">As of December 2026</p>
         </div>
+        <button id="legend-open" class="brand-legend-btn" type="button" title="Open map legend" aria-label="Open map legend">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="18" r="2" fill="currentColor"/></svg>
+          <span>Legend</span>
+        </button>
       </header>
 
       <div class="picker-head">
@@ -112,16 +116,6 @@
       </div>
 
       <footer class="sidebar-footer">
-        <details>
-          <summary>Important notes</summary>
-          <ul>
-            <li>The Greater Capital Region Railway System is not shown on this map.</li>
-            <li>P2P bus routes, <span class="inline-logo">BGC bus</span>, ferries and train services are not included.</li>
-            <li>Map is not drawn to scale.</li>
-            <li>Actual route may vary and not all stops are included. Kindly consult your bus conductor regarding your destination.</li>
-            <li>This is an unofficial map for informational purposes only.</li>
-          </ul>
-        </details>
         <p class="credit">Unofficial map · <span id="route-total">40</span> routes</p>
       </footer>
     </aside>
@@ -153,6 +147,20 @@
         <svg id="detail-toggle-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
 
+      <details id="map-notes" class="map-notes">
+        <summary>Important notes</summary>
+        <div class="map-notes-body">
+          <ul>
+            <li>The Greater Capital Region Railway System is not shown on this map.</li>
+            <li>P2P bus routes, BGC Bus, ferries and train services are not included.</li>
+            <li>Map is not drawn to scale.</li>
+            <li>Actual route may vary and not all stops are included. Kindly consult your bus conductor regarding your destination.</li>
+            <li>This is an unofficial map for informational purposes only.</li>
+          </ul>
+          <p class="notes-sub"><strong>Station data</strong><br>Stop names and route order are read from the map labels; minor omissions or merged names are possible.</p>
+        </div>
+      </details>
+
       <div class="map-controls" role="group" aria-label="Map controls">
         <button id="zoom-in" class="floating-btn" type="button" title="Zoom in" aria-label="Zoom in">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -181,24 +189,16 @@
         </div>
         <button id="detail-close" class="icon-close" type="button" title="Hide route details" aria-label="Hide route details">×</button>
       </header>
-      <div class="detail-shape-card">
-        <div class="detail-card-label">Route shape</div>
-        <div class="detail-shape-wrap"><img id="detail-shape" alt="Route shape" draggable="false"></div>
-        <div class="detail-shape-actions">
-          <span id="detail-stop-count" class="detail-count"></span>
-          <span class="detail-transfer-hint">Transfers shown with coloured badges</span>
-        </div>
-      </div>
       <div class="detail-stops-head">
         <span class="detail-stops-title">Stations
           <button id="detail-direction" class="direction-btn" type="button" title="Reverse station direction" aria-label="Reverse station direction">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 4v16M8 4L5 7M8 4l3 3M16 20V4M16 20l-3-3M16 20l3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
+          <span id="detail-stop-count" class="detail-count detail-count-inline"></span>
         </span>
         <span class="detail-stops-hint">click a stop to highlight its label</span>
       </div>
       <ol id="detail-stops" class="detail-stops"></ol>
-      <p class="detail-note">Stop names are read from the map labels; minor omissions are possible.</p>
     </aside>
   </div>
 
@@ -227,6 +227,22 @@
           <button id="popout-zoom-out" class="floating-btn" type="button" title="Zoom out" aria-label="Zoom out in zoomed map">−</button>
           <button id="popout-zoom-reset" class="floating-btn" type="button" title="Reset zoomed map" aria-label="Reset zoomed map">⟲</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="legend-modal" class="legend-modal" hidden>
+    <div class="legend-backdrop" data-legend-close></div>
+    <div class="legend-card" role="dialog" aria-modal="true" aria-label="Map legend">
+      <header class="legend-head">
+        <strong>Legend</strong>
+        <button id="legend-close" class="icon-close" type="button" title="Close legend" aria-label="Close legend">×</button>
+      </header>
+      <div class="legend-body">
+        <h3>Routes</h3>
+        <div id="legend-routes" class="legend-routes"></div>
+        <h3>Symbols</h3>
+        <div id="legend-symbols" class="legend-symbols"></div>
       </div>
     </div>
   </div>

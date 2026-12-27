@@ -10,7 +10,6 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
 - **Clickable routes on the map** — hover a route line to see its name; click to highlight it and click the same route again to deselect it.
 - **Place labels as interactive callouts** — selected routes show their stop/place names as bold, slightly larger callouts (no highlight by default) for easy reading. Clicking a callout highlights that stop, opens its details and scrolls to it in the station list. Clicking a stop in the details panel highlights its callout on the map in yellow.
 - **Route detail panel (hidden initially, opens automatically)** — selecting any route (from the route list, search results, trip planner, map click or a callout) opens the details pane and auto-zooms the map to the route. It can still be toggled with the **Details / Hide** arrow on the right edge of the map. It shows:
-  - the actual route shape at the top (isolated route cutout),
   - an ordered list of stations along the route below,
   - **Available route to transfer:** labels — plain grayed-out text with muted route badges for other routes serving that stop (no highlight),
   - **TRANSFER HERE** labels — a highlighted green pill at the transfer point(s) of the active planner itinerary,
@@ -27,6 +26,8 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
   - transfers are shown as "via [stop]".
 - **Reset** — the planner's Reset resets From/To, planner results, highlights and route details.
 - **Search** — filter routes and symbols by code, destination, "via" street or symbol name (accent-insensitive), with a working clear (×) button in the search box.
+- **Clean map canvas** — the baked-in map legend and important-notes box are removed from the base map. The legend opens from the **Legend** button beside the title, and **Important notes** lives in a collapsible card at the bottom-right of the map, including a separate Station data section.
+- **Trip segment focus** — during a transfer plan, only stops between boarding and alighting/transfer are listed for each leg; used routes show at 100% while other selected routes fade to 25%.
 - **Shareable URL hash** — `#routes=7,65&symbols=bus_stops,ferry`.
 - **Responsive** — sidebar and route details become slide-over drawers on mobile.
 - **Runs from disk** — no build step or server needed to view; open `index.html` directly.
