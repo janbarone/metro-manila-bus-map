@@ -1244,6 +1244,7 @@
     from: { input: fromInput, menu: fromMenu, clear: fromClear },
     to: { input: toInput, menu: toMenu, clear: toClear },
   };
+  const comboExpanded = { from: new Set(), to: new Set() };
 
   function openComboMenu(which, query) {
     const cfg = combos[which];
@@ -1267,17 +1268,36 @@
     const q = normSearch(query || '').trim();
     const tokens = q ? q.split(/\s+/) : [];
     if (!tokens.length) {
-      // grouped by route, in route order
+      // grouped by route, collapsible accordion sections (collapsed by default)
+      const expandedSet = comboExpanded[which];
       for (const g of groupedStops) {
-        const label = document.createElement('div');
-        label.className = 'combo-group-label';
+        const expanded = expandedSet.has(g.code);
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'combo-group-toggle';
+        toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const left = document.createElement('span');
+        left.className = 'cgt-left';
         const dot = document.createElement('span');
         dot.className = 'dot';
         dot.style.background = g.color;
         const txt = document.createElement('span');
         txt.textContent = `Route ${g.code} · ${g.name}`;
-        label.append(dot, txt);
-        menu.appendChild(label);
+        left.append(dot, txt);
+        const right = document.createElement('span');
+        right.className = 'cgt-right';
+        const count = document.createElement('span');
+        count.className = 'cgt-count';
+        count.textContent = g.stops.length;
+        const chevron = document.createElement('span');
+        chevron.className = 'cgt-chevron';
+        chevron.textContent = '›';
+        right.append(count, chevron);
+        toggle.append(left, right);
+
+        const children = document.createElement('div');
+        children.className = 'combo-group-children';
+        children.hidden = !expanded;
         for (const nm of g.stops) {
           const b = document.createElement('button');
           b.type = 'button';
@@ -1288,8 +1308,18 @@
           span.textContent = nm;
           b.appendChild(span);
           b.addEventListener('click', () => selectTripStop(which, nm));
-          menu.appendChild(b);
+          children.appendChild(b);
         }
+        toggle.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const now = expandedSet.has(g.code);
+          if (now) expandedSet.delete(g.code); else expandedSet.add(g.code);
+          children.hidden = now;
+          toggle.setAttribute('aria-expanded', now ? 'false' : 'true');
+          toggle.classList.toggle('open', !now);
+        });
+        toggle.classList.toggle('open', expanded);
+        menu.append(toggle, children);
       }
       return;
     }
@@ -1381,14 +1411,15 @@
       syncClearButton(which);
       openComboMenu(which, input.value);
     });
+    const visibleOptions = () => $$('.combo-option', menu).filter(el => el.offsetParent !== null);
     input.addEventListener('keydown', ev => {
       if (ev.key === 'ArrowDown') {
         ev.preventDefault();
         if (menu.hidden) openComboMenu(which, input.value);
-        const first = menu.querySelector('.combo-option');
+        const first = visibleOptions()[0];
         if (first) first.focus();
       } else if (ev.key === 'Enter') {
-        const first = menu.querySelector('.combo-option');
+        const first = visibleOptions()[0];
         if (first) {
           ev.preventDefault();
           first.click();
@@ -1404,7 +1435,7 @@
     menu.addEventListener('keydown', ev => {
       if (ev.key === 'Escape') { closeComboMenu(which); input.focus(); return; }
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
-        const opts = $$('.combo-option', menu);
+        const opts = visibleOptions();
         const idx = opts.indexOf(document.activeElement);
         if (!opts.length) return;
         ev.preventDefault();

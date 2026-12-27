@@ -20,7 +20,7 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
 - **Select all / Deselect all / Clear** — select or deselect all currently filtered routes and symbols; **Clear** also resets the search filter, planner and all highlights. Disabled states update automatically.
 - **Symbols slicer** — eight independently highlightable layers: Origin/Destination circles, Bus stops, Connecting stops (interchange boxes), LRT-1, LRT-2, MRT-3, Airport icons and Pasig River Ferry terminals.
 - **Plan a trip (From → To)** — searchable From and To comboboxes:
-  - pressing the field or its search icon opens a list grouped by route (coloured route header + stops in route order),
+  - pressing the field or its search icon opens route groups collapsed by default; click a route header to expand/collapse its stops (with a stop count and chevron),
   - typing filters directly, with matching stops first and route-name matches after,
   - the best route is highlighted automatically and both **Best route** and **Optional routes** are clickable to switch the map highlight,
   - transfers are shown as "via [stop]".
