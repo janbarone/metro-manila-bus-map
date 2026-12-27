@@ -1147,42 +1147,74 @@
       return;
     }
     const r = routeByCode.get(activeRoute);
+    const legs = activeItinerary ? (activeItinerary.legs || []) : [];
+    const itineraryMode = legs.length > 0;
     detailToggle.hidden = false;
     detailToggle.setAttribute('aria-expanded', detailOpen ? 'true' : 'false');
     detailToggle.title = detailOpen ? 'Hide route details' : 'Show route details';
     detailToggleText.textContent = detailOpen ? 'Hide' : 'Details';
     detail.classList.toggle('open', detailOpen);
     app.classList.toggle('detail-open', detailOpen);
-    detail.style.setProperty('--detail-color', r.color);
 
-    detailBadge.textContent = r.code;
-    detailBadge.style.background = r.color;
-    detailBadge.style.color = contrastText(r.color);
-    detailName.textContent = r.name;
-    detailVia.textContent = r.via || 'City bus route';
+    if (itineraryMode) {
+      const firstKey = legs[0].fromKey;
+      const lastKey = legs[legs.length - 1].toKey;
+      const originName = stopByKey.get(firstKey) || tripFrom || firstKey;
+      const destName = stopByKey.get(lastKey) || tripTo || lastKey;
+      detail.style.setProperty('--detail-color', '#320090');
+      detailBadge.textContent = 'TRIP';
+      detailBadge.style.background = '#320090';
+      detailBadge.style.color = '#ffffff';
+      detailName.textContent = `${originName} → ${destName}`;
+      detailVia.textContent = legs.map(l => `Route ${l.route}`).join(' → ');
+    } else {
+      detail.style.setProperty('--detail-color', r.color);
+      detailBadge.textContent = r.code;
+      detailBadge.style.background = r.color;
+      detailBadge.style.color = contrastText(r.color);
+      detailName.textContent = r.name;
+      detailVia.textContent = r.via || 'City bus route';
+    }
 
-    if (activeRoute !== lastDetailRoute || activeItinerary !== lastDetailItinerary) {
-      stationReversed = defaultStationReversed(activeRoute);
+    if (itineraryMode) {
+      if (activeItinerary !== lastDetailItinerary) {
+        stationReversed = defaultStationReversed(legs[0] && legs[0].route);
+        lastDetailItinerary = activeItinerary;
+        lastDetailRoute = activeRoute;
+      }
+    } else if (activeRoute !== lastDetailRoute || activeItinerary !== lastDetailItinerary) {
+      stationReversed = false;
       lastDetailRoute = activeRoute;
       lastDetailItinerary = activeItinerary;
     }
     detailDirection.setAttribute('aria-pressed', stationReversed ? 'true' : 'false');
     detailDirection.title = stationReversed ? 'Show origin-to-destination order' : 'Reverse station direction';
 
-    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
-    const activeLeg = activeItinerary
-      ? (activeItinerary.legs || []).find(l => l.route === activeRoute)
-      : null;
-    let relevantEntries;
-    if (activeLeg) {
-      const lo = Math.min(activeLeg.fromIndex, activeLeg.toIndex);
-      const hi = Math.max(activeLeg.fromIndex, activeLeg.toIndex);
-      relevantEntries = stops.slice(lo, hi + 1).map((s, k) => ({ s, idx: lo + k }));
+    let entries = [];
+    if (itineraryMode) {
+      for (const leg of legs) {
+        const arr = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[leg.route]) || [];
+        if (!arr.length) continue;
+        const lo = Math.min(leg.fromIndex, leg.toIndex);
+        const hi = Math.max(leg.fromIndex, leg.toIndex);
+        let slice = arr.slice(lo, hi + 1);
+        if (leg.fromIndex > leg.toIndex) slice = slice.reverse();
+        const legColor = routeByCode.get(leg.route)?.color || '#320090';
+        slice.forEach((s, si) => {
+          const prev = entries[entries.length - 1];
+          if (si === 0 && prev && normKey(prev.s.name) === normKey(s.name)) {
+            if (!prev.transferTo.includes(leg.route)) prev.transferTo.push(leg.route);
+            return;
+          }
+          entries.push({ s, idx: lo + si, routeCode: leg.route, routeColor: legColor, transferTo: [] });
+        });
+      }
     } else {
-      relevantEntries = stops.map((s, idx) => ({ s, idx }));
+      const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
+      entries = stops.map((s, idx) => ({ s, idx, routeCode: activeRoute, routeColor: r.color, transferTo: [] }));
     }
-    let orderedEntries = relevantEntries;
-    if (stationReversed) orderedEntries = orderedEntries.slice().reverse();
+    let orderedEntries = entries;
+    if (stationReversed) orderedEntries = entries.slice().reverse();
     detailStops.textContent = '';
     orderedEntries.forEach((entry, i) => {
       const s = entry.s;
@@ -1190,7 +1222,7 @@
       const li = document.createElement('li');
       li.tabIndex = 0;
       li.dataset.key = key;
-      li.style.setProperty('--stop-color', r.color);
+      li.style.setProperty('--stop-color', entry.routeColor);
       li.classList.toggle('highlighted', key === highlightedStopKey);
       li.title = `Highlight ${s.name} on the map`;
 
@@ -1219,24 +1251,13 @@
       }
       body.appendChild(txt);
 
-      const other = [];
-      const idx = stopRoutesIndex.get(normKey(s.name));
-      if (idx) {
-        for (const rr of routes) {
-          if (rr.code !== activeRoute && idx.has(rr.code)) other.push(rr);
-        }
-      }
-      const transferHere = transferHereCodes(activeRoute, s.name);
-
-      const makeBadge = (rr, muted = false) => {
+      const makeBadge = (rr) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'transfer-badge' + (muted ? ' muted' : '');
+        b.className = 'transfer-badge';
         b.textContent = rr.code;
-        if (!muted) {
-          b.style.background = rr.color;
-          b.style.color = contrastText(rr.color);
-        }
+        b.style.background = rr.color;
+        b.style.color = contrastText(rr.color);
         b.title = `Route ${rr.code} — ${rr.name}. Open zoomed map at ${s.name}`;
         b.addEventListener('click', ev => {
           ev.stopPropagation();
@@ -1245,27 +1266,38 @@
         return b;
       };
 
-      if (transferHere.length) {
-        const trow = document.createElement('span');
-        trow.className = 'transfer-row transfer-here-row';
-        const pill = document.createElement('span');
-        pill.className = 'transfer-here-pill';
-        pill.textContent = 'TRANSFER HERE';
-        trow.appendChild(pill);
-        for (const code of transferHere) {
-          const rr = routeByCode.get(code);
-          if (rr) trow.appendChild(makeBadge(rr, false));
+      if (itineraryMode) {
+        if (entry.transferTo.length) {
+          const trow = document.createElement('span');
+          trow.className = 'transfer-row transfer-here-row';
+          const pill = document.createElement('span');
+          pill.className = 'transfer-here-pill';
+          pill.textContent = 'TRANSFER HERE';
+          trow.appendChild(pill);
+          for (const code of entry.transferTo) {
+            const rr = routeByCode.get(code);
+            if (rr) trow.appendChild(makeBadge(rr));
+          }
+          body.appendChild(trow);
         }
-        body.appendChild(trow);
-      } else if (other.length) {
-        const trow = document.createElement('span');
-        trow.className = 'transfer-row available';
-        const lbl = document.createElement('span');
-        lbl.className = 'transfer-avail-text';
-        lbl.textContent = 'Available route to transfer:';
-        trow.appendChild(lbl);
-        for (const rr of other) trow.appendChild(makeBadge(rr, false));
-        body.appendChild(trow);
+      } else {
+        const other = [];
+        const idx = stopRoutesIndex.get(normKey(s.name));
+        if (idx) {
+          for (const rr of routes) {
+            if (rr.code !== activeRoute && idx.has(rr.code)) other.push(rr);
+          }
+        }
+        if (other.length) {
+          const trow = document.createElement('span');
+          trow.className = 'transfer-row available';
+          const lbl = document.createElement('span');
+          lbl.className = 'transfer-avail-text';
+          lbl.textContent = 'Available route to transfer:';
+          trow.appendChild(lbl);
+          for (const rr of other) trow.appendChild(makeBadge(rr));
+          body.appendChild(trow);
+        }
       }
 
       li.append(rail, body);
