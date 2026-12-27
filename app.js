@@ -88,6 +88,9 @@
   const planSwap = $('#plan-swap');
   const planReset = $('#plan-reset');
   const plannerResult = $('#planner-result');
+  const mapPickBanner = $('#map-pick-banner');
+  const mapPickBannerText = $('#map-pick-banner-text');
+  const mapPickCancel = $('#map-pick-cancel');
   const zoomInBtn = $('#zoom-in');
   const zoomOutBtn = $('#zoom-out');
   const zoomFitBtn = $('#zoom-fit');
@@ -136,6 +139,7 @@
   let tripFrom = '';
   let tripTo = '';
   let tripActiveField = null;
+  let tripMapPickField = null;
   let tripItineraries = [];
   let activeTripBest = null;
   let activeItinerary = null;
@@ -747,8 +751,11 @@
 
   function buildCalloutData() {
     const map = new Map();
+    // While picking a trip stop from the map, expose every mapped station so the
+    // user can choose any place even if no route is currently highlighted.
+    const showAllStops = !!tripMapPickField;
     for (const r of routes) {
-      if (!selectedRoutes.has(r.code)) continue;
+      if (!showAllStops && !selectedRoutes.has(r.code)) continue;
       const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
       for (const s of stops) {
         const k = stopKey(s);
@@ -779,7 +786,7 @@
       const themeColor = routeByCode.get(themed)?.color || '#320090';
       const primary = primaryRouteSet();
       let isContext = false;
-      if (primary) {
+      if (primary && !tripMapPickField) {
         const inPrimary = item.routeCodes.some(c => primary.has(c));
         const usedName = itineraryUsedStopNames().has(normKey(item.name));
         isContext = !(inPrimary && usedName);
@@ -804,9 +811,12 @@
         role.textContent = isFromStop ? (isToStop ? 'FROM/TO' : 'FROM') : 'TO';
         el.appendChild(role);
       }
-      el.title = isFromStop || isToStop
-        ? `${item.name} — click to clear from the trip`
-        : `Use ${item.name} for the trip planner`;
+      const pickLabel = tripMapPickField === 'from' ? 'From' : tripMapPickField === 'to' ? 'To' : '';
+      el.title = pickLabel
+        ? `Set ${item.name} as ${pickLabel}`
+        : (isFromStop || isToStop)
+          ? `${item.name} — click to clear from the trip`
+          : `Use ${item.name} for the trip planner`;
       el.dataset.key = item.key;
       el.addEventListener('click', ev => {
         ev.stopPropagation();
@@ -1475,6 +1485,7 @@
     tripFrom = '';
     tripTo = '';
     tripActiveField = null;
+    tripMapPickField = null;
     tripItineraries = [];
     activeTripBest = null;
     activeItinerary = null;
@@ -1509,12 +1520,65 @@
   }
   function closeAllComboMenus() { closeComboMenu('from'); closeComboMenu('to'); }
 
+  function syncMapPickUI() {
+    const picking = !!tripMapPickField;
+    if (mapPickBanner) {
+      mapPickBanner.hidden = !picking;
+      if (picking && mapPickBannerText) {
+        mapPickBannerText.textContent = `Click a station label on the map to set ${tripMapPickField === 'from' ? 'From' : 'To'}`;
+      }
+    }
+    viewport.classList.toggle('picking-stop', picking);
+    calloutLayer.classList.toggle('picking', picking);
+    for (const w of ['from', 'to']) {
+      const cfg = combos[w];
+      const field = cfg && cfg.input.closest('.planner-field');
+      if (field) field.classList.toggle('picking', picking && tripMapPickField === w);
+    }
+  }
+
+  function startMapPick(which) {
+    tripMapPickField = which;
+    tripActiveField = which;
+    closeAllComboMenus();
+    const cfg = combos[which];
+    if (cfg && cfg.input) cfg.input.blur();
+    if (window.matchMedia('(max-width: 880px)').matches) closeSidebar();
+    updateUI();
+  }
+
+  function cancelMapPick() {
+    if (!tripMapPickField) return;
+    tripMapPickField = null;
+    updateUI();
+  }
+
+  mapPickCancel.addEventListener('click', ev => {
+    ev.stopPropagation();
+    cancelMapPick();
+  });
+
+  function appendMapPickButton(menu, which) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'combo-map-pick';
+    b.setAttribute('role', 'option');
+    b.setAttribute('aria-label', `Select ${which === 'from' ? 'From' : 'To'} from the map`);
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg><span class="cmp-label">Select from the map</span><span class="cmp-field">${which === 'from' ? 'From' : 'To'}</span>`;
+    b.addEventListener('click', ev => {
+      ev.stopPropagation();
+      startMapPick(which);
+    });
+    menu.appendChild(b);
+  }
+
   function renderComboMenu(which, query) {
     const cfg = combos[which];
     const menu = cfg.menu;
     menu.textContent = '';
     const q = normSearch(query || '').trim();
     const tokens = q ? q.split(/\s+/) : [];
+    appendMapPickButton(menu, which);
     if (!tokens.length) {
       // grouped by route, collapsible accordion sections (collapsed by default)
       const expandedSet = comboExpanded[which];
@@ -1641,8 +1705,41 @@
   // clicking a station name on the map fills From/To (or clears it when clicked again)
   function pickStopForTrip(name) {
     const key = normKey(name);
+    const explicitPick = tripMapPickField;
+    tripMapPickField = null;
     const fk = normKey(tripFrom), tk = normKey(tripTo);
     const hadResult = !plannerResult.hidden;
+
+    if (explicitPick) {
+      const current = explicitPick === 'from' ? tripFrom : tripTo;
+      if (current && normKey(current) === key) {
+        clearTripField(explicitPick);
+        tripActiveField = explicitPick;
+      } else {
+        const other = explicitPick === 'from' ? 'to' : 'from';
+        const otherVal = other === 'from' ? tripFrom : tripTo;
+        if (otherVal && normKey(otherVal) === key) {
+          // keep From/To distinct: clicking the stop currently in the other field swaps them
+          if (explicitPick === 'from') {
+            const oldFrom = tripFrom;
+            setTripField('from', name);
+            if (oldFrom) setTripField('to', oldFrom); else clearTripField('to');
+          } else {
+            const oldTo = tripTo;
+            setTripField('to', name);
+            if (oldTo) setTripField('from', oldTo); else clearTripField('from');
+          }
+        } else {
+          setTripField(explicitPick, name);
+        }
+        tripActiveField = explicitPick === 'from' ? 'to' : 'from';
+      }
+      closeAllComboMenus();
+      highlightedStopKey = null;
+      afterTripFieldChange(hadResult);
+      return explicitPick;
+    }
+
     if ((fk && fk === key) || (tk && tk === key)) {
       if (fk === key && tk === key) {
         clearTripField('from'); clearTripField('to'); tripActiveField = 'from';
@@ -1675,6 +1772,7 @@
   }
 
   function selectTripStop(which, name) {
+    tripMapPickField = null;
     setTripField(which, name);
     tripActiveField = which === 'from' ? 'to' : 'from';
     closeComboMenu(which);
@@ -1690,6 +1788,7 @@
     const cfg = combos[which];
     const { input, menu, clear } = cfg;
     input.addEventListener('focus', () => {
+      if (tripMapPickField) cancelMapPick();
       tripActiveField = which;
       openComboMenu(which, input.value === (which === 'from' ? tripFrom : tripTo) ? '' : input.value);
     });
@@ -1757,6 +1856,7 @@
     });
     clear.addEventListener('click', () => {
       const hadResult = !plannerResult.hidden;
+      tripMapPickField = null;
       tripActiveField = which;
       if (which === 'from') tripFrom = ''; else tripTo = '';
       input.value = '';
@@ -1917,6 +2017,7 @@
   }
 
   planSwap.addEventListener('click', () => {
+    tripMapPickField = null;
     const a = tripFrom, b = tripTo;
     tripFrom = b; tripTo = a;
     fromInput.value = b || '';
@@ -2100,6 +2201,7 @@
     syncOverlays();
     renderDetail();
     renderCallouts();
+    syncMapPickUI();
     updateQuickActionState();
     writeHash();
   }
@@ -2357,6 +2459,7 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
+      if (tripMapPickField) { cancelMapPick(); return; }
       if (legendModal && !legendModal.hidden) { closeLegend(); return; }
       if (!popout.hidden) { closePopout(); return; }
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.combo')) return;

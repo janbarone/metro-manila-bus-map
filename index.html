@@ -147,7 +147,12 @@
 
       <div id="callout-layer" class="callout-layer" aria-label="Route place labels"></div>
       <div id="map-tooltip" class="map-tooltip" role="tooltip" hidden></div>
-      <div id="map-hint" class="map-hint" aria-hidden="true">Click a route to highlight · Click a label to highlight that stop</div>
+      <div id="map-hint" class="map-hint" aria-hidden="true">Click a route to highlight · Click a station label to set trip From/To</div>
+      <div id="map-pick-banner" class="map-pick-banner" role="status" aria-live="polite" hidden>
+        <span class="map-pick-dot" aria-hidden="true"></span>
+        <span id="map-pick-banner-text">Click a station label on the map</span>
+        <button id="map-pick-cancel" class="map-pick-cancel" type="button">Cancel</button>
+      </div>
 
       <button id="detail-toggle" class="detail-toggle" type="button" aria-controls="detail" aria-expanded="false" hidden>
         <span id="detail-toggle-text">Details</span>

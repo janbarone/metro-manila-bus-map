@@ -1780,3 +1780,101 @@ button { color: inherit; }
   box-shadow: 0 0 0 2px #16a34a, inset 0 0 0 2px #2563eb;
 }
 .map-callout.from-stop:hover, .map-callout.to-stop:hover { opacity: 1; }
+
+
+/* "Select from the map" action at the top of From/To dropdowns */
+.combo-map-pick {
+  width: calc(100% + 4px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: #f4f1ff;
+  color: #320090;
+  padding: 8px 6px;
+  margin: -5px -2px 5px;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid #e5e0f6;
+}
+.combo-map-pick svg { flex: none; }
+.combo-map-pick:hover { background: #eae4ff; }
+.combo-map-pick .cmp-label { flex: 1; min-width: 0; white-space: nowrap; }
+.combo-map-pick .cmp-field {
+  flex: none;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #320090;
+  border-radius: 999px;
+  padding: 1px 6px;
+  line-height: 1.6;
+}
+.planner-field.picking .combo-input {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .16);
+  background: #f5f9ff;
+}
+.planner-field.picking > span { color: #2563eb; }
+
+/* floating map banner while picking a trip stop */
+.map-pick-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100% - 120px);
+  padding: 8px 10px 8px 13px;
+  border-radius: 999px;
+  background: #320090;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(24, 16, 70, .34);
+  z-index: 12;
+}
+.map-pick-banner[hidden] { display: none; }
+.map-pick-banner .map-pick-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  flex: none;
+  box-shadow: 0 0 0 4px rgba(125, 211, 252, .25);
+  animation: mapPickPulse 1.2s ease-in-out infinite;
+}
+.map-pick-banner .map-pick-cancel {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.map-pick-banner .map-pick-cancel:hover { background: rgba(255, 255, 255, .28); }
+@keyframes mapPickPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: .65; }
+}
+.callout-layer.picking .map-callout:hover {
+  background: #eef4ff;
+  box-shadow: 0 0 0 2px #2563eb, 0 2px 8px rgba(15, 50, 100, .25);
+  color: #102a56;
+  opacity: 1;
+}
+.viewport.picking-stop .map-hint { opacity: 0; }
+@media (max-width: 880px) {
+  .map-pick-banner { bottom: 72px; max-width: calc(100% - 24px); font-size: 12px; }
+}
