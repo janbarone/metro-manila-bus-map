@@ -111,7 +111,19 @@
   const zoomFitBtn = $('#zoom-fit');
   const railRowsEl = $('#rail-rows');
   const railCountLabel = $('#rail-count-label');
+  const railToggle = $('#rail-toggle');
+  const routesToggle = $('#routes-toggle');
+  const railSection = $('#rail-section');
+  const routesSection = $('#routes-section');
   const railLayer = $('#rail-layer');
+  const settingsOpenBtn = $('#settings-open');
+  const settingsPanel = $('#settings-panel');
+  const settingsClose = $('#settings-close');
+  const settingNight = $('#setting-night');
+  const settingBus = $('#setting-bus');
+  const settingTrains = $('#setting-trains');
+  const settingRailOperational = $('#setting-rail-operational');
+  const settingRailPlanned = $('#setting-rail-planned');
   const modeBusBtn = $('#mode-bus');
   const modeRailBtn = $('#mode-rail');
   const railMapOpenBtn = $('#rail-map-open');
@@ -164,6 +176,13 @@
   let plannerIncludeTrains = true;
   let railMapZoom = 1;
   let railSvgGroups = new Map();
+  let routesCollapsed = true;
+  let railCollapsed = true;
+  let nightMode = false;
+  let showBusRoutes = true;
+  let showTrains = true;
+  let showOperationalRail = true;
+  let showPlannedRail = true;
   const routeOverlays = new Map();
   const symbolOverlays = new Map();
   const usedOverlayEls = [];
@@ -354,16 +373,32 @@
   }
   symbolRowsEl.appendChild(symbolFrag);
 
-  // ── collapsible symbols section ──────────────────────────────────
-  function updateSymbolsVisibility() {
+  // ── collapsible list sections ────────────────────────────────────
+  function updateListVisibility() {
     const hasQuery = searchInput.value.trim() !== '';
+    routeRowsEl.hidden = routesCollapsed && !hasQuery;
+    railRowsEl.hidden = railCollapsed && !hasQuery;
     symbolRowsEl.hidden = symbolsCollapsed && !hasQuery;
+    if (routesToggle) routesToggle.setAttribute('aria-expanded', routeRowsEl.hidden ? 'false' : 'true');
+    if (railToggle) railToggle.setAttribute('aria-expanded', railRowsEl.hidden ? 'false' : 'true');
+    if (symbolsToggle) symbolsToggle.setAttribute('aria-expanded', symbolRowsEl.hidden ? 'false' : 'true');
   }
   if (symbolsToggle) {
     symbolsToggle.addEventListener('click', () => {
       symbolsCollapsed = !symbolsCollapsed;
-      symbolsToggle.setAttribute('aria-expanded', symbolsCollapsed ? 'false' : 'true');
-      updateSymbolsVisibility();
+      updateListVisibility();
+    });
+  }
+  if (routesToggle) {
+    routesToggle.addEventListener('click', () => {
+      routesCollapsed = !routesCollapsed;
+      updateListVisibility();
+    });
+  }
+  if (railToggle) {
+    railToggle.addEventListener('click', () => {
+      railCollapsed = !railCollapsed;
+      updateListVisibility();
     });
   }
 
@@ -578,9 +613,11 @@
       if (r.mode !== 'rail') continue;
       const stops = maxRouteStops(r.code);
       if (!stops.length) continue;
+      const line = railLinesById.get(r.lineId);
       const g = document.createElementNS(SVG_NS, 'g');
       g.setAttribute('class', 'rail-group');
       g.dataset.code = r.code;
+      g.dataset.lineStatus = line ? line.status : 'operational';
       const title = document.createElementNS(SVG_NS, 'title');
       title.textContent = `${routeBadgeText(r)} · ${r.name}`;
       g.appendChild(title);
@@ -608,12 +645,14 @@
         halo.setAttribute('class', 'rail-halo');
         halo.setAttribute('stroke', r.color);
         halo.setAttribute('stroke-width', '42');
+        halo.dataset.future = run.future ? '1' : '0';
         g.appendChild(halo);
         const core = document.createElementNS(SVG_NS, 'polyline');
         core.setAttribute('points', pts);
         core.setAttribute('class', 'rail-seg' + (run.future ? ' future' : ''));
         core.setAttribute('stroke', r.color);
         core.setAttribute('stroke-width', '14');
+        core.dataset.future = run.future ? '1' : '0';
         if (run.future) core.setAttribute('stroke-dasharray', '30 20');
         g.appendChild(core);
       }
@@ -624,6 +663,7 @@
         dot.setAttribute('r', '10');
         dot.setAttribute('stroke', r.color);
         dot.setAttribute('class', 'rail-station-dot');
+        dot.dataset.future = st.future ? '1' : '0';
         g.appendChild(dot);
       }
       const hit = document.createElementNS(SVG_NS, 'polyline');
@@ -641,15 +681,51 @@
     railUsedGroup.setAttribute('class', 'rail-used-group');
     railLayer.appendChild(railUsedGroup);
   }
+  function itineraryHasRail(it) {
+    return !!(it && (it.legs || []).some(l => routeByCode.get(l.route)?.mode === 'rail'));
+  }
+  function railMapSuppressedForPlan() {
+    if (!activeItinerary || itineraryHasRail(activeItinerary)) return false;
+    const hasSelectedRail = Array.from(selectedRoutes).some(code => routeByCode.get(code)?.mode === 'rail');
+    return !hasSelectedRail;
+  }
+  function lineStatusOfRoute(r) {
+    const line = r && railLinesById.get(r.lineId);
+    return line ? line.status : 'operational';
+  }
+  function railServiceAllowed(code) {
+    const r = routeByCode.get(code);
+    if (!r || r.mode !== 'rail' || !showTrains) return false;
+    return lineStatusOfRoute(r) === 'operational' ? showOperationalRail : showPlannedRail;
+  }
   function renderRailSvg() {
     if (!railLayer) return;
-    const primary = primaryRouteSet();
+    if (!showTrains || railMapSuppressedForPlan()) {
+      railLayer.style.display = 'none';
+      if (railUsedGroup) railUsedGroup.textContent = '';
+      return;
+    }
+    railLayer.style.display = '';
     for (const [code, g] of railSvgGroups) {
+      const r = routeByCode.get(code);
       const selected = selectedRoutes.has(code);
-      const context = !!(selected && activeItinerary);
+      const context = !!(selected && activeItinerary && itineraryHasRail(activeItinerary));
       g.classList.toggle('selected', selected);
       g.classList.toggle('context', context && !tripMapPickField);
       g.classList.toggle('picking', !!tripMapPickField && selected);
+      const lineAllowed = lineStatusOfRoute(r) === 'operational' ? showOperationalRail : showPlannedRail;
+      let anyVisible = false;
+      for (const el of g.querySelectorAll('.rail-seg, .rail-halo')) {
+        const future = el.dataset.future === '1';
+        const show = lineAllowed && (future ? showPlannedRail : showOperationalRail);
+        el.style.display = show ? '' : 'none';
+        if (show && el.classList.contains('rail-seg')) anyVisible = true;
+      }
+      for (const el of g.querySelectorAll('.rail-station-dot')) {
+        const future = el.dataset.future === '1';
+        el.style.display = lineAllowed && (future ? showPlannedRail : showOperationalRail) ? '' : 'none';
+      }
+      g.style.display = (lineAllowed && anyVisible) ? '' : 'none';
     }
     if (!railUsedGroup) return;
     railUsedGroup.textContent = '';
@@ -680,6 +756,7 @@
     for (const code of selectedRoutes) {
       const r = routeByCode.get(code);
       if (r && r.mode === 'rail') continue;
+      if (!showBusRoutes) continue;
       ensureRouteOverlay(code);
     }
     for (const id of selectedSymbols) {
@@ -687,8 +764,8 @@
       if (sym) ensureSymbolOverlay(sym);
     }
     for (const [code, img] of routeOverlays) {
-      if (selectedRoutes.has(code) && img.complete && img.naturalWidth) img.classList.add('loaded');
-      else if (!selectedRoutes.has(code)) img.classList.remove('loaded');
+      if (showBusRoutes && selectedRoutes.has(code) && img.complete && img.naturalWidth) img.classList.add('loaded');
+      else if (!showBusRoutes || !selectedRoutes.has(code)) img.classList.remove('loaded');
       // when an itinerary is active, whole route shapes sit at 25% underneath used-segment overlays
       // while picking a From/To station on the map, keep highlighted routes fully visible
       img.classList.toggle('context-route', !!(activeItinerary && !tripMapPickField && selectedRoutes.has(code)));
@@ -964,8 +1041,14 @@
 
   function buildCalloutData() {
     const map = new Map();
+    const suppressRailPlan = railMapSuppressedForPlan();
     for (const r of allRoutes) {
       if (!selectedRoutes.has(r.code)) continue;
+      if (r.mode === 'rail') {
+        if (suppressRailPlan || !showTrains) continue;
+        const op = lineStatusOfRoute(r) === 'operational';
+        if (op ? !showOperationalRail : !showPlannedRail) continue;
+      } else if (!showBusRoutes) continue;
       const stops = maxRouteStops(r.code);
       for (const s of stops) {
         const k = stopKey(s);
@@ -1639,7 +1722,12 @@
       const totalStops = legs.reduce((a, l) => a + l.stops, 0);
       candidates.push({ legs, totalStops });
     };
-    const allowedRoute = code => plannerIncludeTrains || (routeByCode.get(code)?.mode !== 'rail');
+    const allowedRoute = code => {
+      const r = routeByCode.get(code);
+      if (!r) return false;
+      if (r.mode === 'rail') return plannerIncludeTrains && railServiceAllowed(code);
+      return showBusRoutes;
+    };
     const routesFrom = Array.from(stopRoutesIndex.get(fromKey) || []).filter(allowedRoute);
     for (const r of routesFrom) {
       const leg = legInfo(r, fromKey, toKey);
@@ -2175,6 +2263,10 @@
       }
     }
     selectedSymbols.clear();
+    for (const code of Array.from(selectedRoutes)) {
+      const rr = routeByCode.get(code);
+      if (rr && rr.mode === 'rail' && !newLegs.has(code)) selectedRoutes.delete(code);
+    }
     for (const r of newLegs) selectedRoutes.add(r);
     activeRoute = it.legs[0].route;
     activeItinerary = it;
@@ -2276,6 +2368,73 @@
   modeBusBtn.addEventListener('click', () => setPlannerMode(false));
   modeRailBtn.addEventListener('click', () => setPlannerMode(true));
 
+  // ── settings gear panel ──────────────────────────────────────────
+  function setSettingsOpen(open) {
+    if (!settingsPanel) return;
+    settingsPanel.hidden = !open;
+    if (settingsOpenBtn) settingsOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function pruneHiddenSelections() {
+    for (const code of Array.from(selectedRoutes)) {
+      const r = routeByCode.get(code);
+      if (!r) continue;
+      const allowed = r.mode === 'rail' ? railServiceAllowed(code) : showBusRoutes;
+      if (!allowed) selectedRoutes.delete(code);
+    }
+    if (activeRoute && !selectedRoutes.has(activeRoute)) {
+      activeRoute = lastSelectedRoute();
+      highlightedStopKey = null;
+      if (!activeRoute) detailOpen = false;
+    }
+  }
+  function applySettings() {
+    document.body.classList.toggle('night-mode', nightMode);
+    if (settingRailOperational) settingRailOperational.disabled = !showTrains;
+    if (settingRailPlanned) settingRailPlanned.disabled = !showTrains;
+    if (settingRailOperational) settingRailOperational.closest('.settings-check')?.classList.toggle('disabled', !showTrains);
+    if (settingRailPlanned) settingRailPlanned.closest('.settings-check')?.classList.toggle('disabled', !showTrains);
+    if (railSection) railSection.hidden = !showTrains;
+    if (routesSection) routesSection.hidden = !showBusRoutes;
+    pruneHiddenSelections();
+    applySearchFilter();
+    updateUI();
+    if (tripFrom && tripTo) renderPlannerResult();
+  }
+  if (settingsOpenBtn) {
+    settingsOpenBtn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      setSettingsOpen(settingsPanel.hidden);
+    });
+  }
+  if (settingsClose) settingsClose.addEventListener('click', () => setSettingsOpen(false));
+  if (settingsPanel) settingsPanel.addEventListener('click', ev => ev.stopPropagation());
+  document.addEventListener('click', ev => {
+    if (!settingsPanel || settingsPanel.hidden) return;
+    if (settingsOpenBtn && settingsOpenBtn.contains(ev.target)) return;
+    if (settingsPanel.contains(ev.target)) return;
+    setSettingsOpen(false);
+  });
+  if (settingNight) settingNight.addEventListener('change', () => {
+    nightMode = settingNight.checked;
+    document.body.classList.toggle('night-mode', nightMode);
+  });
+  if (settingBus) settingBus.addEventListener('change', () => {
+    showBusRoutes = settingBus.checked;
+    applySettings();
+  });
+  if (settingTrains) settingTrains.addEventListener('change', () => {
+    showTrains = settingTrains.checked;
+    applySettings();
+  });
+  if (settingRailOperational) settingRailOperational.addEventListener('change', () => {
+    showOperationalRail = settingRailOperational.checked;
+    applySettings();
+  });
+  if (settingRailPlanned) settingRailPlanned.addEventListener('change', () => {
+    showPlannedRail = settingRailPlanned.checked;
+    applySettings();
+  });
+
   // ── rail map reference modal ─────────────────────────────────────
   function setRailMapZoom(z) {
     railMapZoom = Math.max(1, Math.min(4, z));
@@ -2318,7 +2477,8 @@
     const tokens = q ? q.split(/\s+/) : [];
     visibleRoutes.clear(); visibleRailRoutes.clear(); visibleSymbols.clear();
     for (const item of routeSearchIndex) {
-      const ok = tokens.length === 0 || tokens.every(t => item.text.includes(t));
+      const settingOk = item.mode === 'rail' ? railServiceAllowed(item.code) : showBusRoutes;
+      const ok = settingOk && (tokens.length === 0 || tokens.every(t => item.text.includes(t)));
       const row = item.mode === 'rail' ? railRowByCode.get(item.code) : rowsByCode.get(item.code);
       if (row) row.hidden = !ok;
       if (ok) {
@@ -2337,7 +2497,7 @@
     railCountLabel.textContent = visibleRailRoutes.size === railRoutes.length ? railRoutes.length : `${visibleRailRoutes.size}/${railRoutes.length}`;
     symbolCountLabel.textContent = visibleSymbols.size === SYMBOLS.length ? SYMBOLS.length : `${visibleSymbols.size}/${SYMBOLS.length}`;
     searchClear.hidden = !searchInput.value;
-    updateSymbolsVisibility();
+    updateListVisibility();
     updateQuickActionState();
   }
   let searchRaf = 0;
@@ -2757,6 +2917,7 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
+      if (settingsPanel && !settingsPanel.hidden) { setSettingsOpen(false); return; }
       if (railMapModal && !railMapModal.hidden) { closeRailMapModal(); return; }
       if (tripMapPickField) { cancelMapPick(); return; }
       if (legendModal && !legendModal.hidden) { closeLegend(); return; }
@@ -2779,7 +2940,7 @@
   }
   // details hidden by default; open automatically when routes are preselected
   detailOpen = selectedRoutes.size > 0;
-  updateSymbolsVisibility();
+  updateListVisibility();
   buildRailSvg();
   computeFit();
   updateUI();

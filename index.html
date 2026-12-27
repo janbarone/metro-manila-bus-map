@@ -104,17 +104,24 @@
           <span class="overview-check" aria-hidden="true">✓</span>
         </button>
 
-        <div class="list-section-head rail-section-head">
-          <span>Rail lines</span>
-          <span class="rail-head-right"><span class="list-count" id="rail-count-label">9</span><button id="rail-map-open-sidebar" class="link-btn rail-map-link" type="button" title="Open the Metro Manila rail map">Rail map ↗</button></span>
+        <div id="rail-section" class="route-subsection">
+          <div class="list-section-head rail-section-head">
+            <button id="rail-toggle" class="list-section-toggle rail-section-toggle" type="button" aria-expanded="false" aria-controls="rail-rows">
+              <span class="lsh-title"><span class="lsh-chevron" aria-hidden="true">›</span> Rail lines</span>
+              <span class="list-count" id="rail-count-label">9</span>
+            </button>
+            <button id="rail-map-open-sidebar" class="link-btn rail-map-link" type="button" title="Open the Metro Manila rail map">Rail map ↗</button>
+          </div>
+          <div id="rail-rows" role="group" aria-label="Metro Manila rail lines" hidden></div>
         </div>
-        <div id="rail-rows" role="group" aria-label="Metro Manila rail lines"></div>
 
-        <div class="list-section-head">
-          <span>Routes</span>
-          <span class="list-count" id="route-count-label">40</span>
+        <div id="routes-section" class="route-subsection">
+          <button id="routes-toggle" class="list-section-head list-section-toggle" type="button" aria-expanded="false" aria-controls="route-rows">
+            <span class="lsh-title"><span class="lsh-chevron" aria-hidden="true">›</span> Routes</span>
+            <span class="list-count" id="route-count-label">40</span>
+          </button>
+          <div id="route-rows" role="group" aria-label="Bus routes" hidden></div>
         </div>
-        <div id="route-rows" role="group" aria-label="Bus routes"></div>
         <p id="no-results" class="no-results" hidden>No routes match your search.</p>
 
         <button id="symbols-toggle" class="list-section-head list-section-toggle" type="button" aria-expanded="false">
@@ -188,6 +195,9 @@
         </button>
         <button id="fullscreen" class="floating-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="settings-open" class="floating-btn settings-gear-btn" type="button" title="Settings" aria-label="Open settings" aria-expanded="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm8.1 4.8v-2l-2.1-.7a6.8 6.8 0 0 0-.7-1.7l1-2-1.4-1.4-2 1a6.8 6.8 0 0 0-1.7-.7L12.5 3h-2l-.7 2.5a6.8 6.8 0 0 0-1.7.7l-2-1L4.7 6.6l1 2a6.8 6.8 0 0 0-.7 1.7L3 11v2l2.1.7c.15.6.39 1.17.7 1.7l-1 2 1.4 1.4 2-1c.53.31 1.1.55 1.7.7l.7 2.5h2l.7-2.5a6.8 6.8 0 0 0 1.7-.7l2 1 1.4-1.4-1-2c.31-.53.55-1.1.7-1.7l2.1-.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </button>
       </div>
       <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
@@ -265,6 +275,39 @@
       <div id="rail-map-stage" class="rail-map-stage">
         <img id="rail-map-img" src="assets/rail-map.webp" alt="Rail transportation system in the Greater Manila Area, December 2026" draggable="false">
       </div>
+    </div>
+  </div>
+
+  <div id="settings-panel" class="settings-panel" role="dialog" aria-label="Settings" hidden>
+    <header class="settings-head">
+      <strong>Settings</strong>
+      <button id="settings-close" class="icon-close" type="button" title="Close settings" aria-label="Close settings">×</button>
+    </header>
+    <div class="settings-body">
+      <div class="settings-row">
+        <div class="settings-label"><strong>Night mode</strong><small>Dark interface theme</small></div>
+        <label class="switch" title="Night mode">
+          <input id="setting-night" type="checkbox">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <div class="settings-section-title">Show routes on map</div>
+      <label class="settings-check">
+        <input id="setting-bus" type="checkbox" checked>
+        <span><strong>Bus routes</strong><small>Route list, highlights and labels</small></span>
+      </label>
+      <label class="settings-check">
+        <input id="setting-trains" type="checkbox" checked>
+        <span><strong>Trains</strong><small>All rail lines on the map</small></span>
+      </label>
+      <label class="settings-check settings-subcheck">
+        <input id="setting-rail-operational" type="checkbox" checked>
+        <span><strong>Operational rail lines</strong><small>LRT-1, LRT-2, MRT-3</small></span>
+      </label>
+      <label class="settings-check settings-subcheck">
+        <input id="setting-rail-planned" type="checkbox" checked>
+        <span><strong>Planned / under-construction</strong><small>MRT-4, MRT-7, MRT-9, NSCR &amp; extensions</small></span>
+      </label>
     </div>
   </div>
 

@@ -135,7 +135,19 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
   - URL hash selection now accepts rail service codes too (e.g., `#routes=6,LRT-2,MRT-7`).
 - PNR Inter-Provincial Commuter is outside the Metro Manila panel coverage and remains available in the rail map reference photo; the Metro Manila panel lines are in the interactive planner.
 
-### 3.10 Search, URL hash, responsive layout
+### 3.10 Collapsible lists, settings and night mode
+
+- **Rail lines**, **Routes** and **Symbols** are collapsible sections in the sidebar (collapsed by default). Each header shows a chevron, count and `aria-expanded`; typing in the search box temporarily reveals matching rows, then restores the collapsed state when the query is cleared.
+- A **Settings gear** sits at the bottom of the map controls (bottom-right). Its panel provides:
+  - **Night mode** — toggles a dark interface theme across the sidebar, planner, details, modals, popout and map chrome (`body.night-mode`).
+  - **Bus routes** — shows/hides the bus Routes section, bus route highlights/callouts and removes hidden bus routes from planner options.
+  - **Trains** — master switch for rail lines, rail section and rail planner options.
+  - **Operational rail lines** — LRT-1, LRT-2, MRT-3 (individual future runs/extensions inside LRT-1/LRT-2 still respect the planned toggle).
+  - **Planned / under-construction rail lines** — MRT-4, MRT-7, MRT-9 (both services) and NSCR (both services), plus future segments/extensions of LRT-1/LRT-2.
+- Settings changes prune selections that are no longer visible, refresh search/visibility state, re-render the rail SVG, and recompute an active itinerary if needed.
+- **Train lines follow the suggested route:** if an active suggested itinerary contains no rail leg, the rail SVG layer and rail callouts are hidden; they reappear when the suggestion includes a train or when the planner is reset. Manually selecting a rail line while a bus-only plan is active still lets that selected rail line show.
+
+### 3.11 Search, URL hash, responsive layout
 
 - Sidebar search filters routes and symbols by code, destination, via street, or symbol name (accent-insensitive).
 - State is reflected in the URL hash: `#routes=7,65&symbols=bus_stops,ferry`.
