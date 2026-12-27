@@ -666,18 +666,6 @@
     "parent": null
    },
    {
-    "name": "Anonas Ave",
-    "cx": 3101.5,
-    "cy": 3663.0,
-    "box": [
-     3021,
-     3638,
-     161,
-     50
-    ],
-    "parent": null
-   },
-   {
     "name": "Aurora",
     "cx": 3144.5,
     "cy": 3753.0,
@@ -686,6 +674,18 @@
      3735,
      101,
      36
+    ],
+    "parent": null
+   },
+   {
+    "name": "Anonas Ave",
+    "cx": 3101.5,
+    "cy": 3663.0,
+    "box": [
+     3021,
+     3638,
+     161,
+     50
     ],
     "parent": null
    },
@@ -752,7 +752,7 @@
     "parent": null
    },
    {
-    "name": "Malanday",
+    "name": "Malanday (SJDM)",
     "cx": 3356.5,
     "cy": 1648.0,
     "box": [
@@ -944,14 +944,14 @@
     "parent": null
    },
    {
-    "name": "Blumentritt",
-    "cx": 1764.0,
-    "cy": 3511.0,
+    "name": "Blumentritt (España)",
+    "cx": 2372.5,
+    "cy": 3762.5,
     "box": [
-     1695,
-     3500,
-     138,
-     22
+     2315,
+     3753,
+     115,
+     19
     ],
     "parent": null
    },
@@ -1174,7 +1174,7 @@
     "parent": null
    },
    {
-    "name": "Malanday",
+    "name": "Malanday (SJDM)",
     "cx": 3356.5,
     "cy": 1648.0,
     "box": [
@@ -1246,16 +1246,16 @@
     "parent": "Fairview Zabarte Nova Stop"
    },
    {
-    "name": "Manggahan",
-    "cx": 1278.6,
-    "cy": 7039.5,
+    "name": "Manggahan (Quezon City)",
+    "cx": 3710.0,
+    "cy": 2576.0,
     "box": [
-     1149,
-     7027,
-     209,
-     25
+     3640,
+     2561,
+     140,
+     30
     ],
-    "parent": "H. Perez Manggahan"
+    "parent": null
    },
    {
     "name": "COA",
@@ -1270,7 +1270,7 @@
     "parent": null
    },
    {
-    "name": "Central",
+    "name": "Central (Quezon City)",
     "cx": 3136.5,
     "cy": 3137.0,
     "box": [
@@ -1488,14 +1488,14 @@
     "parent": null
    },
    {
-    "name": "Blumentritt",
-    "cx": 1764.0,
-    "cy": 3511.0,
+    "name": "Blumentritt (España)",
+    "cx": 2372.5,
+    "cy": 3762.5,
     "box": [
-     1695,
-     3500,
-     138,
-     22
+     2315,
+     3753,
+     115,
+     19
     ],
     "parent": null
    },
@@ -1838,7 +1838,7 @@
     "parent": null
    },
    {
-    "name": "Blumentritt",
+    "name": "Blumentritt (LRT)",
     "cx": 1764.0,
     "cy": 3511.0,
     "box": [
@@ -2508,14 +2508,14 @@
     "parent": null
    },
    {
-    "name": "Malanday",
-    "cx": 3356.5,
-    "cy": 1648.0,
+    "name": "Malanday (Valenzuela)",
+    "cx": 1785.5,
+    "cy": 2025.5,
     "box": [
-     3313,
-     1637,
-     87,
-     22
+     1726,
+     2011,
+     119,
+     29
     ],
     "parent": null
    },
@@ -2652,7 +2652,7 @@
     "parent": null
    },
    {
-    "name": "Blumentritt",
+    "name": "Blumentritt (LRT)",
     "cx": 1764.0,
     "cy": 3511.0,
     "box": [
@@ -2712,14 +2712,14 @@
     "parent": null
    },
    {
-    "name": "Central",
-    "cx": 3136.5,
-    "cy": 3137.0,
+    "name": "Central (Manila)",
+    "cx": 2054.5,
+    "cy": 3797.0,
     "box": [
-     3093,
-     3126,
-     87,
-     22
+     2025,
+     3789,
+     59,
+     16
     ],
     "parent": null
    },
@@ -2968,18 +2968,6 @@
     "parent": null
    },
    {
-    "name": "Senatorial",
-    "cx": 2647.5,
-    "cy": 2906.5,
-    "box": [
-     2586,
-     2895,
-     123,
-     23
-    ],
-    "parent": null
-   },
-   {
     "name": "Shorthorn Drive",
     "cx": 2567.5,
     "cy": 2935.0,
@@ -2988,6 +2976,18 @@
      2924,
      223,
      22
+    ],
+    "parent": null
+   },
+   {
+    "name": "Senatorial",
+    "cx": 2647.5,
+    "cy": 2906.5,
+    "box": [
+     2586,
+     2895,
+     123,
+     23
     ],
     "parent": null
    },
@@ -3004,7 +3004,7 @@
     "parent": null
    },
    {
-    "name": "Tandang Sora",
+    "name": "Tandang Sora (Congressional Ave)",
     "cx": 2858.0,
     "cy": 2822.5,
     "box": [
@@ -3035,6 +3035,18 @@
      3094,
      2800,
      86,
+     45
+    ],
+    "parent": null
+   },
+   {
+    "name": "Tandang Sora (Commonwealth Ave)",
+    "cx": 3190.0,
+    "cy": 3092.5,
+    "box": [
+     3149,
+     3070,
+     82,
      45
     ],
     "parent": null
@@ -3204,6 +3216,18 @@
      4365,
      91,
      21
+    ],
+    "parent": null
+   },
+   {
+    "name": "Market! Market!",
+    "cx": 3389.5,
+    "cy": 4721.5,
+    "box": [
+     3307,
+     4701,
+     165,
+     41
     ],
     "parent": null
    },
@@ -3670,16 +3694,16 @@
     "parent": null
    },
    {
-    "name": "South Station",
+    "name": "SM Southmall",
     "cx": 1850.2,
     "cy": 6041.5,
     "box": [
-     1548,
+     1820.2,
      6022,
-     325,
+     60.2,
      39
     ],
-    "parent": "Talaba Vefitpual Casimiro Marcos"
+    "parent": null
    },
    {
     "name": "Marcos Alvarez",
@@ -4642,7 +4666,7 @@
     "parent": "H. Perez Manggahan"
    },
    {
-    "name": "Manggahan",
+    "name": "Manggahan (Trece Martires)",
     "cx": 1278.6,
     "cy": 7039.5,
     "box": [
@@ -4896,18 +4920,6 @@
     "parent": null
    },
    {
-    "name": "Niog",
-    "cx": 1391.5,
-    "cy": 6137.0,
-    "box": [
-     1364,
-     6123,
-     55,
-     28
-    ],
-    "parent": null
-   },
-   {
     "name": "NOMO",
     "cx": 1677.5,
     "cy": 6177.0,
@@ -4916,6 +4928,18 @@
      6166,
      85,
      22
+    ],
+    "parent": null
+   },
+   {
+    "name": "Niog",
+    "cx": 1391.5,
+    "cy": 6137.0,
+    "box": [
+     1364,
+     6123,
+     55,
+     28
     ],
     "parent": null
    },
@@ -4994,14 +5018,14 @@
     "parent": null
    },
    {
-    "name": "Tandang Sora",
-    "cx": 2858.0,
-    "cy": 2822.5,
+    "name": "Tandang Sora (Mindanao Ave)",
+    "cx": 2604.5,
+    "cy": 2821.5,
     "box": [
-     2810,
-     2800,
-     96,
-     45
+     2521,
+     2807,
+     167,
+     29
     ],
     "parent": null
    },
@@ -5314,14 +5338,14 @@
     "parent": null
    },
    {
-    "name": "Malanday",
-    "cx": 3356.5,
-    "cy": 1648.0,
+    "name": "Malanday (Valenzuela)",
+    "cx": 1785.5,
+    "cy": 2025.5,
     "box": [
-     3313,
-     1637,
-     87,
-     22
+     1726,
+     2011,
+     119,
+     29
     ],
     "parent": null
    },
@@ -5470,7 +5494,7 @@
     "parent": null
    },
    {
-    "name": "Blumentritt",
+    "name": "Blumentritt (LRT)",
     "cx": 1764.0,
     "cy": 3511.0,
     "box": [
@@ -5898,6 +5922,18 @@
   ],
   "59": [
    {
+    "name": "Cubao",
+    "cx": 3085.0,
+    "cy": 3809.5,
+    "box": [
+     2987,
+     3787,
+     196,
+     45
+    ],
+    "parent": null
+   },
+   {
     "name": "Anonas Ave",
     "cx": 3101.5,
     "cy": 3663.0,
@@ -5934,18 +5970,6 @@
     "parent": null
    },
    {
-    "name": "Cubao",
-    "cx": 3085.0,
-    "cy": 3809.5,
-    "box": [
-     2987,
-     3787,
-     196,
-     45
-    ],
-    "parent": null
-   },
-   {
     "name": "Quirino Memorial Medical Center",
     "cx": 3480.5,
     "cy": 3817.5,
@@ -5954,6 +5978,30 @@
      3793,
      213,
      49
+    ],
+    "parent": null
+   },
+   {
+    "name": "Eastwood",
+    "cx": 3434.0,
+    "cy": 3915.5,
+    "box": [
+     3375,
+     3904,
+     118,
+     23
+    ],
+    "parent": null
+   },
+   {
+    "name": "Green Meadows",
+    "cx": 3472.5,
+    "cy": 3992.5,
+    "box": [
+     3374,
+     3981,
+     197,
+     23
     ],
     "parent": null
    },
@@ -6014,6 +6062,18 @@
      4365,
      91,
      21
+    ],
+    "parent": null
+   },
+   {
+    "name": "Market! Market!",
+    "cx": 3389.5,
+    "cy": 4721.5,
+    "box": [
+     3307,
+     4701,
+     165,
+     41
     ],
     "parent": null
    },
@@ -6514,14 +6574,14 @@
     "parent": null
    },
    {
-    "name": "Double Dragon/ Taft Ave Tramo",
-    "cx": 1892.0,
-    "cy": 4952.5,
+    "name": "Gate",
+    "cx": 2404.0,
+    "cy": 5120.0,
     "box": [
-     1714,
-     4936,
-     356,
-     33
+     2365,
+     5109,
+     78,
+     22
     ],
     "parent": null
    },
@@ -6720,18 +6780,6 @@
     "parent": null
    },
    {
-    "name": "Villamor",
-    "cx": 2019.5,
-    "cy": 5244.0,
-    "box": [
-     1973,
-     5234,
-     93,
-     20
-    ],
-    "parent": null
-   },
-   {
     "name": "Santa Ana",
     "cx": 3617.5,
     "cy": 5273.0,
@@ -6740,6 +6788,42 @@
      5262,
      125,
      22
+    ],
+    "parent": null
+   },
+   {
+    "name": "DATEM Yard",
+    "cx": 3506.5,
+    "cy": 5391.0,
+    "box": [
+     3430,
+     5380,
+     153,
+     22
+    ],
+    "parent": null
+   },
+   {
+    "name": "C-6 Hagonoy",
+    "cx": 3400.0,
+    "cy": 5519.5,
+    "box": [
+     3318,
+     5505,
+     164,
+     29
+    ],
+    "parent": null
+   },
+   {
+    "name": "TLC Park",
+    "cx": 3337.5,
+    "cy": 5734.5,
+    "box": [
+     3283,
+     5723,
+     109,
+     23
     ],
     "parent": null
    },
@@ -6780,38 +6864,14 @@
     "parent": null
    },
    {
-    "name": "TLC Park",
-    "cx": 3337.5,
-    "cy": 5734.5,
+    "name": "Arca South",
+    "cx": 2635.0,
+    "cy": 5565.5,
     "box": [
-     3283,
-     5723,
-     109,
-     23
-    ],
-    "parent": null
-   },
-   {
-    "name": "General Santos Ave",
-    "cx": 2953.0,
-    "cy": 5638.5,
-    "box": [
-     2843,
-     5627,
-     220,
-     23
-    ],
-    "parent": null
-   },
-   {
-    "name": "C-6 Hagonoy",
-    "cx": 3400.0,
-    "cy": 5519.5,
-    "box": [
-     3318,
-     5505,
-     164,
-     29
+     2577,
+     5556,
+     116,
+     19
     ],
     "parent": null
    },
@@ -6828,6 +6888,30 @@
     "parent": null
    },
    {
+    "name": "Gate",
+    "cx": 2404.0,
+    "cy": 5120.0,
+    "box": [
+     2365,
+     5109,
+     78,
+     22
+    ],
+    "parent": null
+   },
+   {
+    "name": "Villamor",
+    "cx": 2019.5,
+    "cy": 5244.0,
+    "box": [
+     1973,
+     5234,
+     93,
+     20
+    ],
+    "parent": null
+   },
+   {
     "name": "NAIA T3",
     "cx": 1965.5,
     "cy": 5413.0,
@@ -6840,14 +6924,14 @@
     "parent": null
    },
    {
-    "name": "DATEM Yard",
-    "cx": 3506.5,
-    "cy": 5391.0,
+    "name": "Domestic",
+    "cx": 1822.0,
+    "cy": 5291.5,
     "box": [
-     3430,
-     5380,
-     153,
-     22
+     1764,
+     5281,
+     116,
+     21
     ],
     "parent": null
    },
@@ -7108,18 +7192,6 @@
     "parent": null
    },
    {
-    "name": "Evo City",
-    "cx": 954.5,
-    "cy": 6280.5,
-    "box": [
-     862,
-     6255,
-     185,
-     51
-    ],
-    "parent": null
-   },
-   {
     "name": "Habay",
     "cx": 1398.5,
     "cy": 6250.0,
@@ -7204,16 +7276,16 @@
     "parent": "Talaba Vefitpual Casimiro Marcos"
    },
    {
-    "name": "South Station",
+    "name": "SM Southmall",
     "cx": 1850.2,
     "cy": 6041.5,
     "box": [
-     1548,
+     1820.2,
      6022,
-     325,
+     60.2,
      39
     ],
-    "parent": "Talaba Vefitpual Casimiro Marcos"
+    "parent": null
    },
    {
     "name": "ATC",
@@ -7266,7 +7338,7 @@
     "parent": "H. Perez Manggahan"
    },
    {
-    "name": "Manggahan",
+    "name": "Manggahan (Trece Martires)",
     "cx": 1278.6,
     "cy": 7039.5,
     "box": [
@@ -7592,7 +7664,7 @@
     "parent": null
    },
    {
-    "name": "Central",
+    "name": "Central (Quezon City)",
     "cx": 3136.5,
     "cy": 3137.0,
     "box": [
@@ -7604,13 +7676,13 @@
     "parent": null
    },
    {
-    "name": "Tandang Sora",
-    "cx": 2858.0,
-    "cy": 2822.5,
+    "name": "Tandang Sora (Commonwealth Ave)",
+    "cx": 3190.0,
+    "cy": 3092.5,
     "box": [
-     2810,
-     2800,
-     96,
+     3149,
+     3070,
+     82,
      45
     ],
     "parent": null
@@ -7628,16 +7700,16 @@
     "parent": null
    },
    {
-    "name": "Manggahan",
-    "cx": 1278.6,
-    "cy": 7039.5,
+    "name": "Manggahan (Quezon City)",
+    "cx": 3710.0,
+    "cy": 2576.0,
     "box": [
-     1149,
-     7027,
-     209,
-     25
+     3640,
+     2561,
+     140,
+     30
     ],
-    "parent": "H. Perez Manggahan"
+    "parent": null
    },
    {
     "name": "Fairview",
@@ -7723,7 +7795,8 @@
   {
    "name": "Arca South",
    "routes": [
-    "45"
+    "45",
+    "AP"
    ]
   },
   {
@@ -7880,10 +7953,15 @@
    ]
   },
   {
-   "name": "Blumentritt",
+   "name": "Blumentritt (España)",
    "routes": [
     "6",
-    "7",
+    "7"
+   ]
+  },
+  {
+   "name": "Blumentritt (LRT)",
+   "routes": [
     "8",
     "14",
     "42"
@@ -8024,10 +8102,15 @@
    ]
   },
   {
-   "name": "Central",
+   "name": "Central (Manila)",
+   "routes": [
+    "14"
+   ]
+  },
+  {
+   "name": "Central (Quezon City)",
    "routes": [
     "6A",
-    "14",
     "TF"
    ]
   },
@@ -8149,7 +8232,8 @@
    "name": "Domestic",
    "routes": [
     "18",
-    "65"
+    "65",
+    "AP"
    ]
   },
   {
@@ -8182,7 +8266,6 @@
     "23",
     "27",
     "30",
-    "65",
     "DA",
     "TA"
    ]
@@ -8210,7 +8293,8 @@
   {
    "name": "Eastwood",
    "routes": [
-    "18"
+    "18",
+    "59"
    ]
   },
   {
@@ -8258,8 +8342,7 @@
    "name": "Evo City",
    "routes": [
     "28",
-    "55",
-    "KA"
+    "55"
    ]
   },
   {
@@ -8318,19 +8401,15 @@
    "name": "Gate",
    "routes": [
     "18",
-    "45"
+    "45",
+    "65",
+    "AP"
    ]
   },
   {
    "name": "Gen. Mariano Alvarez",
    "routes": [
     "32"
-   ]
-  },
-  {
-   "name": "General Santos Ave",
-   "routes": [
-    "AP"
    ]
   },
   {
@@ -8347,7 +8426,8 @@
   {
    "name": "Green Meadows",
    "routes": [
-    "18"
+    "18",
+    "59"
    ]
   },
   {
@@ -8635,10 +8715,15 @@
    ]
   },
   {
-   "name": "Malanday",
+   "name": "Malanday (SJDM)",
    "routes": [
     "6",
-    "6A",
+    "6A"
+   ]
+  },
+  {
+   "name": "Malanday (Valenzuela)",
+   "routes": [
     "14",
     "42"
    ]
@@ -8651,12 +8736,17 @@
    ]
   },
   {
-   "name": "Manggahan",
+   "name": "Manggahan (Quezon City)",
    "routes": [
     "6A",
-    "31",
-    "TA",
     "TF"
+   ]
+  },
+  {
+   "name": "Manggahan (Trece Martires)",
+   "routes": [
+    "31",
+    "TA"
    ]
   },
   {
@@ -8694,7 +8784,9 @@
    "name": "Market! Market!",
    "routes": [
     "15",
+    "18",
     "39",
+    "59",
     "65"
    ]
   },
@@ -9323,6 +9415,13 @@
    ]
   },
   {
+   "name": "SM Southmall",
+   "routes": [
+    "23",
+    "KA"
+   ]
+  },
+  {
    "name": "SM Sta. Mesa",
    "routes": [
     "2"
@@ -9346,13 +9445,6 @@
    "name": "Solis",
    "routes": [
     "8"
-   ]
-  },
-  {
-   "name": "South Station",
-   "routes": [
-    "23",
-    "KA"
    ]
   },
   {
@@ -9448,11 +9540,22 @@
    ]
   },
   {
-   "name": "Tandang Sora",
+   "name": "Tandang Sora (Commonwealth Ave)",
    "routes": [
     "18",
-    "33",
     "TF"
+   ]
+  },
+  {
+   "name": "Tandang Sora (Congressional Ave)",
+   "routes": [
+    "18"
+   ]
+  },
+  {
+   "name": "Tandang Sora (Mindanao Ave)",
+   "routes": [
+    "33"
    ]
   },
   {

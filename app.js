@@ -1473,6 +1473,13 @@
     for (const c of candidates) {
       const seq = c.legs.map(l => l.route).join('>');
       if (seenSeq.has(seq)) continue;
+      // Drop itineraries that are strictly worse than a simpler kept option:
+      // more rides while visiting at least as many stops (e.g. splitting a direct
+      // route into two buses at an intermediate stop, or a long detour).
+      const dominated = uniqueRoutes.some(u =>
+        u.legs.length < c.legs.length && u.totalStops <= c.totalStops
+      );
+      if (dominated) continue;
       seenSeq.add(seq);
       uniqueRoutes.push(c);
     }

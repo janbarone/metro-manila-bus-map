@@ -22,8 +22,25 @@ EXTRA={
  'Alabang': {'text':'Alabang','x':2257,'y':5955,'w':237,'h':50,'cx':2375,'cy':5980,'parent':None},
  'Lawton': {'text':'Lawton','x':1669,'y':4098,'w':161,'h':38,'cx':1750,'cy':4117,'parent':None},
 }
+# Disambiguated / corrected stops (same names at different physical locations must stay separate)
+CUSTOM={
+ 'Malanday (SJDM)': {'text':'Malanday (SJDM)','x':3313,'y':1637,'w':87,'h':22,'cx':3356.5,'cy':1648.0,'parent':None},
+ 'Malanday (Valenzuela)': {'text':'Malanday (Valenzuela)','x':1726,'y':2011,'w':119,'h':29,'cx':1785.5,'cy':2025.5,'parent':None},
+ 'Manggahan (Quezon City)': {'text':'Manggahan (Quezon City)','x':3640,'y':2561,'w':140,'h':30,'cx':3710.0,'cy':2576.0,'parent':None},
+ 'Manggahan (Trece Martires)': {'text':'Manggahan (Trece Martires)','x':1230.2,'y':7027,'w':96.8,'h':25,'cx':1278.6,'cy':7039.5,'parent':'H. Perez Manggahan'},
+ 'Central (Quezon City)': {'text':'Central (Quezon City)','x':3093,'y':3126,'w':87,'h':22,'cx':3136.5,'cy':3137.0,'parent':None},
+ 'Central (Manila)': {'text':'Central (Manila)','x':2025,'y':3789,'w':59,'h':16,'cx':2054.5,'cy':3797.0,'parent':None},
+ 'Blumentritt (España)': {'text':'Blumentritt (España)','x':2315,'y':3753,'w':115,'h':19,'cx':2372.5,'cy':3762.5,'parent':None},
+ 'Blumentritt (LRT)': {'text':'Blumentritt (LRT)','x':1695,'y':3500,'w':138,'h':22,'cx':1764.0,'cy':3511.0,'parent':None},
+ 'Tandang Sora (Congressional Ave)': {'text':'Tandang Sora (Congressional Ave)','x':2810,'y':2800,'w':96,'h':45,'cx':2858.0,'cy':2822.5,'parent':None},
+ 'Tandang Sora (Commonwealth Ave)': {'text':'Tandang Sora (Commonwealth Ave)','x':3149,'y':3070,'w':82,'h':45,'cx':3190.0,'cy':3092.5,'parent':None},
+ 'Tandang Sora (Mindanao Ave)': {'text':'Tandang Sora (Mindanao Ave)','x':2521,'y':2807,'w':167,'h':29,'cx':2604.5,'cy':2821.5,'parent':None},
+ 'SM Southmall': {'text':'SM Southmall','x':1820.2,'y':6022,'w':60.2,'h':39,'cx':1850.2,'cy':6041.5,'parent':None},
+}
 def lookup(name):
     k=re.sub(r'[^a-z0-9]','',name.lower())
+    for kk,v in CUSTOM.items():
+        if k==re.sub(r'[^a-z0-9]','',kk.lower()): return v
     if k in pool: return pool[k]
     for kk,v in pool.items():
         if k==kk: return v
@@ -34,19 +51,46 @@ def auto_items(code):
     return auto.get(code,[])
 def names(code): return [x['name'] for x in auto_items(code)]
 
+# per-route display-name corrections for duplicate place names / OCR misreads
+RENAMES={
+ ('6','Malanday'): 'Malanday (SJDM)',
+ ('6A','Malanday'): 'Malanday (SJDM)',
+ ('14','Malanday'): 'Malanday (Valenzuela)',
+ ('42','Malanday'): 'Malanday (Valenzuela)',
+ ('6A','Manggahan'): 'Manggahan (Quezon City)',
+ ('TF','Manggahan'): 'Manggahan (Quezon City)',
+ ('31','Manggahan'): 'Manggahan (Trece Martires)',
+ ('TA','Manggahan'): 'Manggahan (Trece Martires)',
+ ('6A','Central'): 'Central (Quezon City)',
+ ('TF','Central'): 'Central (Quezon City)',
+ ('14','Central'): 'Central (Manila)',
+ ('6','Blumentritt'): 'Blumentritt (España)',
+ ('7','Blumentritt'): 'Blumentritt (España)',
+ ('8','Blumentritt'): 'Blumentritt (LRT)',
+ ('14','Blumentritt'): 'Blumentritt (LRT)',
+ ('42','Blumentritt'): 'Blumentritt (LRT)',
+ ('33','Tandang Sora'): 'Tandang Sora (Mindanao Ave)',
+ ('TF','Tandang Sora'): 'Tandang Sora (Commonwealth Ave)',
+ ('23','South Station'): 'SM Southmall',
+ ('KA','South Station'): 'SM Southmall',
+}
+
 # per-route full ordered overrides
 OVR={
+ '3': ['Robinsons Antipolo','Olalia','Dela Paz','Cloud','Xentro Mall','Masinag','Filinvest East','Sta. Lucia Tropical','Ayala Malls Feliz','Santolan','Katipunan','Aurora','Anonas Ave','Cubao'],
  '6': ['Sapang Palay','Starmall Kaypian','Francisco Homes','SM Tungko','Malanday','Pangarap','Amparo','Lagro','Fairview','Zabarte Nova Stop','Pearl Drive','Doña Carmen','Litex','Sandiganbayan Batasan','Ever/Don Antonio','Kamuning NIA','Fisher Mall Tomas','Sto. Domingo','Banawe','Welcome Rotonda','Blumentritt','Lacson','UST','Morayta','Quiapo','Lawton','United Nations','Pedro Gil','Quirino','Vito Cruz','Cityland Dela Rosa','Rizal Stadium','Harrison Leveriza','SM Mall of Asia','PITX'],
  '7': ['Fairview','Zabarte Nova Stop','Atherton','FCM','Pearl Drive','Doña Carmen','Litex','Sandiganbayan Batasan','Ever/Don Antonio','Kamuning NIA','Delta','Fisher Mall Tomas','Banawe','Blumentritt','Lacson','UST','Morayta','Quiapo','United Nations','Pedro Gil','Quirino','Cityland Dela Rosa','Vito Cruz','Rizal Stadium','Harrison Leveriza','Double Dragon/ Taft Ave Tramo','Heritage','Ayala Malls Manila Bay/ City of Dreams','PITX'],
  '8': [n for n in names('8') if n!='Doroteo Jose'],
  '9': ['Angat','Partida','Garden','Buhangin','Homes','Caypombo','Guyong','Caysio','Sta. Maria','5th Ave','Monumento'],
- '18': ['SM North'] + [n for n in names('18') if n!='SM North'],
+ '18': ['SM North','Shorthorn Drive','Senatorial','Visayas Ave','Tandang Sora (Congressional Ave)','Luzon Ave','Diliman Doctors','Tandang Sora (Commonwealth Ave)','Matandang Balara','MWSS/Nawasa','UP Town Center','Miriam College','Ateneo de Manila','Katipunan','Quirino Memorial Medical Center','Eastwood','Green Meadows','Bridgetowne','c-5 Ortigas','Tiendesitas','Julia Vargas','Arcovia','Market! Market!','McKinley','Venice','Gate','Redemptorist / Park / DFA / Baclaran','Domestic','PITX'],
  '27': ['Pala-Pala','Walter Dasma/ Dasma Bayan','Salitran','The District Imus','Robinsons Imus','Lumina','Palico','Angelus','Habay','Niog','Talaba','Ayala Malls Manila Bay/ City of Dreams','Heritage','Double Dragon/ Taft Ave Tramo','Harrison Leveriza','Rizal Stadium','Manila Zoo','Quirino','Pedro Gil','Lawton'],
- '32': ['Gen. Mariano Alvarez','Puregold Paliparan','Salawag','The District Dasma','SM Molino / SOMO','Avenida Rizal','Bacoor City Hall','Niog','NOMO','Talaba','PITX'],
+ '32': ['Gen. Mariano Alvarez','Puregold Paliparan','Salawag','The District Dasma','SM Molino / SOMO','Avenida Rizal','Bacoor City Hall','NOMO','Niog','Talaba','PITX'],
  '40': ['Buendia','Ayala','Alabang'],
+ '59': ['Cubao','Anonas Ave','Aurora','Katipunan','Quirino Memorial Medical Center','Eastwood','Green Meadows','Bridgetowne','c-5 Ortigas','Tiendesitas','Julia Vargas','Arcovia','Market! Market!','Villamor','Bicutan','Sucat','Carmona','Terraverde','Bancal','Unitop Paliparan','Manila Memorial','Pala-Pala'],
  '64': ['Sta. Maria','Caysio','Guyong','Caypombo','Homes','Buhangin','Garden','Balintawak','Bagong Barrio','Del Monte','Rivera','Shorthorn Drive','Senatorial','SM North'],
- '65': ['Robinsons Antipolo','SM Cherry Sumulong','Shopwise Antipolo','Evergreen','Tikling','Waltermart Taytay','Sierra Valley','Don Tuazon Ave','Junction','East Ortigas','SM Rosario','c-5 Ortigas','Tiendesitas','Julia Vargas','Arcovia','Market! Market!','McKinley','Venice','Double Dragon/ Taft Ave Tramo','Domestic','PITX'],
- 'AP': ['Robinsons Antipolo','SM Cherry Sumulong','Shopwise Antipolo','Evergreen','Taytay Tiangge','Loyola Memorial','Rizal Technopark','Barkadahan Floodway','Greenwoods','Lupang Arenda','Kenneth','Napindan','Earthville','Calzada','Villamor','Santa Ana','Lower Bicutan','Camp Bagong Diwa','DOST','TLC Park','General Santos Ave','C-6 Hagonoy','Taguig-Pateros Hospital','NAIA T3','DATEM Yard','PITX'],
+ '65': ['Robinsons Antipolo','SM Cherry Sumulong','Shopwise Antipolo','Evergreen','Tikling','Waltermart Taytay','Sierra Valley','Don Tuazon Ave','Junction','East Ortigas','SM Rosario','c-5 Ortigas','Tiendesitas','Julia Vargas','Arcovia','Market! Market!','McKinley','Venice','Gate','Domestic','PITX'],
+ 'AP': ['Robinsons Antipolo','SM Cherry Sumulong','Shopwise Antipolo','Evergreen','Taytay Tiangge','Loyola Memorial','Rizal Technopark','Barkadahan Floodway','Greenwoods','Lupang Arenda','Kenneth','Napindan','Earthville','Calzada','Santa Ana','DATEM Yard','C-6 Hagonoy','TLC Park','Lower Bicutan','Camp Bagong Diwa','DOST','Arca South','Taguig-Pateros Hospital','Gate','Villamor','NAIA T3','Domestic','PITX'],
+ 'KA': ['Island Cove','Habay','Niog','Talaba','Longos','Perpetual Help','Casimiro','Marcos Alvarez','South Station','ATC','Alabang'],
 }
 out={}
 warnings=[]
@@ -55,6 +99,7 @@ for code,items in auto.items():
     rows=[]
     seen=set()
     for nm in order:
+        nm=RENAMES.get((code,nm),nm)
         k=re.sub(r'[^a-z0-9]','',nm.lower())
         if not k or k in seen: continue
         item=lookup(nm)
