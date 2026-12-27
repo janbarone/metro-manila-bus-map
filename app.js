@@ -94,7 +94,10 @@
   const popoutWorld = $('#popout-world');
   const popoutBase = $('#popout-base');
   const popoutRoute = $('#popout-route');
-  const popoutCallout = $('#popout-callout');
+  const popoutLabels = $('#popout-labels');
+  const popoutZoomIn = $('#popout-zoom-in');
+  const popoutZoomOut = $('#popout-zoom-out');
+  const popoutZoomReset = $('#popout-zoom-reset');
   const popoutClose = $('#popout-close');
 
   world.style.width = W + 'px';
@@ -129,6 +132,10 @@
   let zoomFactor = 1;
   let baseFitScale = 1;
   let lastDetailOpenState = false;
+  let autoViewTimer = 0;
+  let dragMain = null;
+  let suppressMainClick = false;
+  const popState = { open: false, code: null, stop: null, scale: 1, tx: 0, ty: 0, drag: null, labels: [], ring: null, routeName: '', stationName: '' };
 
   // ── build route list ──────────────────────────────────────────────
   const routeFrag = document.createDocumentFragment();
@@ -298,12 +305,19 @@
     }
   }
 
-  // ── map fitting (fixed, non-draggable) ────────────────────────────
-  function applyTransform() {
-    world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+  // ── map view: fixed frame, pan/zoom inside it ────────────────────
+  function applyTransform(animate = false, ms = 300) {
+    if (animate) {
+      world.style.transition = `transform ${ms}ms cubic-bezier(.2,.8,.2,1)`;
+      world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+      setTimeout(() => { world.style.transition = ''; }, ms + 40);
+    } else {
+      world.style.transition = '';
+      world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    }
   }
 
-  function computeFit() {
+  function calcBaseFit() {
     const rect = viewport.getBoundingClientRect();
     const mobile = window.matchMedia('(max-width: 880px)').matches;
     const padTop = mobile ? 64 : 20;
@@ -311,11 +325,29 @@
     const padBottom = mobile ? 64 : 20;
     const availW = Math.max(80, rect.width - padSide * 2);
     const availH = Math.max(80, rect.height - padTop - padBottom);
-    baseFitScale = Math.min(availW / W, availH / H);
+    const s = Math.min(availW / W, availH / H);
+    const fTx = padSide + (availW - W * s) / 2;
+    const fTy = mobile ? padTop : padTop + (availH - H * s) / 2;
+    return { rect, mobile, scale: s, tx: fTx, ty: fTy };
+  }
+
+  function clampPan() {
+    const rect = viewport.getBoundingClientRect();
+    const vw = rect.width, vh = rect.height;
+    const mw = W * scale, mh = H * scale;
+    if (mw <= vw - 2) tx = (vw - mw) / 2;
+    else tx = Math.min(0, Math.max(vw - mw, tx));
+    if (mh <= vh - 2) ty = (vh - mh) / 2;
+    else ty = Math.min(0, Math.max(vh - mh, ty));
+  }
+
+  function computeFit() {
+    const f = calcBaseFit();
+    baseFitScale = f.scale;
     zoomFactor = 1;
-    scale = baseFitScale;
-    tx = padSide + (availW - W * scale) / 2;
-    ty = mobile ? padTop : padTop + (availH - H * scale) / 2;
+    scale = f.scale;
+    tx = f.tx;
+    ty = f.ty;
     applyTransform();
     updateZoomButtons();
     layoutCallouts();
@@ -327,22 +359,68 @@
     if (zoomFitBtn) zoomFitBtn.disabled = zoomFactor <= 1.001;
   }
 
-  function setZoom(newZoom) {
+  function zoomAtClient(newZoom, clientX, clientY, animate = false) {
     newZoom = Math.max(1, Math.min(4, newZoom));
     if (Math.abs(newZoom - zoomFactor) < 0.001) return;
-    const rect = viewport.getBoundingClientRect();
-    const cx = rect.width / 2, cy = rect.height / 2;
+    const f = calcBaseFit();
+    baseFitScale = f.scale;
+    const rect = f.rect;
+    const cx = clientX - rect.left, cy = clientY - rect.top;
     const wx = (cx - tx) / scale, wy = (cy - ty) / scale;
     zoomFactor = newZoom;
     scale = baseFitScale * zoomFactor;
     tx = cx - wx * scale;
     ty = cy - wy * scale;
-    applyTransform();
+    clampPan();
+    applyTransform(animate);
     updateZoomButtons();
     layoutCallouts();
   }
 
-  function zoomBy(factor) { setZoom(zoomFactor * factor); }
+  function zoomBy(factor) {
+    const rect = viewport.getBoundingClientRect();
+    zoomAtClient(zoomFactor * factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  function focusSelectedRoutes(animate = true) {
+    if (!selectedRoutes.size) { computeFit(); return; }
+    const f = calcBaseFit();
+    baseFitScale = f.scale;
+    const rect = f.rect;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const code of selectedRoutes) {
+      const r = routeByCode.get(code);
+      if (!r) continue;
+      x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y);
+      x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h);
+    }
+    if (!isFinite(x0)) { computeFit(); return; }
+    const bw = Math.max(40, x1 - x0), bh = Math.max(40, y1 - y0);
+    const padX = f.mobile ? 14 : 28;
+    const padTop = f.mobile ? 58 : 48;
+    const padBottom = f.mobile ? 68 : 54;
+    const availW = Math.max(80, rect.width - padX * 2);
+    const availH = Math.max(80, rect.height - padTop - padBottom);
+    let targetScale = Math.min(availW / bw, availH / bh);
+    targetScale = Math.max(baseFitScale, Math.min(baseFitScale * 4, targetScale));
+    zoomFactor = targetScale / baseFitScale;
+    scale = targetScale;
+    tx = rect.width / 2 - (x0 + bw / 2) * scale;
+    ty = (padTop + availH / 2) - (y0 + bh / 2) * scale;
+    clampPan();
+    applyTransform(animate);
+    updateZoomButtons();
+    layoutCallouts();
+  }
+
+  function scheduleAutoView(delay = 130) {
+    clearTimeout(autoViewTimer);
+    autoViewTimer = setTimeout(() => {
+      autoViewTimer = 0;
+      if (selectedRoutes.size) focusSelectedRoutes(true);
+      else computeFit();
+    }, delay);
+  }
 
   // ── selection logic ───────────────────────────────────────────────
   function handleRouteRowClick(code) {
@@ -362,6 +440,7 @@
     }
     highlightedStopKey = null;
     updateUI();
+    scheduleAutoView();
   }
 
   function removeRoute(code) {
@@ -374,6 +453,7 @@
       if (!activeRoute) detailOpen = false;
     }
     updateUI();
+    scheduleAutoView();
   }
 
   function lastSelectedRoute() {
@@ -412,6 +492,7 @@
       highlightedStopKey = null;
     }
     updateUI();
+    scheduleAutoView();
   }
 
   function selectVisible() {
@@ -425,6 +506,7 @@
     if (activeRoute) detailOpen = true;
     highlightedStopKey = null;
     updateUI();
+    scheduleAutoView();
   }
 
   function deselectVisible() {
@@ -435,6 +517,7 @@
     if (!activeRoute) { detailOpen = false; }
     highlightedStopKey = null;
     updateUI();
+    scheduleAutoView();
   }
 
   function resetAll(opts) {
@@ -577,13 +660,10 @@
         grid.get(k).push(r);
       }
     };
-    // sort so anchor order is stable top-to-bottom; active highlighted gets placed last to guarantee spot
-    const sorted = calloutItems.slice().sort((a, b) => {
-      const ah = highlightedStopKey === a.key ? 1 : 0;
-      const bh = highlightedStopKey === b.key ? 1 : 0;
-      if (ah !== bh) return ah - bh;
-      return (a.data.cy - b.data.cy) || (a.data.cx - b.data.cx);
-    });
+    // deterministic anchor order so highlighting never moves labels
+    const sorted = calloutItems.slice().sort((a, b) =>
+      (a.data.cy - b.data.cy) || (a.data.cx - b.data.cx) || a.key.localeCompare(b.key)
+    );
     for (const item of sorted) {
       const el = item.el;
       const sx = tx + item.data.cx * scale;
@@ -613,7 +693,6 @@
       }
       el.style.left = chosen.l + 'px';
       el.style.top = chosen.t + 'px';
-      el.style.zIndex = highlightedStopKey === item.key ? '5' : '';
       addRect(chosen);
     }
   }
@@ -625,7 +704,6 @@
     for (const li of detailStops.querySelectorAll('li')) {
       li.classList.toggle('highlighted', li.dataset.key === highlightedStopKey);
     }
-    layoutCallouts();
     if (scrollDetail && highlightedStopKey) {
       const li = detailStops.querySelector(`li[data-key="${cssEscape(highlightedStopKey)}"]`);
       if (li) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -646,18 +724,20 @@
       target = item.routeCodes.find(c => selectedRoutes.has(c)) || item.routeCodes[0];
     }
     const toggledOn = highlightedStopKey !== key;
-    if (target !== activeRoute) activeRoute = target;
-    if (activeItinerary && !activeItinerary.legs.some(l => l.route === target)) activeItinerary = null;
+    const routeChanged = target !== activeRoute;
+    if (routeChanged) {
+      activeRoute = target;
+      if (activeItinerary && !activeItinerary.legs.some(l => l.route === target)) activeItinerary = null;
+    }
     highlightedStopKey = toggledOn ? key : null;
-    if (toggledOn) {
-      detailOpen = true;
+    const openChanged = toggledOn && !detailOpen;
+    if (openChanged) detailOpen = true;
+    if (routeChanged || openChanged) {
       updateUI();
-      requestAnimationFrame(() => {
-        updateStopHighlightUI(true);
-        computeFit();
-      });
+      if (openChanged) scheduleAutoView(90);
+      else updateStopHighlightUI(toggledOn && detailOpen);
     } else {
-      updateUI();
+      updateStopHighlightUI(toggledOn && detailOpen);
     }
   }
 
@@ -675,9 +755,118 @@
     return Array.from(new Set(out));
   }
 
+  function popoutScaleLimits() { return { min: 0.32, max: 3.0 }; }
+
+  function popoutClampPan() {
+    const rect = popoutMap.getBoundingClientRect();
+    const vw = rect.width, vh = rect.height;
+    const mw = W * popState.scale, mh = H * popState.scale;
+    if (mw <= vw) popState.tx = (vw - mw) / 2;
+    else popState.tx = Math.min(0, Math.max(vw - mw, popState.tx));
+    if (mh <= vh) popState.ty = (vh - mh) / 2;
+    else popState.ty = Math.min(0, Math.max(vh - mh, popState.ty));
+  }
+
+  function applyPopoutTransform(animate = false) {
+    const tr = `translate3d(${popState.tx}px, ${popState.ty}px, 0) scale(${popState.scale})`;
+    if (animate) {
+      popoutWorld.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+      popoutWorld.style.transform = tr;
+      setTimeout(() => { popoutWorld.style.transition = ''; }, 320);
+    } else {
+      popoutWorld.style.transition = '';
+      popoutWorld.style.transform = tr;
+    }
+  }
+
+  function popoutResetView(animate = false) {
+    if (!popState.stop) return;
+    const rect = popoutMap.getBoundingClientRect();
+    const ps = rect.width < 540 ? 0.74 : 0.92;
+    popState.scale = ps;
+    popState.tx = rect.width / 2 - popState.stop.cx * ps;
+    popState.ty = rect.height / 2 - popState.stop.cy * ps;
+    popoutClampPan();
+    applyPopoutTransform(animate);
+    layoutPopout();
+  }
+
+  function popoutZoomAt(newScale, clientX, clientY) {
+    const lim = popoutScaleLimits();
+    newScale = Math.max(lim.min, Math.min(lim.max, newScale));
+    if (Math.abs(newScale - popState.scale) < 0.0005) return;
+    const rect = popoutMap.getBoundingClientRect();
+    const cx = clientX - rect.left, cy = clientY - rect.top;
+    const wx = (cx - popState.tx) / popState.scale, wy = (cy - popState.ty) / popState.scale;
+    popState.scale = newScale;
+    popState.tx = cx - wx * newScale;
+    popState.ty = cy - wy * newScale;
+    popoutClampPan();
+    applyPopoutTransform();
+    layoutPopout();
+  }
+
+  function layoutPopout() {
+    if (!popState.open) return;
+    const rect = popoutMap.getBoundingClientRect();
+    const vw = rect.width, vh = rect.height;
+    const placed = [];
+    const collides = (l, t, w, h, pad = 4) => placed.some(r =>
+      l < r.l + r.w + pad && l + w + pad > r.l && t < r.t + r.h + pad && t + h + pad > r.t);
+    // selected station first (ring + label stay anchored to the station)
+    if (popState.ring) {
+      const sx = popState.tx + popState.stop.cx * popState.scale;
+      const sy = popState.ty + popState.stop.cy * popState.scale;
+      const off = sx < -20 || sy < -20 || sx > vw + 20 || sy > vh + 20;
+      popState.ring.classList.toggle('offscreen', off);
+      popState.ring.style.left = sx + 'px';
+      popState.ring.style.top = sy + 'px';
+    }
+    const ordered = popState.labels.slice().sort((a, b) => (b.selected ? 1 : 0) - (a.selected ? 1 : 0));
+    for (const rec of ordered) {
+      const el = rec.el;
+      const sx = popState.tx + rec.stop.cx * popState.scale;
+      const sy = popState.ty + rec.stop.cy * popState.scale;
+      if (sx < -60 || sy < -40 || sx > vw + 60 || sy > vh + 40) {
+        el.style.display = 'none';
+        continue;
+      }
+      el.style.display = '';
+      const w = Math.max(24, el.offsetWidth || 90);
+      const h = Math.max(16, el.offsetHeight || 20);
+      let l, t;
+      if (rec.selected) {
+        l = Math.round(sx - w / 2);
+        t = Math.round(sy - h - 24);
+        l = Math.max(4, Math.min(vw - w - 4, l));
+        t = Math.max(4, Math.min(vh - h - 4, t));
+        placed.push({ l, t, w, h });
+      } else {
+        const candidates = [[0, 0], [0, -h - 4], [0, h + 4], [-w / 2 - 4, 0], [w / 2 + 4, 0], [-w / 2 - 4, -h - 4], [w / 2 + 4, -h - 4]];
+        let found = null;
+        for (const [ox, oy] of candidates) {
+          let cl = Math.round(sx - w / 2 + ox), ct = Math.round(sy - h / 2 + oy);
+          if (cl < 4 || ct < 4 || cl + w > vw - 4 || ct + h > vh - 4) continue;
+          if (!collides(cl, ct, w, h)) { found = { l: cl, t: ct, w, h }; break; }
+        }
+        if (!found) { el.style.display = 'none'; continue; }
+        placed.push(found);
+        l = found.l; t = found.t;
+      }
+      el.style.left = l + 'px';
+      el.style.top = t + 'px';
+    }
+  }
+
   function openPopout(code, stop) {
     const r = routeByCode.get(code);
     if (!r || !stop) return;
+    popState.open = true;
+    popState.code = code;
+    popState.stop = stop;
+    popState.routeName = r.name;
+    popState.stationName = stop.name;
+    popState.drag = null;
     popout.hidden = false;
     popoutCard.style.setProperty('--popout-color', r.color);
     popoutBadge.textContent = code;
@@ -691,18 +880,46 @@
     popoutRoute.style.top = r.y + 'px';
     popoutRoute.style.width = r.w + 'px';
     popoutRoute.style.height = r.h + 'px';
-    popoutCallout.textContent = stop.name;
+    popoutLabels.textContent = '';
+    popState.labels = [];
+    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[code]) || [];
+    const selKey = stopKey(stop);
+    // ring marker
+    const ring = document.createElement('span');
+    ring.className = 'popout-ring';
+    popState.ring = ring;
+    // stop labels
+    let selEl = null;
+    for (const s of stops) {
+      const isSel = stopKey(s) === selKey;
+      const el = document.createElement('span');
+      el.className = 'popout-stop-label' + (isSel ? ' selected' : '');
+      const main = document.createElement('span');
+      main.className = 'pl-main';
+      main.textContent = s.name;
+      el.appendChild(main);
+      if (isSel) {
+        const sub = document.createElement('span');
+        sub.className = 'pl-sub';
+        sub.textContent = `transferring to ${r.name}`;
+        el.appendChild(sub);
+        selEl = el;
+      }
+      popoutLabels.appendChild(el);
+      popState.labels.push({ stop: s, el, selected: isSel });
+    }
+    popoutLabels.appendChild(ring);
     requestAnimationFrame(() => {
-      const rect = popoutMap.getBoundingClientRect();
-      const ps = rect.width < 540 ? 0.74 : 0.92;
-      const ptx = rect.width / 2 - stop.cx * ps;
-      const pty = rect.height / 2 - stop.cy * ps;
-      popoutWorld.style.transform = `translate3d(${ptx}px, ${pty}px, 0) scale(${ps})`;
+      popoutResetView(false);
+      layoutPopout();
     });
   }
 
   function closePopout() {
     if (popout) popout.hidden = true;
+    popState.open = false;
+    popState.drag = null;
+    popoutMap.classList.remove('dragging');
   }
 
   function handleTransferRouteClick(code, stopName) {
@@ -715,6 +932,7 @@
     detailOpen = true;
     highlightedStopKey = stopKey(newStop);
     updateUI();
+    scheduleAutoView(120);
     openPopout(code, newStop);
   }
 
@@ -728,7 +946,7 @@
       detailToggle.hidden = true;
       app.classList.remove('detail-open');
       detailStops.textContent = '';
-      if (changed) { requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); }); }
+      if (changed) scheduleAutoView(90);
       return;
     }
     const r = routeByCode.get(activeRoute);
@@ -828,7 +1046,7 @@
         avail.textContent = 'Available';
         const word = document.createElement('span');
         word.className = 'transfer-word';
-        word.textContent = 'Transfer';
+        word.textContent = 'ROUTE to transfer';
         trow.append(avail, word);
         for (const rr of other) trow.appendChild(makeBadge(rr));
         body.appendChild(trow);
@@ -850,7 +1068,7 @@
         if (li) li.scrollIntoView({ block: 'nearest' });
       });
     }
-    if (changed) { requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); }); }
+    if (changed) scheduleAutoView(90);
   }
 
   function handleDetailStopClick(key) {
@@ -868,15 +1086,14 @@
     if (!detailOpen) highlightedStopKey = null;
     renderDetail();
     updateStopHighlightUI(false);
-    // auto-adjust map after panel show/hide
-    requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); });
+    scheduleAutoView(90);
   });
   detailClose.addEventListener('click', () => {
     detailOpen = false;
     highlightedStopKey = null;
     renderDetail();
     updateStopHighlightUI(false);
-    requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); });
+    scheduleAutoView(90);
   });
 
   // ── planner graph + searchable grouped comboboxes ─────────────────
@@ -964,7 +1181,8 @@
         }
       }
     }
-    if (!candidates.length) {
+    const seqBefore = new Set(candidates.map(c => c.legs.map(l => l.route).join('>')));
+    if (seqBefore.size < 4) {
       let count = 0;
       outer:
       for (const r1 of routesFrom) {
@@ -1291,6 +1509,7 @@
     detailOpen = true;
     highlightedStopKey = null;
     updateUI();
+    scheduleAutoView(140);
   }
 
   function renderPlannerResult() {
@@ -1339,16 +1558,21 @@
     bestNode.title = 'Highlight this route option on the map';
     plannerResult.appendChild(bestNode);
 
+    const optLabel = document.createElement('div');
+    optLabel.className = 'plan-best-label optional';
+    optLabel.textContent = 'Optional routes';
+    plannerResult.appendChild(optLabel);
     if (tripItineraries.length > 1) {
-      const optLabel = document.createElement('div');
-      optLabel.className = 'plan-best-label optional';
-      optLabel.textContent = 'Optional routes';
-      plannerResult.appendChild(optLabel);
       for (const it of tripItineraries.slice(1, 6)) {
         const node = itineraryNode(it, true, false);
         node.title = 'Highlight this route option on the map';
         plannerResult.appendChild(node);
       }
+    } else {
+      const none = document.createElement('div');
+      none.className = 'plan-empty';
+      none.textContent = 'No alternative routes found for these stops.';
+      plannerResult.appendChild(none);
     }
     applyItinerary(activeTripBest);
   }
@@ -1619,7 +1843,28 @@
   function hideTooltip() { tooltip.hidden = true; }
 
   let hoverTimer = 0;
+  viewport.addEventListener('pointerdown', ev => {
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+    if (isUiTarget(ev.target)) return;
+    dragMain = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, tx, ty, moved: false };
+    world.style.transition = '';
+    try { viewport.setPointerCapture(ev.pointerId); } catch (_) {}
+    hideTooltip();
+    viewport.classList.add('dragging');
+  });
   viewport.addEventListener('pointermove', ev => {
+    if (dragMain && ev.pointerId === dragMain.id) {
+      const dx = ev.clientX - dragMain.x, dy = ev.clientY - dragMain.y;
+      if (!dragMain.moved && Math.hypot(dx, dy) > 5) dragMain.moved = true;
+      if (dragMain.moved) {
+        tx = dragMain.tx + dx;
+        ty = dragMain.ty + dy;
+        clampPan();
+        applyTransform();
+        layoutCallouts();
+      }
+      return;
+    }
     if (ev.pointerType === 'touch') return;
     if (isUiTarget(ev.target)) {
       hideTooltip();
@@ -1640,11 +1885,32 @@
       hideTooltip();
     }
   });
+  function endMainPointer(ev) {
+    if (!dragMain || dragMain.id !== ev.pointerId) return;
+    const moved = dragMain.moved;
+    dragMain = null;
+    viewport.classList.remove('dragging');
+    try { viewport.releasePointerCapture(ev.pointerId); } catch (_) {}
+    if (moved) {
+      suppressMainClick = true;
+      setTimeout(() => { suppressMainClick = false; }, 80);
+    }
+  }
+  viewport.addEventListener('pointerup', endMainPointer);
+  viewport.addEventListener('pointercancel', endMainPointer);
   viewport.addEventListener('pointerleave', () => {
     viewport.classList.remove('route-hover');
     hideTooltip();
   });
+  viewport.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const unit = ev.deltaMode === 1 ? 0.05 : ev.deltaMode === 2 ? 1 : 0.0016;
+    const factor = Math.exp(-ev.deltaY * unit);
+    zoomAtClient(zoomFactor * factor, ev.clientX, ev.clientY);
+    hideTooltip();
+  }, { passive: false });
   viewport.addEventListener('click', ev => {
+    if (suppressMainClick) { suppressMainClick = false; return; }
     if (isUiTarget(ev.target)) return;
     const w = worldFromClient(ev.clientX, ev.clientY);
     const code = hitRouteWorld(w.x, w.y);
@@ -1654,12 +1920,53 @@
     }
   });
 
-  // zoom controls (zoom around viewport centre; the map stays fixed/non-draggable)
+  // zoom controls (zoom around viewport centre)
   zoomInBtn.addEventListener('click', () => zoomBy(1.35));
   zoomOutBtn.addEventListener('click', () => zoomBy(1 / 1.35));
   zoomFitBtn.addEventListener('click', () => { computeFit(); });
   popoutClose.addEventListener('click', closePopout);
   popout.addEventListener('click', ev => { if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-popout-close')) closePopout(); });
+
+  // zoomed map popout: drag / wheel / controls
+  popoutMap.addEventListener('pointerdown', ev => {
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+    if (ev.target.closest && ev.target.closest('button, .popout-map-controls')) return;
+    ev.preventDefault();
+    popState.drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, tx: popState.tx, ty: popState.ty };
+    try { popoutMap.setPointerCapture(ev.pointerId); } catch (_) {}
+    popoutMap.classList.add('dragging');
+  });
+  popoutMap.addEventListener('pointermove', ev => {
+    if (!popState.drag || popState.drag.id !== ev.pointerId) return;
+    popState.tx = popState.drag.tx + (ev.clientX - popState.drag.x);
+    popState.ty = popState.drag.ty + (ev.clientY - popState.drag.y);
+    popoutClampPan();
+    applyPopoutTransform();
+    layoutPopout();
+  });
+  function endPopoutDrag(ev) {
+    if (!popState.drag || popState.drag.id !== ev.pointerId) return;
+    popState.drag = null;
+    popoutMap.classList.remove('dragging');
+    try { popoutMap.releasePointerCapture(ev.pointerId); } catch (_) {}
+  }
+  popoutMap.addEventListener('pointerup', endPopoutDrag);
+  popoutMap.addEventListener('pointercancel', endPopoutDrag);
+  popoutMap.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const unit = ev.deltaMode === 1 ? 0.05 : ev.deltaMode === 2 ? 1 : 0.0016;
+    const factor = Math.exp(-ev.deltaY * unit);
+    popoutZoomAt(popState.scale * factor, ev.clientX, ev.clientY);
+  }, { passive: false });
+  popoutZoomIn.addEventListener('click', () => {
+    const rect = popoutMap.getBoundingClientRect();
+    popoutZoomAt(popState.scale * 1.35, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  });
+  popoutZoomOut.addEventListener('click', () => {
+    const rect = popoutMap.getBoundingClientRect();
+    popoutZoomAt(popState.scale / 1.35, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  });
+  popoutZoomReset.addEventListener('click', () => popoutResetView(true));
 
   // fullscreen only (map itself is fixed / fit-to-screen)
   $('#fullscreen').addEventListener('click', () => {
@@ -1673,15 +1980,18 @@
       if (p && p.catch) p.catch(() => {});
     }
   });
-  document.addEventListener('fullscreenchange', () => setTimeout(computeFit, 80));
+  document.addEventListener('fullscreenchange', () => setTimeout(() => { if (selectedRoutes.size) focusSelectedRoutes(false); else computeFit(); }, 120));
 
   // layout resize
   let resizeTimer = 0;
   function onViewportResize() {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(computeFit, 60);
+    resizeTimer = setTimeout(() => {
+      if (selectedRoutes.size) focusSelectedRoutes(false);
+      else computeFit();
+    }, 70);
   }
-  window.addEventListener('resize', onViewportResize);
+  window.addEventListener('resize', () => { onViewportResize(); if (popState.open) setTimeout(() => popoutResetView(false), 120); });
   if (window.ResizeObserver) new ResizeObserver(onViewportResize).observe(viewport);
 
   // ── sidebar drawer (mobile) ───────────────────────────────────────

@@ -4,17 +4,17 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
 
 ## Features
 
-- **Fixed, fit-to-screen map with zoom buttons** — the map is not draggable; it always fits the available area and automatically re-fits when the route details panel is shown/hidden or the window is resized. Zoom in / Zoom out / Fit buttons sit at the bottom-right (zoom is centered on the viewport).
+- **Map in a fixed frame, pan/zoom inside it** — the map viewport stays fixed on screen; dragging moves the map content only inside its clipped box. Zoom in / Zoom out / Fit buttons sit at the bottom-right, and the mouse wheel zooms around the cursor. Selecting a route automatically zooms to capture the whole route; zooming out (buttons, wheel, or Fit) is always available.
 - **Route slicer for every legend entry** — all 40 routes with original colour badges, names and "via" descriptions.
 - **Highlight selected routes** — selected routes stay full colour with a glow/outline; everything else fades. Multiple routes can be selected at once.
 - **Clickable routes on the map** — hover a route line to see its name; click to highlight it and click the same route again to deselect it.
 - **Place labels as interactive callouts** — selected routes show their stop/place names as bold, slightly larger callouts (no highlight by default) for easy reading. Clicking a callout highlights that stop, opens its details and scrolls to it in the station list. Clicking a stop in the details panel highlights its callout on the map in yellow.
-- **Route detail panel (hidden initially, opens automatically)** — selecting any route (from the route list, search results, trip planner, map click or a callout) opens the details pane. It can still be toggled with the **Details / Hide** arrow on the right edge of the map. It shows:
+- **Route detail panel (hidden initially, opens automatically)** — selecting any route (from the route list, search results, trip planner, map click or a callout) opens the details pane and auto-zooms the map to the route. It can still be toggled with the **Details / Hide** arrow on the right edge of the map. It shows:
   - the actual route shape at the top (isolated route cutout),
   - an ordered list of stations along the route below,
-  - **Available Transfer** labels — a yellow "Available" pill + "Transfer" + other routes serving that stop, coloured by each route's colour,
+  - **Available ROUTE to transfer** labels — a yellow "Available" pill + "ROUTE to transfer" + other routes serving that stop, coloured by each route's colour,
   - **Transfer here** labels — a green pill at the transfer point(s) of the active planner itinerary,
-  - clickable transfer-route badges that open a **zoomed-in map popout**, highlighting that route and the station,
+  - clickable transfer-route badges that open a **draggable, wheel-zoomable map popout**, highlighting that route and the station; the selected station label itself turns bold/larger/yellow and reads e.g. "Fairview transferring to SAPANG PALAY - PITX",
   - stop dots and panel accents coloured by the active route.
 - **No highlight option** — "No highlight · Show the full original map" (active by default) clears every highlight, planner result and details panel, restoring the untouched full map.
 - **Select all / Deselect all / Clear** — select or deselect all currently filtered routes and symbols; **Clear** also resets the search filter, planner and all highlights. Disabled states update automatically.

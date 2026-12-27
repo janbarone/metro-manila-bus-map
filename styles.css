@@ -655,8 +655,10 @@ button { color: inherit; }
     #edf0f7;
   cursor: default;
   user-select: none;
+  touch-action: none;
 }
 #viewport.route-hover { cursor: pointer; }
+#viewport.dragging { cursor: grabbing; }
 
 #map-world {
   position: absolute;
@@ -721,13 +723,12 @@ button { color: inherit; }
 }
 .map-callout.highlighted {
   background: #ffe45c;
-  color: #3e2c00;
-  border: 1px solid #c69200;
-  padding: 1px 6px 2px;
+  color: #3c2a00;
+  box-shadow: 0 0 0 2px #c69200, 0 0 0 4px rgba(255, 205, 40, .5), 0 2px 8px rgba(60, 40, 0, .28);
   font-weight: 800;
-  font-size: 11.5px;
   text-shadow: none;
-  box-shadow: 0 0 0 2px rgba(255, 205, 40, .55), 0 2px 8px rgba(60, 40, 0, .28);
+  transform: scale(1.06);
+  transform-origin: center;
   z-index: 4;
 }
 .map-callout.highlighted:hover { background: #ffe45c; }
@@ -1369,3 +1370,68 @@ button { color: inherit; }
   .popout-card { width: 94vw; height: 72vh; }
   .popout-callout { max-width: 70vw; font-size: 11.5px; }
 }
+/* popout map: labels, controls, drag cursor */
+.popout-map { touch-action: none; cursor: grab; }
+.popout-map.dragging { cursor: grabbing; }
+.popout-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.popout-stop-label {
+  position: absolute;
+  display: inline-block;
+  background: rgba(255, 255, 255, .9);
+  color: #1b163f;
+  border-radius: 5px;
+  padding: 1px 5px 2px;
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 3px rgba(20, 16, 50, .18);
+}
+.popout-stop-label.selected {
+  background: #ffe45c;
+  color: #3c2a00;
+  border: 1px solid #c69200;
+  font-weight: 800;
+  font-size: 13.25px;
+  padding: 3px 8px 4px;
+  white-space: normal;
+  max-width: 240px;
+  box-shadow: 0 0 0 2px rgba(255, 205, 40, .5), 0 3px 10px rgba(60, 40, 0, .28);
+  z-index: 5;
+}
+.popout-stop-label .pl-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5a4200;
+  margin-top: 1px;
+  letter-spacing: .005em;
+}
+.popout-ring {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 3.5px solid #f59e0b;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .94), 0 0 0 6px rgba(245, 158, 11, .35), 0 2px 8px rgba(0, 0, 0, .3);
+  animation: popoutPulse 1.7s ease-in-out infinite;
+  box-sizing: border-box;
+}
+.popout-map-controls {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 4;
+}
+.popout-map-controls .floating-btn { width: 34px; height: 34px; min-width: 34px; padding: 0; font-size: 18px; font-weight: 700; }
+.popout-map-controls .floating-btn:disabled { opacity: .4; pointer-events: none; }
+.popout-stop-label.offscreen, .popout-ring.offscreen { display: none; }
