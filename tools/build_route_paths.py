@@ -72,10 +72,29 @@ for code, r in ROUTES.items():
         print('FALLBACK stops line', code)
         pts = [[int(round(s['cx'])), int(round(s['cy']))] for s in stops]
     pa = np.array(pts, dtype=np.float32)
-    stop_idx = []
-    for s in stops:
-        d2 = (pa[:, 0] - s['cx']) ** 2 + (pa[:, 1] - s['cy']) ** 2
-        stop_idx.append(int(np.argmin(d2)))
+    # monotonic dynamic-programming projection of ordered stops onto the path
+    n = len(pa)
+    m = len(stops)
+    dist = np.empty((m, n), dtype=np.float64)
+    for i, s in enumerate(stops):
+        dist[i] = np.hypot(pa[:, 0] - s['cx'], pa[:, 1] - s['cy'])
+    dp = np.empty((m, n), dtype=np.float64)
+    prev = np.zeros((m, n), dtype=np.int32)
+    dp[0] = dist[0]
+    for i in range(1, m):
+        best_val = np.inf; best_k = 0
+        pref_val = np.empty(n); pref_idx = np.empty(n, dtype=np.int32)
+        for j in range(n):
+            if dp[i-1, j] < best_val:
+                best_val = dp[i-1, j]; best_k = j
+            pref_val[j] = best_val; pref_idx[j] = best_k
+        dp[i] = dist[i] + pref_val
+        prev[i] = pref_idx
+    j = int(np.argmin(dp[m-1]))
+    stop_idx = [0] * m
+    for i in range(m-1, -1, -1):
+        stop_idx[i] = j
+        if i > 0: j = int(prev[i, j])
     out[code] = {'points': pts, 'stopIdx': stop_idx}
     print(f'{code:>3} path={len(pts)} stops={len(stops)} t={round(time.time()-t0,1)}s')
 json.dump(out, open('assets/route-paths.json', 'w', encoding='utf-8'), separators=(',', ':'))

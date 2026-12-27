@@ -27,7 +27,7 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
 - **Reset** — the planner's Reset resets From/To, planner results, highlights and route details.
 - **Search** — filter routes and symbols by code, destination, "via" street or symbol name (accent-insensitive), with a working clear (×) button in the search box.
 - **Cleaner map canvas** — the baked-in IMPORTANT NOTES box is removed from the base map and moved back to the sidebar's **Important notes** section (including a Station data subsection). The map legend stays on the map at bottom-right.
-- **Trip segment focus** — during a transfer plan, each route shape stays visible at 25% opacity while the portion actually used between boarding and alighting/transfer is highlighted at 100% (using clipped route-segment overlays). Other selected routes fade to 25%. The Stations list still shows every stop, with stops outside the used segment faded to 25% and stops in the used segment at full strength.
+- **Trip segment focus** — during a transfer plan, each route shape stays visible at 25% opacity while the portion actually used between boarding and alighting/transfer is highlighted at 100% (using clipped route-segment overlays). Other selected routes fade to 25%. The Stations list is trimmed to only the stops along the used segment (boarding through alighting/transfer); unused stations are hidden rather than faded.
 - **Shareable URL hash** — `#routes=7,65&symbols=bus_stops,ferry`.
 - **Responsive** — sidebar and route details become slide-over drawers on mobile.
 - **Runs from disk** — no build step or server needed to view; open `index.html` directly.

@@ -1173,21 +1173,25 @@
     const activeLeg = activeItinerary
       ? (activeItinerary.legs || []).find(l => l.route === activeRoute)
       : null;
-    const legLo = activeLeg ? Math.min(activeLeg.fromIndex, activeLeg.toIndex) : -1;
-    const legHi = activeLeg ? Math.max(activeLeg.fromIndex, activeLeg.toIndex) : -1;
-    let orderedEntries = stops.map((s, idx) => ({ s, idx }));
-    if (stationReversed) orderedEntries.reverse();
+    let relevantEntries;
+    if (activeLeg) {
+      const lo = Math.min(activeLeg.fromIndex, activeLeg.toIndex);
+      const hi = Math.max(activeLeg.fromIndex, activeLeg.toIndex);
+      relevantEntries = stops.slice(lo, hi + 1).map((s, k) => ({ s, idx: lo + k }));
+    } else {
+      relevantEntries = stops.map((s, idx) => ({ s, idx }));
+    }
+    let orderedEntries = relevantEntries;
+    if (stationReversed) orderedEntries = orderedEntries.slice().reverse();
     detailStops.textContent = '';
     orderedEntries.forEach((entry, i) => {
       const s = entry.s;
       const key = stopKey(s);
-      const inLeg = !activeLeg || (entry.idx >= legLo && entry.idx <= legHi);
       const li = document.createElement('li');
       li.tabIndex = 0;
       li.dataset.key = key;
       li.style.setProperty('--stop-color', r.color);
       li.classList.toggle('highlighted', key === highlightedStopKey);
-      li.classList.toggle('outside-leg', !inLeg);
       li.title = `Highlight ${s.name} on the map`;
 
       const rail = document.createElement('span');
@@ -1273,7 +1277,7 @@
       });
       detailStops.appendChild(li);
     });
-    detailStopCount.textContent = stops.length ? `${stops.length} stops` : '';
+    detailStopCount.textContent = orderedEntries.length ? `${orderedEntries.length} stops` : '';
     if (detailOpen && highlightedStopKey) {
       requestAnimationFrame(() => {
         const li = detailStops.querySelector(`li[data-key="${cssEscape(highlightedStopKey)}"]`);
