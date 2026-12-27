@@ -483,7 +483,8 @@
       if (selectedRoutes.has(code) && img.complete && img.naturalWidth) img.classList.add('loaded');
       else if (!selectedRoutes.has(code)) img.classList.remove('loaded');
       // when an itinerary is active, whole route shapes sit at 25% underneath used-segment overlays
-      img.classList.toggle('context-route', !!(activeItinerary && selectedRoutes.has(code)));
+      // while picking a From/To station on the map, keep highlighted routes fully visible
+      img.classList.toggle('context-route', !!(activeItinerary && !tripMapPickField && selectedRoutes.has(code)));
     }
     for (const [id, img] of symbolOverlays) {
       if (selectedSymbols.has(id) && img.complete && img.naturalWidth) img.classList.add('loaded');
