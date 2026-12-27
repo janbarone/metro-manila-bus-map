@@ -154,6 +154,15 @@
       </button>
 
       <div class="map-controls" role="group" aria-label="Map controls">
+        <button id="zoom-in" class="floating-btn" type="button" title="Zoom in" aria-label="Zoom in">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="zoom-out" class="floating-btn" type="button" title="Zoom out" aria-label="Zoom out">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="zoom-fit" class="floating-btn" type="button" title="Fit map to screen" aria-label="Fit map to screen">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <button id="fullscreen" class="floating-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -184,6 +193,33 @@
       <ol id="detail-stops" class="detail-stops"></ol>
       <p class="detail-note">Stop names are read from the map labels; minor omissions are possible.</p>
     </aside>
+  </div>
+
+  <div id="map-popout" class="map-popout" hidden>
+    <div class="popout-backdrop" data-popout-close></div>
+    <div class="popout-card" role="dialog" aria-modal="true" aria-label="Zoomed map preview">
+      <header class="popout-head">
+        <div class="popout-title-wrap">
+          <span id="popout-badge" class="route-badge"></span>
+          <div class="popout-title-text">
+            <strong id="popout-route-name"></strong>
+            <span id="popout-station-name"></span>
+          </div>
+        </div>
+        <button id="popout-close" class="icon-close" type="button" title="Close zoomed map" aria-label="Close zoomed map">×</button>
+      </header>
+      <div id="popout-map" class="popout-map">
+        <div id="popout-world" class="popout-world">
+          <img id="popout-base" alt="Zoomed map view" draggable="false">
+          <div class="popout-dim"></div>
+          <img id="popout-route" class="popout-route" alt="" draggable="false">
+        </div>
+        <div class="popout-marker" aria-hidden="true">
+          <span class="popout-ring"></span>
+          <span id="popout-callout" class="popout-callout"></span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <noscript><div class="noscript">This route explorer needs JavaScript enabled.</div></noscript>

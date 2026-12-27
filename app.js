@@ -82,6 +82,20 @@
   const planSwap = $('#plan-swap');
   const planReset = $('#plan-reset');
   const plannerResult = $('#planner-result');
+  const zoomInBtn = $('#zoom-in');
+  const zoomOutBtn = $('#zoom-out');
+  const zoomFitBtn = $('#zoom-fit');
+  const popout = $('#map-popout');
+  const popoutCard = $('.popout-card');
+  const popoutBadge = $('#popout-badge');
+  const popoutRouteName = $('#popout-route-name');
+  const popoutStationName = $('#popout-station-name');
+  const popoutMap = $('#popout-map');
+  const popoutWorld = $('#popout-world');
+  const popoutBase = $('#popout-base');
+  const popoutRoute = $('#popout-route');
+  const popoutCallout = $('#popout-callout');
+  const popoutClose = $('#popout-close');
 
   world.style.width = W + 'px';
   world.style.height = H + 'px';
@@ -111,6 +125,10 @@
   let tripTo = '';
   let tripItineraries = [];
   let activeTripBest = null;
+  let activeItinerary = null;
+  let zoomFactor = 1;
+  let baseFitScale = 1;
+  let lastDetailOpenState = false;
 
   // ── build route list ──────────────────────────────────────────────
   const routeFrag = document.createDocumentFragment();
@@ -293,24 +311,54 @@
     const padBottom = mobile ? 64 : 20;
     const availW = Math.max(80, rect.width - padSide * 2);
     const availH = Math.max(80, rect.height - padTop - padBottom);
-    scale = Math.min(availW / W, availH / H);
+    baseFitScale = Math.min(availW / W, availH / H);
+    zoomFactor = 1;
+    scale = baseFitScale;
     tx = padSide + (availW - W * scale) / 2;
     ty = mobile ? padTop : padTop + (availH - H * scale) / 2;
     applyTransform();
+    updateZoomButtons();
     layoutCallouts();
   }
 
+  function updateZoomButtons() {
+    if (zoomOutBtn) zoomOutBtn.disabled = zoomFactor <= 1.001;
+    if (zoomInBtn) zoomInBtn.disabled = zoomFactor >= 3.999;
+    if (zoomFitBtn) zoomFitBtn.disabled = zoomFactor <= 1.001;
+  }
+
+  function setZoom(newZoom) {
+    newZoom = Math.max(1, Math.min(4, newZoom));
+    if (Math.abs(newZoom - zoomFactor) < 0.001) return;
+    const rect = viewport.getBoundingClientRect();
+    const cx = rect.width / 2, cy = rect.height / 2;
+    const wx = (cx - tx) / scale, wy = (cy - ty) / scale;
+    zoomFactor = newZoom;
+    scale = baseFitScale * zoomFactor;
+    tx = cx - wx * scale;
+    ty = cy - wy * scale;
+    applyTransform();
+    updateZoomButtons();
+    layoutCallouts();
+  }
+
+  function zoomBy(factor) { setZoom(zoomFactor * factor); }
+
   // ── selection logic ───────────────────────────────────────────────
   function handleRouteRowClick(code) {
+    activeItinerary = null;
     if (!selectedRoutes.has(code)) {
       selectedRoutes.add(code);
       activeRoute = code;
+      detailOpen = true;
     } else if (activeRoute === code) {
       selectedRoutes.delete(code);
       activeRoute = lastSelectedRoute();
-      if (!activeRoute) { detailOpen = false; highlightedStopKey = null; }
+      highlightedStopKey = null;
+      if (!activeRoute) detailOpen = false;
     } else {
       activeRoute = code;
+      detailOpen = true;
     }
     highlightedStopKey = null;
     updateUI();
@@ -318,6 +366,7 @@
 
   function removeRoute(code) {
     if (!selectedRoutes.has(code)) return;
+    activeItinerary = null;
     selectedRoutes.delete(code);
     if (activeRoute === code) {
       activeRoute = lastSelectedRoute();
@@ -345,40 +394,46 @@
     activeRoute = null;
     detailOpen = false;
     highlightedStopKey = null;
+    activeItinerary = null;
     updateUI();
   }
 
   function handleMapRouteClick(code) {
+    activeItinerary = null;
     if (selectedRoutes.has(code)) {
       selectedRoutes.delete(code);
       if (activeRoute === code) activeRoute = lastSelectedRoute();
-      if (highlightedStopKey) highlightedStopKey = null;
-      if (!activeRoute) { detailOpen = false; highlightedStopKey = null; }
+      highlightedStopKey = null;
+      if (!activeRoute) detailOpen = false;
     } else {
       selectedRoutes.add(code);
       activeRoute = code;
+      detailOpen = true;
       highlightedStopKey = null;
     }
     updateUI();
   }
 
   function selectVisible() {
+    activeItinerary = null;
     for (const code of visibleRoutes) {
       if (!selectedRoutes.has(code)) selectedRoutes.add(code);
     }
     for (const id of visibleSymbols) selectedSymbols.add(id);
     if (activeRoute && !selectedRoutes.has(activeRoute)) activeRoute = lastSelectedRoute();
     if (!activeRoute) activeRoute = lastSelectedRoute();
+    if (activeRoute) detailOpen = true;
     highlightedStopKey = null;
     updateUI();
   }
 
   function deselectVisible() {
+    activeItinerary = null;
     for (const code of visibleRoutes) selectedRoutes.delete(code);
     for (const id of visibleSymbols) selectedSymbols.delete(id);
     if (activeRoute && !selectedRoutes.has(activeRoute)) activeRoute = lastSelectedRoute();
-    if (!activeRoute) { detailOpen = false; highlightedStopKey = null; }
-    if (highlightedStopKey) highlightedStopKey = null;
+    if (!activeRoute) { detailOpen = false; }
+    highlightedStopKey = null;
     updateUI();
   }
 
@@ -389,6 +444,8 @@
     activeRoute = null;
     detailOpen = false;
     highlightedStopKey = null;
+    activeItinerary = null;
+    closePopout();
     resetTripState();
     hideTooltip();
     viewport.classList.remove('route-hover');
@@ -529,10 +586,15 @@
     });
     for (const item of sorted) {
       const el = item.el;
-      const w = Math.max(24, el.offsetWidth || 70);
-      const h = Math.max(14, el.offsetHeight || 18);
       const sx = tx + item.data.cx * scale;
       const sy = ty + item.data.cy * scale;
+      if (sx < -30 || sy < -24 || sx > vw + 30 || sy > vh + 24) {
+        el.style.display = 'none';
+        continue;
+      }
+      el.style.display = '';
+      const w = Math.max(24, el.offsetWidth || 70);
+      const h = Math.max(14, el.offsetHeight || 18);
       const baseLeft = sx - w / 2, baseTop = sy - h / 2;
       let chosen = null;
       for (const [ox, oy] of CALLOUT_OFFSETS) {
@@ -585,6 +647,7 @@
     }
     const toggledOn = highlightedStopKey !== key;
     if (target !== activeRoute) activeRoute = target;
+    if (activeItinerary && !activeItinerary.legs.some(l => l.route === target)) activeItinerary = null;
     highlightedStopKey = toggledOn ? key : null;
     if (toggledOn) {
       detailOpen = true;
@@ -599,13 +662,73 @@
   }
 
   // ── detail panel ──────────────────────────────────────────────────
+  function transferHereCodes(routeCode, stopName) {
+    if (!activeItinerary) return [];
+    const k = normKey(stopName);
+    const legs = activeItinerary.legs || [];
+    const out = [];
+    for (let i = 0; i < legs.length; i++) {
+      if (legs[i].route !== routeCode) continue;
+      if (i > 0 && legs[i].fromKey === k && legs[i - 1].toKey === k) out.push(legs[i - 1].route);
+      if (i < legs.length - 1 && legs[i].toKey === k && legs[i + 1].fromKey === k) out.push(legs[i + 1].route);
+    }
+    return Array.from(new Set(out));
+  }
+
+  function openPopout(code, stop) {
+    const r = routeByCode.get(code);
+    if (!r || !stop) return;
+    popout.hidden = false;
+    popoutCard.style.setProperty('--popout-color', r.color);
+    popoutBadge.textContent = code;
+    popoutBadge.style.background = r.color;
+    popoutBadge.style.color = contrastText(r.color);
+    popoutRouteName.textContent = r.name;
+    popoutStationName.textContent = `Station · ${stop.name}`;
+    if (popoutBase.getAttribute('src') !== DATA.map.file) popoutBase.src = DATA.map.file;
+    popoutRoute.src = r.file;
+    popoutRoute.style.left = r.x + 'px';
+    popoutRoute.style.top = r.y + 'px';
+    popoutRoute.style.width = r.w + 'px';
+    popoutRoute.style.height = r.h + 'px';
+    popoutCallout.textContent = stop.name;
+    requestAnimationFrame(() => {
+      const rect = popoutMap.getBoundingClientRect();
+      const ps = rect.width < 540 ? 0.74 : 0.92;
+      const ptx = rect.width / 2 - stop.cx * ps;
+      const pty = rect.height / 2 - stop.cy * ps;
+      popoutWorld.style.transform = `translate3d(${ptx}px, ${pty}px, 0) scale(${ps})`;
+    });
+  }
+
+  function closePopout() {
+    if (popout) popout.hidden = true;
+  }
+
+  function handleTransferRouteClick(code, stopName) {
+    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[code]) || [];
+    const newStop = stops.find(s => normKey(s.name) === normKey(stopName));
+    if (!newStop) return;
+    if (activeItinerary && !activeItinerary.legs.some(l => l.route === code)) activeItinerary = null;
+    selectedRoutes.add(code);
+    activeRoute = code;
+    detailOpen = true;
+    highlightedStopKey = stopKey(newStop);
+    updateUI();
+    openPopout(code, newStop);
+  }
+
   function renderDetail() {
     const hasActive = !!(activeRoute && routeByCode.has(activeRoute) && selectedRoutes.has(activeRoute));
+    const nowOpen = hasActive && detailOpen;
+    const changed = nowOpen !== lastDetailOpenState;
+    lastDetailOpenState = nowOpen;
     if (!hasActive) {
       detail.classList.remove('open');
       detailToggle.hidden = true;
       app.classList.remove('detail-open');
       detailStops.textContent = '';
+      if (changed) { requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); }); }
       return;
     }
     const r = routeByCode.get(activeRoute);
@@ -661,7 +784,6 @@
       }
       body.appendChild(txt);
 
-      // Transfer information (other routes serving the same stop)
       const other = [];
       const idx = stopRoutesIndex.get(normKey(s.name));
       if (idx) {
@@ -669,29 +791,56 @@
           if (rr.code !== activeRoute && idx.has(rr.code)) other.push(rr);
         }
       }
-      if (other.length) {
+      const transferHere = transferHereCodes(activeRoute, s.name);
+
+      const makeBadge = (rr) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'transfer-badge';
+        b.textContent = rr.code;
+        b.style.background = rr.color;
+        b.style.color = contrastText(rr.color);
+        b.title = `Route ${rr.code} — ${rr.name}. Open zoomed map at ${s.name}`;
+        b.addEventListener('click', ev => {
+          ev.stopPropagation();
+          handleTransferRouteClick(rr.code, s.name);
+        });
+        return b;
+      };
+
+      if (transferHere.length) {
+        const trow = document.createElement('span');
+        trow.className = 'transfer-row transfer-here-row';
+        const pill = document.createElement('span');
+        pill.className = 'transfer-here-pill';
+        pill.textContent = 'Transfer here';
+        trow.appendChild(pill);
+        for (const code of transferHere) {
+          const rr = routeByCode.get(code);
+          if (rr) trow.appendChild(makeBadge(rr));
+        }
+        body.appendChild(trow);
+      } else if (other.length) {
         const trow = document.createElement('span');
         trow.className = 'transfer-row';
-        const lbl = document.createElement('span');
-        lbl.className = 'transfer-label';
-        lbl.textContent = 'Transfer';
-        trow.appendChild(lbl);
-        for (const rr of other) {
-          const b = document.createElement('span');
-          b.className = 'transfer-badge';
-          b.textContent = rr.code;
-          b.style.background = rr.color;
-          b.style.color = contrastText(rr.color);
-          b.title = `Route ${rr.code} — ${rr.name}`;
-          trow.appendChild(b);
-        }
+        const avail = document.createElement('span');
+        avail.className = 'transfer-avail-pill';
+        avail.textContent = 'Available';
+        const word = document.createElement('span');
+        word.className = 'transfer-word';
+        word.textContent = 'Transfer';
+        trow.append(avail, word);
+        for (const rr of other) trow.appendChild(makeBadge(rr));
         body.appendChild(trow);
       }
 
       li.append(rail, body);
       const go = () => handleDetailStopClick(key);
       li.addEventListener('click', go);
-      li.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+      li.addEventListener('keydown', ev => {
+        if (ev.target !== li) return;
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
+      });
       detailStops.appendChild(li);
     });
     detailStopCount.textContent = stops.length ? `${stops.length} stations` : 'No station labels found';
@@ -701,6 +850,7 @@
         if (li) li.scrollIntoView({ block: 'nearest' });
       });
     }
+    if (changed) { requestAnimationFrame(() => { computeFit(); setTimeout(computeFit, 40); }); }
   }
 
   function handleDetailStopClick(key) {
@@ -861,6 +1011,7 @@
     tripTo = '';
     tripItineraries = [];
     activeTripBest = null;
+    activeItinerary = null;
     fromInput.value = '';
     toInput.value = '';
     fromClear.hidden = true;
@@ -1002,6 +1153,7 @@
             selectedRoutes.clear();
             selectedSymbols.clear();
             activeRoute = null;
+            activeItinerary = null;
             detailOpen = false;
             highlightedStopKey = null;
             updateUI();
@@ -1061,6 +1213,7 @@
           selectedRoutes.clear();
           selectedSymbols.clear();
           activeRoute = null;
+          activeItinerary = null;
           detailOpen = false;
           highlightedStopKey = null;
           updateUI();
@@ -1134,6 +1287,8 @@
     selectedSymbols.clear();
     for (const leg of it.legs) selectedRoutes.add(leg.route);
     activeRoute = it.legs[0].route;
+    activeItinerary = it;
+    detailOpen = true;
     highlightedStopKey = null;
     updateUI();
   }
@@ -1150,6 +1305,7 @@
     if (fromKey === toKey) {
       tripItineraries = [];
       activeTripBest = null;
+      activeItinerary = null;
       selectedRoutes.clear();
       activeRoute = null;
       detailOpen = false;
@@ -1162,6 +1318,7 @@
     if (!all.length) {
       tripItineraries = [];
       activeTripBest = null;
+      activeItinerary = null;
       selectedRoutes.clear();
       activeRoute = null;
       detailOpen = false;
@@ -1330,7 +1487,7 @@
       nameSpan.className = 'chip-name';
       nameSpan.textContent = r.name;
       main.append(codeSpan, nameSpan);
-      main.addEventListener('click', () => { activeRoute = r.code; highlightedStopKey = null; updateUI(); });
+      main.addEventListener('click', () => { activeRoute = r.code; detailOpen = true; highlightedStopKey = null; updateUI(); });
       const x = document.createElement('button');
       x.type = 'button';
       x.className = 'chip-x';
@@ -1497,6 +1654,13 @@
     }
   });
 
+  // zoom controls (zoom around viewport centre; the map stays fixed/non-draggable)
+  zoomInBtn.addEventListener('click', () => zoomBy(1.35));
+  zoomOutBtn.addEventListener('click', () => zoomBy(1 / 1.35));
+  zoomFitBtn.addEventListener('click', () => { computeFit(); });
+  popoutClose.addEventListener('click', closePopout);
+  popout.addEventListener('click', ev => { if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-popout-close')) closePopout(); });
+
   // fullscreen only (map itself is fixed / fit-to-screen)
   $('#fullscreen').addEventListener('click', () => {
     if (!document.fullscreenElement) {
@@ -1543,6 +1707,7 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
+      if (!popout.hidden) { closePopout(); return; }
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.combo')) return;
       if (document.activeElement === searchInput) return;
       if (!tooltip.hidden) { hideTooltip(); return; }
@@ -1559,8 +1724,8 @@
     const first = initial.routeCodes.find(c => selectedRoutes.has(c));
     activeRoute = first || lastSelectedRoute();
   }
-  // details remain hidden by default
-  detailOpen = false;
+  // details hidden by default; open automatically when routes are preselected
+  detailOpen = selectedRoutes.size > 0;
   computeFit();
   updateUI();
   setTimeout(() => { mapHint.classList.add('hidden'); }, 9000);
