@@ -751,11 +751,8 @@
 
   function buildCalloutData() {
     const map = new Map();
-    // While picking a trip stop from the map, expose every mapped station so the
-    // user can choose any place even if no route is currently highlighted.
-    const showAllStops = !!tripMapPickField;
     for (const r of routes) {
-      if (!showAllStops && !selectedRoutes.has(r.code)) continue;
+      if (!selectedRoutes.has(r.code)) continue;
       const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[r.code]) || [];
       for (const s of stops) {
         const k = stopKey(s);
@@ -1525,7 +1522,9 @@
     if (mapPickBanner) {
       mapPickBanner.hidden = !picking;
       if (picking && mapPickBannerText) {
-        mapPickBannerText.textContent = `Click a station label on the map to set ${tripMapPickField === 'from' ? 'From' : 'To'}`;
+        mapPickBannerText.textContent = calloutItems.length
+          ? `Click a station label on the map to set ${tripMapPickField === 'from' ? 'From' : 'To'}`
+          : 'Highlight a route first to show station labels on the map';
       }
     }
     viewport.classList.toggle('picking-stop', picking);
