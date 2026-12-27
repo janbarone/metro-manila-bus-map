@@ -2,6 +2,8 @@
 
 An interactive web version of the **Greater Manila Area City Bus System** map (as of December 2026). Select routes, map symbols or a trip origin/destination and the map highlights the relevant parts while everything else fades back.
 
+> Full architecture, data pipeline, issue/fix history and testing documentation: [`DOCUMENTATION.md`](DOCUMENTATION.md).
+
 ## Features
 
 - **Map in a fixed frame, pan/zoom inside it** — the map viewport stays fixed on screen; dragging moves the map content only inside its clipped box. Zoom in / Zoom out / Fit buttons sit at the bottom-right, and the mouse wheel zooms around the cursor. Selecting a route automatically zooms to capture the whole route; zooming out (buttons, wheel, or Fit) is always available.
