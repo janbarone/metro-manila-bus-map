@@ -12,10 +12,11 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
 - **Route detail panel (hidden initially, opens automatically)** — selecting any route (from the route list, search results, trip planner, map click or a callout) opens the details pane and auto-zooms the map to the route. It can still be toggled with the **Details / Hide** arrow on the right edge of the map. It shows:
   - the actual route shape at the top (isolated route cutout),
   - an ordered list of stations along the route below,
-  - **Available ROUTE to transfer** labels — a yellow "Available" pill + "ROUTE to transfer" + other routes serving that stop, coloured by each route's colour,
-  - **Transfer here** labels — a green pill at the transfer point(s) of the active planner itinerary,
+  - **Available route to transfer:** labels — plain grayed-out text with muted route badges for other routes serving that stop (no highlight),
+  - **TRANSFER HERE** labels — a highlighted green pill at the transfer point(s) of the active planner itinerary,
   - clickable transfer-route badges that open a **draggable, wheel-zoomable map popout**, highlighting that route and the station; the selected station label itself turns bold/larger/yellow and reads e.g. "Fairview transferring to SAPANG PALAY - PITX",
-  - stop dots and panel accents coloured by the active route.
+  - stop dots and panel accents coloured by the active route,
+  - a **⇅ direction toggle** beside the Stations title to reverse the station order; trip itineraries automatically orient each route's list to follow the trip direction.
 - **No highlight option** — "No highlight · Show the full original map" (active by default) clears every highlight, planner result and details panel, restoring the untouched full map.
 - **Select all / Deselect all / Clear** — select or deselect all currently filtered routes and symbols; **Clear** also resets the search filter, planner and all highlights. Disabled states update automatically.
 - **Symbols slicer** — eight independently highlightable layers: Origin/Destination circles, Bus stops, Connecting stops (interchange boxes), LRT-1, LRT-2, MRT-3, Airport icons and Pasig River Ferry terminals.

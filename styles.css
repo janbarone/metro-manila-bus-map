@@ -1483,3 +1483,41 @@ button { color: inherit; }
 .combo-group-children { margin-bottom: 2px; }
 .combo-group-children[hidden] { display: none; }
 .combo-group-children .combo-option { padding-left: 22px; }
+
+
+/* station list direction toggle + muted available transfer */
+.detail-stops-title { display: inline-flex; align-items: center; gap: 7px; }
+.direction-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid #ddd8ef;
+  background: #fff;
+  color: #544d7e;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background .12s, color .12s, border-color .12s, transform .12s;
+}
+.direction-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: #c8bef0; }
+.direction-btn:active { transform: scale(.94); }
+.direction-btn[aria-pressed="true"] { background: #ede8ff; color: var(--accent); border-color: #b9acee; }
+.transfer-avail-text {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #9a96b0;
+  white-space: nowrap;
+}
+.transfer-row.available { opacity: .92; }
+.transfer-row.available .transfer-badge.muted {
+  background: #efedf6;
+  color: #8a86a0;
+  box-shadow: inset 0 0 0 1px #e2dfee;
+}
+.transfer-row.available .transfer-badge.muted:hover {
+  background: #e4e0f2;
+  color: #544d7e;
+  box-shadow: 0 0 0 2px rgba(50, 0, 144, .14);
+}

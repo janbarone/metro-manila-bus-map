@@ -189,7 +189,14 @@
           <span class="detail-transfer-hint">Transfers shown with coloured badges</span>
         </div>
       </div>
-      <div class="detail-stops-head">Stations <span class="detail-stops-hint">click a stop to highlight its label</span></div>
+      <div class="detail-stops-head">
+        <span class="detail-stops-title">Stations
+          <button id="detail-direction" class="direction-btn" type="button" title="Reverse station direction" aria-label="Reverse station direction">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 4v16M8 4L5 7M8 4l3 3M16 20V4M16 20l-3-3M16 20l3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </span>
+        <span class="detail-stops-hint">click a stop to highlight its label</span>
+      </div>
       <ol id="detail-stops" class="detail-stops"></ol>
       <p class="detail-note">Stop names are read from the map labels; minor omissions are possible.</p>
     </aside>

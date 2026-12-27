@@ -69,6 +69,7 @@
   const detailClose = $('#detail-close');
   const detailStops = $('#detail-stops');
   const detailStopCount = $('#detail-stop-count');
+  const detailDirection = $('#detail-direction');
   const detailToggle = $('#detail-toggle');
   const detailToggleText = $('#detail-toggle-text');
   const fromCombo = $('#from-combo');
@@ -132,6 +133,9 @@
   let zoomFactor = 1;
   let baseFitScale = 1;
   let lastDetailOpenState = false;
+  let stationReversed = false;
+  let lastDetailRoute = undefined;
+  let lastDetailItinerary = undefined;
   let autoViewTimer = 0;
   let dragMain = null;
   let suppressMainClick = false;
@@ -936,6 +940,19 @@
     openPopout(code, newStop);
   }
 
+  function defaultStationReversed(code) {
+    if (!activeItinerary || !code) return false;
+    const leg = (activeItinerary.legs || []).find(l => l.route === code);
+    if (!leg) return false;
+    return leg.fromIndex > leg.toIndex;
+  }
+
+  detailDirection.addEventListener('click', () => {
+    stationReversed = !stationReversed;
+    renderDetail();
+    updateStopHighlightUI(false);
+  });
+
   function renderDetail() {
     const hasActive = !!(activeRoute && routeByCode.has(activeRoute) && selectedRoutes.has(activeRoute));
     const nowOpen = hasActive && detailOpen;
@@ -966,9 +983,18 @@
     if (detailShape.getAttribute('src') !== r.file) detailShape.src = r.file;
     detailShape.alt = `Shape of route ${r.code} — ${r.name}`;
 
+    if (activeRoute !== lastDetailRoute || activeItinerary !== lastDetailItinerary) {
+      stationReversed = defaultStationReversed(activeRoute);
+      lastDetailRoute = activeRoute;
+      lastDetailItinerary = activeItinerary;
+    }
+    detailDirection.setAttribute('aria-pressed', stationReversed ? 'true' : 'false');
+    detailDirection.title = stationReversed ? 'Show origin-to-destination order' : 'Reverse station direction';
+
     const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
+    const orderedStops = stationReversed ? stops.slice().reverse() : stops.slice();
     detailStops.textContent = '';
-    stops.forEach((s, i) => {
+    orderedStops.forEach((s, i) => {
       const key = stopKey(s);
       const li = document.createElement('li');
       li.tabIndex = 0;
@@ -994,7 +1020,7 @@
         tag.textContent = 'Origin';
         txt.appendChild(tag);
       }
-      if (i === stops.length - 1) {
+      if (i === orderedStops.length - 1) {
         const tag = document.createElement('span');
         tag.className = 'stop-tag';
         tag.textContent = 'Destination';
@@ -1011,13 +1037,15 @@
       }
       const transferHere = transferHereCodes(activeRoute, s.name);
 
-      const makeBadge = (rr) => {
+      const makeBadge = (rr, muted = false) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'transfer-badge';
+        b.className = 'transfer-badge' + (muted ? ' muted' : '');
         b.textContent = rr.code;
-        b.style.background = rr.color;
-        b.style.color = contrastText(rr.color);
+        if (!muted) {
+          b.style.background = rr.color;
+          b.style.color = contrastText(rr.color);
+        }
         b.title = `Route ${rr.code} — ${rr.name}. Open zoomed map at ${s.name}`;
         b.addEventListener('click', ev => {
           ev.stopPropagation();
@@ -1031,24 +1059,21 @@
         trow.className = 'transfer-row transfer-here-row';
         const pill = document.createElement('span');
         pill.className = 'transfer-here-pill';
-        pill.textContent = 'Transfer here';
+        pill.textContent = 'TRANSFER HERE';
         trow.appendChild(pill);
         for (const code of transferHere) {
           const rr = routeByCode.get(code);
-          if (rr) trow.appendChild(makeBadge(rr));
+          if (rr) trow.appendChild(makeBadge(rr, false));
         }
         body.appendChild(trow);
       } else if (other.length) {
         const trow = document.createElement('span');
-        trow.className = 'transfer-row';
-        const avail = document.createElement('span');
-        avail.className = 'transfer-avail-pill';
-        avail.textContent = 'Available';
-        const word = document.createElement('span');
-        word.className = 'transfer-word';
-        word.textContent = 'ROUTE to transfer';
-        trow.append(avail, word);
-        for (const rr of other) trow.appendChild(makeBadge(rr));
+        trow.className = 'transfer-row available';
+        const lbl = document.createElement('span');
+        lbl.className = 'transfer-avail-text';
+        lbl.textContent = 'Available route to transfer:';
+        trow.appendChild(lbl);
+        for (const rr of other) trow.appendChild(makeBadge(rr, true));
         body.appendChild(trow);
       }
 
@@ -1147,7 +1172,7 @@
     if (!arr) return null;
     const i = arr.indexOf(fromKey), j = arr.indexOf(toKey);
     if (i < 0 || j < 0 || i === j) return null;
-    return { route, fromKey, toKey, stops: Math.abs(j - i) };
+    return { route, fromKey, toKey, stops: Math.abs(j - i), fromIndex: i, toIndex: j };
   }
 
   function computeItineraries(fromKey, toKey) {
