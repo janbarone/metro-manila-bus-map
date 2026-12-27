@@ -31,10 +31,6 @@
           <h1>City Bus System</h1>
           <p class="asof">As of December 2026</p>
         </div>
-        <button id="legend-open" class="brand-legend-btn" type="button" title="Open map legend" aria-label="Open map legend">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="18" r="2" fill="currentColor"/></svg>
-          <span>Legend</span>
-        </button>
       </header>
 
       <div class="picker-head">
@@ -108,14 +104,25 @@
         <div id="route-rows" role="group" aria-label="Bus routes"></div>
         <p id="no-results" class="no-results" hidden>No routes match your search.</p>
 
-        <div class="list-section-head">
-          <span>Symbols</span>
+        <button id="symbols-toggle" class="list-section-head list-section-toggle" type="button" aria-expanded="false">
+          <span class="lsh-title"><span class="lsh-chevron" aria-hidden="true">›</span> Symbols</span>
           <span class="list-count" id="symbol-count-label">8</span>
-        </div>
-        <div id="symbol-rows" role="group" aria-label="Map symbols"></div>
+        </button>
+        <div id="symbol-rows" role="group" aria-label="Map symbols" hidden></div>
       </div>
 
       <footer class="sidebar-footer">
+        <details>
+          <summary>Important notes</summary>
+          <ul>
+            <li>The Greater Capital Region Railway System is not shown on this map.</li>
+            <li>P2P bus routes, <span class="inline-logo">BGC bus</span>, ferries and train services are not included.</li>
+            <li>Map is not drawn to scale.</li>
+            <li>Actual route may vary and not all stops are included. Kindly consult your bus conductor regarding your destination.</li>
+            <li>This is an unofficial map for informational purposes only.</li>
+          </ul>
+          <p class="notes-sub"><strong>Station data</strong><br>Stop names and route order are read from the map labels; minor omissions or merged names are possible.</p>
+        </details>
         <p class="credit">Unofficial map · <span id="route-total">40</span> routes</p>
       </footer>
     </aside>
@@ -146,20 +153,6 @@
         <span id="detail-toggle-text">Details</span>
         <svg id="detail-toggle-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-
-      <details id="map-notes" class="map-notes">
-        <summary>Important notes</summary>
-        <div class="map-notes-body">
-          <ul>
-            <li>The Greater Capital Region Railway System is not shown on this map.</li>
-            <li>P2P bus routes, BGC Bus, ferries and train services are not included.</li>
-            <li>Map is not drawn to scale.</li>
-            <li>Actual route may vary and not all stops are included. Kindly consult your bus conductor regarding your destination.</li>
-            <li>This is an unofficial map for informational purposes only.</li>
-          </ul>
-          <p class="notes-sub"><strong>Station data</strong><br>Stop names and route order are read from the map labels; minor omissions or merged names are possible.</p>
-        </div>
-      </details>
 
       <div class="map-controls" role="group" aria-label="Map controls">
         <button id="zoom-in" class="floating-btn" type="button" title="Zoom in" aria-label="Zoom in">
@@ -231,26 +224,11 @@
     </div>
   </div>
 
-  <div id="legend-modal" class="legend-modal" hidden>
-    <div class="legend-backdrop" data-legend-close></div>
-    <div class="legend-card" role="dialog" aria-modal="true" aria-label="Map legend">
-      <header class="legend-head">
-        <strong>Legend</strong>
-        <button id="legend-close" class="icon-close" type="button" title="Close legend" aria-label="Close legend">×</button>
-      </header>
-      <div class="legend-body">
-        <h3>Routes</h3>
-        <div id="legend-routes" class="legend-routes"></div>
-        <h3>Symbols</h3>
-        <div id="legend-symbols" class="legend-symbols"></div>
-      </div>
-    </div>
-  </div>
-
   <noscript><div class="noscript">This route explorer needs JavaScript enabled.</div></noscript>
   <script src="assets/routes.js"></script>
   <script src="assets/symbols.js"></script>
   <script src="assets/route-stops.js"></script>
+  <script src="assets/route-paths.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

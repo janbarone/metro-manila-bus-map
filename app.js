@@ -42,6 +42,7 @@
   const calloutLayer = $('#callout-layer');
   const routeRowsEl = $('#route-rows');
   const symbolRowsEl = $('#symbol-rows');
+  const symbolsToggle = $('#symbols-toggle');
   const searchInput = $('#route-search');
   const searchClear = $('#search-clear');
   const noResults = $('#no-results');
@@ -126,6 +127,9 @@
   const visibleSymbols = new Set(SYMBOLS.map(s => s.id));
   const routeOverlays = new Map();
   const symbolOverlays = new Map();
+  const usedOverlayEls = [];
+  let usedOverlaySignature = null;
+  let symbolsCollapsed = true;
   const calloutEls = new Map(); // stopKey -> { el, data }
   let calloutItems = [];
   let scale = 1, tx = 0, ty = 0;
@@ -255,6 +259,19 @@
   }
   symbolRowsEl.appendChild(symbolFrag);
 
+  // ── collapsible symbols section ──────────────────────────────────
+  function updateSymbolsVisibility() {
+    const hasQuery = searchInput.value.trim() !== '';
+    symbolRowsEl.hidden = symbolsCollapsed && !hasQuery;
+  }
+  if (symbolsToggle) {
+    symbolsToggle.addEventListener('click', () => {
+      symbolsCollapsed = !symbolsCollapsed;
+      symbolsToggle.setAttribute('aria-expanded', symbolsCollapsed ? 'false' : 'true');
+      updateSymbolsVisibility();
+    });
+  }
+
   // ── legend modal (moved out of the map image) ─────────────────────
   function populateLegend() {
     if (legendRoutesEl.childElementCount === 0) {
@@ -298,16 +315,19 @@
     }
   }
   function openLegend() {
+    if (!legendModal) return;
     populateLegend();
     legendModal.hidden = false;
-    legendClose.focus({ preventScroll: true });
+    if (legendClose) legendClose.focus({ preventScroll: true });
   }
-  function closeLegend() { legendModal.hidden = true; }
-  legendOpen.addEventListener('click', openLegend);
-  legendClose.addEventListener('click', closeLegend);
-  legendModal.addEventListener('click', ev => {
-    if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-legend-close')) closeLegend();
-  });
+  function closeLegend() { if (legendModal) legendModal.hidden = true; }
+  if (legendOpen && legendModal) {
+    legendOpen.addEventListener('click', openLegend);
+    if (legendClose) legendClose.addEventListener('click', closeLegend);
+    legendModal.addEventListener('click', ev => {
+      if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-legend-close')) closeLegend();
+    });
+  }
 
   // ── overlays (routes + symbols; place labels are DOM callouts) ────
   function ensureRouteOverlay(code) {
@@ -325,7 +345,10 @@
     img.style.width = r.w + 'px';
     img.style.height = r.h + 'px';
     img.dataset.code = code;
-    img.addEventListener('load', () => { if (selectedRoutes.has(code)) img.classList.add('loaded'); });
+    img.addEventListener('load', () => {
+      if (selectedRoutes.has(code)) img.classList.add('loaded');
+      if (activeItinerary) syncUsedRouteOverlays(true);
+    });
     img.addEventListener('error', () => console.warn('Could not load route overlay', code));
     routeOverlays.set(code, img);
     overlayLayer.appendChild(img);
@@ -358,22 +381,110 @@
     return set;
   }
 
+  function itineraryUsedStopNames() {
+    const set = new Set();
+    if (!activeItinerary) return set;
+    for (const leg of activeItinerary.legs || []) {
+      const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[leg.route]) || [];
+      const lo = Math.min(leg.fromIndex, leg.toIndex);
+      const hi = Math.max(leg.fromIndex, leg.toIndex);
+      for (let i = lo; i <= hi && i < stops.length; i++) set.add(normKey(stops[i].name));
+    }
+    return set;
+  }
+
+  function clearUsedRouteOverlays() {
+    for (const el of usedOverlayEls) el.remove();
+    usedOverlayEls.length = 0;
+    usedOverlaySignature = null;
+  }
+
+  function buildUsedLegOverlay(leg) {
+    const r = routeByCode.get(leg.route);
+    if (!r) return null;
+    const img = routeOverlays.get(leg.route);
+    if (!img || !img.complete || !img.naturalWidth) return null;
+    const pd = window.ROUTE_PATHS && window.ROUTE_PATHS[leg.route];
+    if (!pd || !pd.points || !pd.points.length || !pd.stopIdx) return null;
+    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[leg.route]) || [];
+    const fi = leg.fromIndex, ti = leg.toIndex;
+    if (fi == null || ti == null) return null;
+    const si = pd.stopIdx[fi], sj = pd.stopIdx[ti];
+    if (si == null || sj == null) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = r.w; canvas.height = r.h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, r.w, r.h);
+    // build the corridor mask on a separate canvas so destination-in is applied once
+    const mask = document.createElement('canvas');
+    mask.width = r.w; mask.height = r.h;
+    const mctx = mask.getContext('2d');
+    mctx.strokeStyle = '#ffffff';
+    mctx.fillStyle = '#ffffff';
+    mctx.lineWidth = 68;
+    mctx.lineCap = 'round';
+    mctx.lineJoin = 'round';
+    const pts = pd.points;
+    const lo = Math.min(si, sj), hi = Math.max(si, sj);
+    mctx.beginPath();
+    if (hi > lo) {
+      mctx.moveTo(pts[lo][0] - r.x, pts[lo][1] - r.y);
+      for (let k = lo + 1; k <= hi; k++) mctx.lineTo(pts[k][0] - r.x, pts[k][1] - r.y);
+      mctx.stroke();
+    }
+    // include stop markers / badge blocks along the used segment
+    const fl = Math.min(fi, ti), fh = Math.max(fi, ti);
+    for (let k = fl; k <= fh && k < stops.length; k++) {
+      mctx.beginPath();
+      mctx.arc(stops[k].cx - r.x, stops[k].cy - r.y, 44, 0, Math.PI * 2);
+      mctx.fill();
+    }
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(mask, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    canvas.className = 'leg-used-overlay';
+    canvas.style.left = r.x + 'px';
+    canvas.style.top = r.y + 'px';
+    canvas.style.width = r.w + 'px';
+    canvas.style.height = r.h + 'px';
+    canvas.style.zIndex = '3';
+    overlayLayer.appendChild(canvas);
+    usedOverlayEls.push(canvas);
+    return canvas;
+  }
+
+  function syncUsedRouteOverlays(force = false) {
+    const sig = activeItinerary
+      ? (activeItinerary.legs || []).map(l => `${l.route}:${l.fromIndex}>${l.toIndex}`).join('|')
+      : '';
+    if (!force && sig === usedOverlaySignature) return;
+    clearUsedRouteOverlays();
+    if (!activeItinerary) return;
+    let ready = true;
+    for (const leg of activeItinerary.legs || []) {
+      const cv = buildUsedLegOverlay(leg);
+      if (!cv) { ready = false; break; }
+    }
+    if (ready) usedOverlaySignature = sig;
+  }
+
   function syncOverlays() {
     for (const code of selectedRoutes) ensureRouteOverlay(code);
     for (const id of selectedSymbols) {
       const sym = symbolById.get(id);
       if (sym) ensureSymbolOverlay(sym);
     }
-    const primary = primaryRouteSet();
     for (const [code, img] of routeOverlays) {
       if (selectedRoutes.has(code) && img.complete && img.naturalWidth) img.classList.add('loaded');
       else if (!selectedRoutes.has(code)) img.classList.remove('loaded');
-      img.classList.toggle('context-route', !!(primary && selectedRoutes.has(code) && !primary.has(code)));
+      // when an itinerary is active, whole route shapes sit at 25% underneath used-segment overlays
+      img.classList.toggle('context-route', !!(activeItinerary && selectedRoutes.has(code)));
     }
     for (const [id, img] of symbolOverlays) {
       if (selectedSymbols.has(id) && img.complete && img.naturalWidth) img.classList.add('loaded');
       else if (!selectedSymbols.has(id)) img.classList.remove('loaded');
     }
+    syncUsedRouteOverlays();
   }
 
   // ── map view: fixed frame, pan/zoom inside it ────────────────────
@@ -666,7 +777,12 @@
       const themed = (activeRoute && item.routeCodes.includes(activeRoute)) ? activeRoute : item.routeCodes[0];
       const themeColor = routeByCode.get(themed)?.color || '#320090';
       const primary = primaryRouteSet();
-      const isContext = !!(primary && !item.routeCodes.some(c => primary.has(c)));
+      let isContext = false;
+      if (primary) {
+        const inPrimary = item.routeCodes.some(c => primary.has(c));
+        const usedName = itineraryUsedStopNames().has(normKey(item.name));
+        isContext = !(inPrimary && usedName);
+      }
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'map-callout' + (highlightedStopKey === item.key ? ' highlighted' : '') + (isContext ? ' context-callout' : '');
@@ -1053,25 +1169,25 @@
     detailDirection.setAttribute('aria-pressed', stationReversed ? 'true' : 'false');
     detailDirection.title = stationReversed ? 'Show origin-to-destination order' : 'Reverse station direction';
 
-    const allStops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
-    let stops = allStops;
-    if (activeItinerary) {
-      const leg = (activeItinerary.legs || []).find(l => l.route === activeRoute);
-      if (leg) {
-        const fi = allStops.findIndex(s => normKey(s.name) === leg.fromKey);
-        const ti = allStops.findIndex(s => normKey(s.name) === leg.toKey);
-        if (fi >= 0 && ti >= 0) stops = allStops.slice(Math.min(fi, ti), Math.max(fi, ti) + 1);
-      }
-    }
-    const orderedStops = stationReversed ? stops.slice().reverse() : stops.slice();
+    const stops = (ROUTE_STOPS.routes && ROUTE_STOPS.routes[activeRoute]) || [];
+    const activeLeg = activeItinerary
+      ? (activeItinerary.legs || []).find(l => l.route === activeRoute)
+      : null;
+    const legLo = activeLeg ? Math.min(activeLeg.fromIndex, activeLeg.toIndex) : -1;
+    const legHi = activeLeg ? Math.max(activeLeg.fromIndex, activeLeg.toIndex) : -1;
+    let orderedEntries = stops.map((s, idx) => ({ s, idx }));
+    if (stationReversed) orderedEntries.reverse();
     detailStops.textContent = '';
-    orderedStops.forEach((s, i) => {
+    orderedEntries.forEach((entry, i) => {
+      const s = entry.s;
       const key = stopKey(s);
+      const inLeg = !activeLeg || (entry.idx >= legLo && entry.idx <= legHi);
       const li = document.createElement('li');
       li.tabIndex = 0;
       li.dataset.key = key;
       li.style.setProperty('--stop-color', r.color);
       li.classList.toggle('highlighted', key === highlightedStopKey);
+      li.classList.toggle('outside-leg', !inLeg);
       li.title = `Highlight ${s.name} on the map`;
 
       const rail = document.createElement('span');
@@ -1091,7 +1207,7 @@
         tag.textContent = 'Origin';
         txt.appendChild(tag);
       }
-      if (i === orderedStops.length - 1) {
+      if (i === orderedEntries.length - 1) {
         const tag = document.createElement('span');
         tag.className = 'stop-tag';
         tag.textContent = 'Destination';
@@ -1751,6 +1867,7 @@
     routeCountLabel.textContent = visibleRoutes.size === routes.length ? routes.length : `${visibleRoutes.size}/${routes.length}`;
     symbolCountLabel.textContent = visibleSymbols.size === SYMBOLS.length ? SYMBOLS.length : `${visibleSymbols.size}/${SYMBOLS.length}`;
     searchClear.hidden = !searchInput.value;
+    updateSymbolsVisibility();
     updateQuickActionState();
   }
   let searchRaf = 0;
@@ -2151,7 +2268,7 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
-      if (!legendModal.hidden) { closeLegend(); return; }
+      if (legendModal && !legendModal.hidden) { closeLegend(); return; }
       if (!popout.hidden) { closePopout(); return; }
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.combo')) return;
       if (document.activeElement === searchInput) return;
@@ -2171,6 +2288,7 @@
   }
   // details hidden by default; open automatically when routes are preselected
   detailOpen = selectedRoutes.size > 0;
+  updateSymbolsVisibility();
   computeFit();
   updateUI();
   setTimeout(() => { mapHint.classList.add('hidden'); }, 9000);

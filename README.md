@@ -18,7 +18,7 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
   - a **⇅ direction toggle** beside the Stations title to reverse the station order; trip itineraries automatically orient each route's list to follow the trip direction.
 - **No highlight option** — "No highlight · Show the full original map" (active by default) clears every highlight, planner result and details panel, restoring the untouched full map.
 - **Select all / Deselect all / Clear** — select or deselect all currently filtered routes and symbols; **Clear** also resets the search filter, planner and all highlights. Disabled states update automatically.
-- **Symbols slicer** — eight independently highlightable layers: Origin/Destination circles, Bus stops, Connecting stops (interchange boxes), LRT-1, LRT-2, MRT-3, Airport icons and Pasig River Ferry terminals.
+- **Symbols slicer (collapsible)** — a collapsed Symbols section expands to eight independently highlightable layers: Origin/Destination circles, Bus stops, Connecting stops (interchange boxes), LRT-1, LRT-2, MRT-3, Airport icons and Pasig River Ferry terminals.
 - **Plan a trip (From → To)** — searchable From and To comboboxes:
   - pressing the field or its search icon opens route groups collapsed by default; click a route header to expand/collapse its stops (with a stop count and chevron),
   - typing filters directly, with matching stops first and route-name matches after,
@@ -26,8 +26,8 @@ An interactive web version of the **Greater Manila Area City Bus System** map (a
   - transfers are shown as "via [stop]".
 - **Reset** — the planner's Reset resets From/To, planner results, highlights and route details.
 - **Search** — filter routes and symbols by code, destination, "via" street or symbol name (accent-insensitive), with a working clear (×) button in the search box.
-- **Clean map canvas** — the baked-in map legend and important-notes box are removed from the base map. The legend opens from the **Legend** button beside the title, and **Important notes** lives in a collapsible card at the bottom-right of the map, including a separate Station data section.
-- **Trip segment focus** — during a transfer plan, only stops between boarding and alighting/transfer are listed for each leg; used routes show at 100% while other selected routes fade to 25%.
+- **Cleaner map canvas** — the baked-in IMPORTANT NOTES box is removed from the base map and moved back to the sidebar's **Important notes** section (including a Station data subsection). The map legend stays on the map at bottom-right.
+- **Trip segment focus** — during a transfer plan, each route shape stays visible at 25% opacity while the portion actually used between boarding and alighting/transfer is highlighted at 100% (using clipped route-segment overlays). Other selected routes fade to 25%. The Stations list still shows every stop, with stops outside the used segment faded to 25% and stops in the used segment at full strength.
 - **Shareable URL hash** — `#routes=7,65&symbols=bus_stops,ferry`.
 - **Responsive** — sidebar and route details become slide-over drawers on mobile.
 - **Runs from disk** — no build step or server needed to view; open `index.html` directly.
@@ -55,6 +55,7 @@ assets/
   symbols.json / .js    Symbol metadata
   symbols/<id>.webp     Symbol highlight cutouts (8 symbols)
   route-stops.json / .js  Ordered stop names per route + canonical stop index
+  route-paths.json / .js  Ordered route centerlines used to clip used trip segments
   favicon.svg
 source/
   FINAL_METRO MANILA BUS MAP.png   Original source image
@@ -66,6 +67,8 @@ tools/
   build_stops_draft.py  Associates labels with routes via stop markers/proximity
   order_stops.py        Orders each route's stops along the route shape
   build_route_data.py   Applies manual clean-up and writes route-stops data
+  build_route_paths.py  Builds route centerline polylines for segment clipping
+  clean_base_map.py     Rebuilds map.webp with the baked notes box removed
 ```
 
 ## Notes on the data

@@ -1701,3 +1701,46 @@ button { color: inherit; }
 @media (max-width: 560px) {
   .legend-routes { grid-template-columns: 1fr; }
 }
+
+/* ───────────────────────── revision 8 additions ───────────────────────── */
+.list-section-toggle {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font);
+  text-align: left;
+  border-radius: 8px;
+  transition: background .12s;
+}
+.list-section-toggle:hover { background: #f6f4ff; }
+.lsh-title { display: inline-flex; align-items: center; gap: 5px; }
+.lsh-chevron {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  color: #8c88a8;
+  transition: transform .15s ease;
+}
+.list-section-toggle[aria-expanded="true"] .lsh-chevron { transform: rotate(90deg); color: var(--accent); }
+#symbol-rows[hidden] { display: none; }
+
+.sidebar-footer .notes-sub {
+  margin: 7px 0 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #696587;
+}
+.sidebar-footer .notes-sub strong { color: #433d6b; }
+
+.leg-used-overlay {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  opacity: 1;
+}
+.detail-stops li.outside-leg { opacity: .27; }
+.detail-stops li.outside-leg:hover { opacity: .48; }
+.detail-stops li.outside-leg.highlighted { opacity: .55; }
