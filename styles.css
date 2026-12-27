@@ -1744,3 +1744,39 @@ button { color: inherit; }
 .detail-stops li.outside-leg { opacity: .27; }
 .detail-stops li.outside-leg:hover { opacity: .48; }
 .detail-stops li.outside-leg.highlighted { opacity: .55; }
+
+/* map callout trip selection (From / To) */
+.map-callout .callout-role {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: .03em;
+  vertical-align: 1px;
+}
+.map-callout.from-stop {
+  background: #e3efff;
+  color: #0f2f63;
+  box-shadow: 0 0 0 2px #2563eb, 0 2px 8px rgba(15, 50, 100, .28);
+  text-shadow: none;
+  opacity: 1;
+  z-index: 5;
+}
+.map-callout.from-stop .callout-role { background: #2563eb; color: #fff; }
+.map-callout.to-stop {
+  background: #dff8e8;
+  color: #0e3d22;
+  box-shadow: 0 0 0 2px #16a34a, 0 2px 8px rgba(10, 70, 35, .28);
+  text-shadow: none;
+  opacity: 1;
+  z-index: 5;
+}
+.map-callout.to-stop .callout-role { background: #16a34a; color: #fff; }
+.map-callout.from-stop.to-stop {
+  background: #e8f1ff;
+  box-shadow: 0 0 0 2px #16a34a, inset 0 0 0 2px #2563eb;
+}
+.map-callout.from-stop:hover, .map-callout.to-stop:hover { opacity: 1; }

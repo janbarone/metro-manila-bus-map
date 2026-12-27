@@ -135,6 +135,7 @@
   let scale = 1, tx = 0, ty = 0;
   let tripFrom = '';
   let tripTo = '';
+  let tripActiveField = null;
   let tripItineraries = [];
   let activeTripBest = null;
   let activeItinerary = null;
@@ -783,12 +784,29 @@
         const usedName = itineraryUsedStopNames().has(normKey(item.name));
         isContext = !(inPrimary && usedName);
       }
+      const nk = normKey(item.name);
+      const isFromStop = !!tripFrom && normKey(tripFrom) === nk;
+      const isToStop = !!tripTo && normKey(tripTo) === nk;
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = 'map-callout' + (highlightedStopKey === item.key ? ' highlighted' : '') + (isContext ? ' context-callout' : '');
+      el.className = 'map-callout'
+        + (highlightedStopKey === item.key ? ' highlighted' : '')
+        + (isContext ? ' context-callout' : '')
+        + (isFromStop ? ' from-stop' : '')
+        + (isToStop ? ' to-stop' : '');
       el.style.setProperty('--callout-color', themeColor);
-      el.textContent = item.name;
-      el.title = `Highlight ${item.name}`;
+      const nmSpan = document.createElement('span');
+      nmSpan.textContent = item.name;
+      el.appendChild(nmSpan);
+      if (isFromStop || isToStop) {
+        const role = document.createElement('span');
+        role.className = 'callout-role';
+        role.textContent = isFromStop ? (isToStop ? 'FROM/TO' : 'FROM') : 'TO';
+        el.appendChild(role);
+      }
+      el.title = isFromStop || isToStop
+        ? `${item.name} — click to clear from the trip`
+        : `Use ${item.name} for the trip planner`;
       el.dataset.key = item.key;
       el.addEventListener('click', ev => {
         ev.stopPropagation();
@@ -904,26 +922,7 @@
   function handleCalloutClick(key) {
     const rec = calloutEls.get(key);
     if (!rec) return;
-    const item = rec.data;
-    let target = activeRoute;
-    if (!target || !item.routeCodes.includes(target)) {
-      target = item.routeCodes.find(c => selectedRoutes.has(c)) || item.routeCodes[0];
-    }
-    const toggledOn = highlightedStopKey !== key;
-    const routeChanged = target !== activeRoute;
-    if (routeChanged) {
-      activeRoute = target;
-    }
-    highlightedStopKey = toggledOn ? key : null;
-    const openChanged = toggledOn && !detailOpen;
-    if (openChanged) detailOpen = true;
-    if (routeChanged || openChanged) {
-      updateUI();
-      if (openChanged) scheduleAutoView(90);
-      else updateStopHighlightUI(toggledOn && detailOpen);
-    } else {
-      updateStopHighlightUI(toggledOn && detailOpen);
-    }
+    pickStopForTrip(rec.data.name);
   }
 
   // ── detail panel ──────────────────────────────────────────────────
@@ -1121,10 +1120,9 @@
   }
 
   function defaultStationReversed(code) {
-    if (!activeItinerary || !code) return false;
-    const leg = (activeItinerary.legs || []).find(l => l.route === code);
-    if (!leg) return false;
-    return leg.fromIndex > leg.toIndex;
+    // Combined itinerary entries are already assembled in travel order (origin -> destination),
+    // so the default list orientation is never reversed.
+    return false;
   }
 
   detailDirection.addEventListener('click', () => {
@@ -1476,6 +1474,7 @@
   function resetTripState() {
     tripFrom = '';
     tripTo = '';
+    tripActiveField = null;
     tripItineraries = [];
     activeTripBest = null;
     activeItinerary = null;
@@ -1614,15 +1613,76 @@
     cfg.clear.hidden = !cfg.input.value;
   }
 
-  function selectTripStop(which, name) {
+  function setTripField(which, name) {
     if (which === 'from') { tripFrom = name; fromInput.value = name; }
     else { tripTo = name; toInput.value = name; }
     syncClearButton(which);
+  }
+
+  function clearTripField(which) {
+    if (which === 'from') { tripFrom = ''; fromInput.value = ''; fromClear.hidden = true; }
+    else { tripTo = ''; toInput.value = ''; toClear.hidden = true; }
+  }
+
+  function afterTripFieldChange(hadResult) {
+    if (tripFrom && tripTo) {
+      renderPlannerResult();
+      return;
+    }
+    plannerResult.hidden = true;
+    plannerResult.textContent = '';
+    tripItineraries = [];
+    activeTripBest = null;
+    activeItinerary = null;
+    highlightedStopKey = null;
+    updateUI();
+  }
+
+  // clicking a station name on the map fills From/To (or clears it when clicked again)
+  function pickStopForTrip(name) {
+    const key = normKey(name);
+    const fk = normKey(tripFrom), tk = normKey(tripTo);
+    const hadResult = !plannerResult.hidden;
+    if ((fk && fk === key) || (tk && tk === key)) {
+      if (fk === key && tk === key) {
+        clearTripField('from'); clearTripField('to'); tripActiveField = 'from';
+      } else if (tripActiveField === 'to' && tk === key) {
+        clearTripField('to'); tripActiveField = 'to';
+      } else if (tripActiveField === 'from' && fk === key) {
+        clearTripField('from'); tripActiveField = 'from';
+      } else if (fk === key) {
+        clearTripField('from'); tripActiveField = 'from';
+      } else {
+        clearTripField('to'); tripActiveField = 'to';
+      }
+      closeAllComboMenus();
+      highlightedStopKey = null;
+      afterTripFieldChange(hadResult);
+      return 'cleared';
+    }
+    let which;
+    if (tripActiveField && (tripActiveField === 'from' ? !tripFrom : !tripTo)) which = tripActiveField;
+    else if (!tripFrom && !tripTo) which = tripActiveField || 'from';
+    else if (tripFrom && !tripTo) which = tripActiveField === 'from' ? 'from' : 'to';
+    else if (!tripFrom && tripTo) which = tripActiveField === 'to' ? 'to' : 'from';
+    else which = tripActiveField || 'to';
+    setTripField(which, name);
+    tripActiveField = which === 'from' ? 'to' : 'from';
+    closeAllComboMenus();
+    highlightedStopKey = null;
+    afterTripFieldChange(hadResult);
+    return which;
+  }
+
+  function selectTripStop(which, name) {
+    setTripField(which, name);
+    tripActiveField = which === 'from' ? 'to' : 'from';
     closeComboMenu(which);
     if (tripFrom && tripTo) renderPlannerResult();
     else {
       plannerResult.hidden = true;
       plannerResult.textContent = '';
+      updateUI();
     }
   }
 
@@ -1630,13 +1690,16 @@
     const cfg = combos[which];
     const { input, menu, clear } = cfg;
     input.addEventListener('focus', () => {
+      tripActiveField = which;
       openComboMenu(which, input.value === (which === 'from' ? tripFrom : tripTo) ? '' : input.value);
     });
     input.addEventListener('click', ev => {
       ev.stopPropagation();
+      tripActiveField = which;
       if (menu.hidden) openComboMenu(which, input.value === (which === 'from' ? tripFrom : tripTo) ? '' : input.value);
     });
     input.addEventListener('input', () => {
+      tripActiveField = which;
       const selectedName = which === 'from' ? tripFrom : tripTo;
       if (input.value !== selectedName) {
         const hadResult = !plannerResult.hidden;
@@ -1646,16 +1709,10 @@
           plannerResult.textContent = '';
           tripItineraries = [];
           activeTripBest = null;
-          if (hadResult) {
-            selectedRoutes.clear();
-            selectedSymbols.clear();
-            activeRoute = null;
-            activeItinerary = null;
-            detailOpen = false;
-            highlightedStopKey = null;
-            updateUI();
-          }
+          activeItinerary = null;
+          highlightedStopKey = null;
         }
+        updateUI();
       }
       syncClearButton(which);
       openComboMenu(which, input.value);
@@ -1694,11 +1751,13 @@
     });
     const searchBtn = cfg.input.parentElement.querySelector('.combo-search-btn');
     searchBtn.addEventListener('click', () => {
+      tripActiveField = which;
       input.focus();
       openComboMenu(which, input.value === (which === 'from' ? tripFrom : tripTo) ? '' : input.value);
     });
     clear.addEventListener('click', () => {
       const hadResult = !plannerResult.hidden;
+      tripActiveField = which;
       if (which === 'from') tripFrom = ''; else tripTo = '';
       input.value = '';
       clear.hidden = true;
@@ -1707,16 +1766,10 @@
         plannerResult.textContent = '';
         activeTripBest = null;
         tripItineraries = [];
-        if (hadResult) {
-          selectedRoutes.clear();
-          selectedSymbols.clear();
-          activeRoute = null;
-          activeItinerary = null;
-          detailOpen = false;
-          highlightedStopKey = null;
-          updateUI();
-        }
+        activeItinerary = null;
+        highlightedStopKey = null;
       }
+      updateUI();
       openComboMenu(which, '');
       input.focus();
     });
@@ -1871,7 +1924,7 @@
     syncClearButton('from'); syncClearButton('to');
     closeAllComboMenus();
     if (tripFrom && tripTo) renderPlannerResult();
-    else { plannerResult.hidden = true; plannerResult.textContent = ''; }
+    else { plannerResult.hidden = true; plannerResult.textContent = ''; updateUI(); }
   });
   planReset.addEventListener('click', () => {
     resetAll({ clearSearch: false });
