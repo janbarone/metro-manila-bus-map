@@ -2447,6 +2447,10 @@ body.night-mode .night-mode-btn[aria-pressed="true"]:hover { background: #8d76ff
 }
 .about-body p { margin: 0; }
 .about-body strong { font-weight: 800; color: #18123f; }
+.about-post-link { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; }
+.about-post-link span { color: #77748f; font-weight: 700; }
+.about-body a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.about-body a:hover { color: #1d52d8; }
 
 .selected-bar { top: 146px; }
 
@@ -2467,6 +2471,10 @@ body.night-mode .about-head { background: #1d1e3d; border-color: #2f3058; }
 body.night-mode .about-head strong { color: #efecff; }
 body.night-mode .about-body { color: #c9c5e5; }
 body.night-mode .about-body strong { color: #fff; }
+body.night-mode .about-post-link { border-top-color: #2f3058; }
+body.night-mode .about-post-link span { color: #9d98c0; }
+body.night-mode .about-body a { color: #b8a6ff; }
+body.night-mode .about-body a:hover { color: #fff; }
 
 @media (max-width: 880px) {
   .quick-settings {
