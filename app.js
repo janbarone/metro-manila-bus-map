@@ -710,9 +710,11 @@
     for (const [code, g] of railSvgGroups) {
       const r = routeByCode.get(code);
       const selected = selectedRoutes.has(code);
-      const context = !!(selected && activeItinerary && itineraryHasRail(activeItinerary));
+      const planHasRail = itineraryHasRail(activeItinerary);
+      const context = !!(selected && activeItinerary && planHasRail);
       g.classList.toggle('selected', selected);
       g.classList.toggle('context', context && !tripMapPickField);
+      g.classList.toggle('itinerary-dim', !selected && !!planHasRail && !tripMapPickField);
       g.classList.toggle('picking', !!tripMapPickField && selected);
       const lineAllowed = lineStatusOfRoute(r) === 'operational' ? showOperationalRail : showPlannedRail;
       let anyVisible = false;
@@ -1680,6 +1682,7 @@
     }
   }
   const routeKeysByCode = new Map();
+  const routeFullIndexByCode = new Map();
   const stopRoutesIndex = new Map();
   function plannerStopsForRoute(code) {
     const r = routeByCode.get(code);
@@ -1696,8 +1699,16 @@
   }
   function rebuildPlannerGraph() {
     routeKeysByCode.clear();
+    routeFullIndexByCode.clear();
     stopRoutesIndex.clear();
     for (const r of allRoutes) {
+      const fullList = maxRouteStops(r.code);
+      const fullIndex = new Map();
+      fullList.forEach((s, idx) => {
+        const k = normKey(s.name);
+        if (k && !fullIndex.has(k)) fullIndex.set(k, idx);
+      });
+      routeFullIndexByCode.set(r.code, fullIndex);
       const list = plannerStopsForRoute(r.code);
       const keys = [];
       for (const s of list) {
@@ -1748,7 +1759,12 @@
     if (!arr) return null;
     const i = arr.indexOf(fromKey), j = arr.indexOf(toKey);
     if (i < 0 || j < 0 || i === j) return null;
-    return { route, fromKey, toKey, stops: Math.abs(j - i), fromIndex: i, toIndex: j };
+    // Planner keys may omit future rail stops, so translate planner-array
+    // indices back to indices in the full route stop list used for rendering.
+    const fullIndex = routeFullIndexByCode.get(route);
+    const fromIndex = fullIndex && fullIndex.has(fromKey) ? fullIndex.get(fromKey) : i;
+    const toIndex = fullIndex && fullIndex.has(toKey) ? fullIndex.get(toKey) : j;
+    return { route, fromKey, toKey, stops: Math.abs(j - i), fromIndex, toIndex };
   }
 
   function computeItineraries(fromKey, toKey) {

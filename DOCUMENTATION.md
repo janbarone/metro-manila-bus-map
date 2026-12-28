@@ -111,7 +111,8 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
 
 - When an itinerary is active:
   - selected routes' full shapes are kept at **25% opacity** as context,
-  - the actually used segment of each leg is drawn at **100% opacity** using a clipped copy of the route cutout (`canvas.leg-used-overlay`) derived from the ordered route centerline in `assets/route-paths.json`.
+  - the actually used segment of each leg is drawn at **100% opacity** using a clipped copy of the route cutout (`canvas.leg-used-overlay`) derived from the ordered route centerline in `assets/route-paths.json`;
+  - for rail legs, the whole selected train line stays at 22% opacity (`rail-group.context`) while a full-opacity SVG polyline draws only the used station span (`rail-used-group`), unused rail station dots/callouts fade to ~25%, and other rail lines fade to 12% (`rail-group.itinerary-dim`). Planner leg indices are translated to full stop-array indices so future rail stops excluded from the planner graph (e.g., LRT-2 future extensions) do not shift the highlighted segment or station list.
 - **Map picking exception:** while the user is in “Select from the map” mode for either From or To, the 25% context fade is temporarily suppressed so all highlighted routes and their station labels remain fully visible.
 - The detail panel switches to **TRIP** mode:
   - title: `Origin → Destination`,
@@ -133,7 +134,7 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
   - **Rail lines sidebar section** with selectable line rows, colored badges, operational/planned status text, and a **Rail map ↗** button.
   - **Rail map reference modal** (also opened by the train button in the map controls): full supplied rail map photo with zoom 100–400%, scroll/pan, Fit, backdrop/Esc close.
   - **Planner rail toggle** in the trip planner: **Buses only** vs **Include trains** (default). The toggle filters the planner graph (including best/optional routes and all legs) and recomputes an active plan immediately.
-  - **Rails in planner details/itinerary**: rail legs are shown in chips/badges with their line codes, route detail panel lists all rail stations, available-transfer badges include bus and rail routes, used rail segments are highlighted on the map SVG (with halo/100% overlay) while full rail routes stay as context at 22% opacity, and rail transfer badges open the zoomed popout rendered as an inline SVG line on the bus base map.
+  - **Rails in planner details/itinerary**: rail legs are shown in chips/badges with their line codes, route detail panel lists only the used rail station span in travel order, available-transfer badges include bus and rail routes, used rail segments are highlighted on the map SVG (with halo/100% overlay) while full rail routes stay as context at 22% opacity and non-selected rail lines drop to 12%, and rail transfer badges open the zoomed popout rendered as an inline SVG line on the bus base map.
   - URL hash selection now accepts rail service codes too (e.g., `#routes=6,LRT-2,MRT-7`).
 - PNR Inter-Provincial Commuter is outside the Metro Manila panel coverage and remains available in the rail map reference photo; the Metro Manila panel lines are in the interactive planner.
 

@@ -1978,6 +1978,9 @@ button { color: inherit; }
 .rail-layer .rail-group.selected .rail-halo { opacity: .28; }
 .rail-layer .rail-group.context .rail-seg,
 .rail-layer .rail-group.context .rail-halo { opacity: .22; }
+.rail-layer .rail-group.itinerary-dim .rail-seg,
+.rail-layer .rail-group.itinerary-dim .rail-halo,
+.rail-layer .rail-group.itinerary-dim .rail-station-dot { opacity: .12; }
 .rail-layer .rail-group.picking .rail-seg { opacity: 1; }
 .rail-layer .rail-group.picking .rail-halo { opacity: .28; }
 .rail-layer .rail-station-dot {
@@ -1988,6 +1991,7 @@ button { color: inherit; }
 }
 .rail-layer .rail-group.selected .rail-station-dot { stroke-width: 16; opacity: 1; }
 .rail-layer .rail-group.context .rail-station-dot { opacity: .28; }
+.rail-layer .rail-group.itinerary-dim .rail-station-dot { opacity: .12; }
 .rail-layer .rail-group.picking .rail-station-dot { opacity: 1; }
 .rail-layer .rail-used { opacity: 1; }
 .rail-layer .rail-used-halo { opacity: .3; }
