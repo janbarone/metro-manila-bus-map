@@ -30,7 +30,7 @@ An interactive web version of the **Greater Manila Area Commuter System** map (a
   - a **Best route** toggle switches between **Buses only** and **Include trains** (the default includes trains); the selected mode is applied to the planner graph, best route and optional routes. Planned/under-construction rail lines and future rail extension stops are excluded unless **Under construction / planned** is ticked in the train panel, and disabled bus/train layers are excluded dynamically,
   - pressing the field or its search icon opens route groups collapsed by default; click a route header to expand/collapse its stops (with a stop count and chevron),
   - typing filters directly, with matching stops first and route-name matches after,
-  - the best route is highlighted automatically and both **Best route** and **Optional routes** are clickable to switch the map highlight,
+  - each leg in **Best route** and **Optional routes** shows a bus or train icon coloured by that route, with an arrow between legs (and the transfer stop) so bus→bus, bus→train, train→train and train→bus transfers are easy to spot; both best and optional routes are clickable to switch the map highlight,
   - transfers are shown as "via [stop]".
 - **Reset** — the planner's Reset resets From/To, planner results, highlights and route details.
 - **Search** — filter routes and symbols by code, destination, "via" street or symbol name (accent-insensitive), with a working clear (×) button in the search box.

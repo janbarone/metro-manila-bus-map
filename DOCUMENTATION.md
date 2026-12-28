@@ -101,6 +101,7 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
 - The planner shows:
   - **Best route** (automatic map highlight),
   - up to five **Optional routes** (also clickable to switch the map highlight),
+  - each leg chip displays a bus or train icon filled with that route's colour (using contrasting glyph colour), with `via <stop>` and an arrow between transfer legs to visualise bus→bus, bus→train, train→train and train→bus connections,
   - ride count, intermediate stop count, and `via [transfer stop]` labels.
 - **⇅ Swap** exchanges From/To and recomputes the itinerary in the new direction.
 - **Reset** clears From/To, the result, route highlights, details, and filters where applicable.

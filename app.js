@@ -2244,14 +2244,16 @@
     line.className = 'plan-itinerary';
     it.legs.forEach((leg, i) => {
       if (i > 0) {
+        const transfer = document.createElement('span');
+        transfer.className = 'plan-transfer';
         const via = document.createElement('span');
         via.className = 'via';
         via.textContent = `via ${stopByKey.get(leg.fromKey) || leg.fromKey}`;
-        line.appendChild(via);
         const arrow = document.createElement('span');
         arrow.className = 'plan-arrow';
         arrow.textContent = '→';
-        line.appendChild(arrow);
+        transfer.append(via, arrow);
+        line.appendChild(transfer);
       }
       line.appendChild(editRouteChip(leg.route));
     });
@@ -2269,16 +2271,31 @@
     return wrap;
   }
 
+  const BUS_ICON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M5 4.5C5 3.4 5.9 2.5 7 2.5h10c1.1 0 2 .9 2 2V16c0 .8-.5 1.5-1.2 1.8V19a1 1 0 0 1-2 0v-1H8.2v1a1 1 0 0 1-2 0v-1.2C5.5 17.5 5 16.8 5 16V4.5Zm2 .5v4h10V5H7Zm1.3 7.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm7.4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
+  const TRAIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v10.5a2.8 2.8 0 0 1-2.1 2.7l1.4 2.1a.8.8 0 0 1-1.3.9l-1.8-2.7H8.3l-1.8 2.7a.8.8 0 0 1-1.3-.9l1.4-2.1a2.8 2.8 0 0 1-2.1-2.7V5A2.5 2.5 0 0 1 7 2.5Zm-.5 3v5h11v-5h-11Zm0 7v3c0 .6.4 1 1 1h9c.6 0 1-.4 1-1v-3h-11Zm2.2 1.3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm6.6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>';
+
   function editRouteChip(code) {
     const r = routeByCode.get(code);
     const span = document.createElement('span');
     span.className = 'plan-chip';
-    const dot = document.createElement('span');
-    dot.className = 'dot';
-    dot.style.background = r ? r.color : '#888';
+    const icon = document.createElement('span');
+    icon.className = 'plan-mode-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    if (r) {
+      const isRail = r.mode === 'rail';
+      icon.style.background = r.color;
+      icon.style.color = contrastText(r.color);
+      icon.innerHTML = isRail ? TRAIN_ICON_SVG : BUS_ICON_SVG;
+      span.title = `${isRail ? 'Train' : 'Bus'} · ${routeBadgeText(r)} — ${r.name}`;
+    } else {
+      icon.style.background = '#888';
+      icon.style.color = '#fff';
+      icon.innerHTML = BUS_ICON_SVG;
+    }
     const txt = document.createElement('span');
+    txt.className = 'plan-leg-code';
     txt.textContent = routeBadgeText(r) || code;
-    span.append(dot, txt);
+    span.append(icon, txt);
     return span;
   }
 
