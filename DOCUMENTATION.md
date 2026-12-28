@@ -138,13 +138,10 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
 ### 3.10 Collapsible lists, settings and night mode
 
 - **Rail lines**, **Routes** and **Symbols** are collapsible sections in the sidebar (collapsed by default). Each header shows a chevron, count and `aria-expanded`; typing in the search box temporarily reveals matching rows, then restores the collapsed state when the query is cleared.
-- A **Settings toggle button** sits in the sidebar header directly beside the **“GREATER MANILA AREA / Commuter System”** title. It is a pressed-state toggle (`aria-pressed`) that opens/closes the settings panel beneath the header; clicking outside or pressing Esc also closes it.
-- Settings default states: **Bus routes** on, **Trains** on, **Operational rail lines** on (LRT-1, LRT-2, MRT-3), **Under construction / planned** off. The panel provides:
-  - **Night mode** — toggles a dark interface theme across the sidebar, planner, details, modals, popout and map chrome (`body.night-mode`).
-  - **Bus routes** — shows/hides the bus Routes section, bus route highlights/callouts, bus hit-testing and bus planner options; when off, the map swaps from `assets/map.webp` to `assets/map-clean.webp`, a bus-free basemap with the baked route ribbons and route-number boxes removed.
-  - **Trains** — master switch for rail lines, rail section and rail planner options.
-  - **Operational rail lines** — LRT-1, LRT-2, MRT-3 (individual future runs/extensions inside LRT-1/LRT-2 still respect the planned toggle).
-  - **Under construction / planned** — MRT-4, MRT-7, MRT-9 (both services) and NSCR (both services), plus future segments/extensions of LRT-1/LRT-2.
+- An **always-visible display controls bar** sits at the top-left of the map area, outside the sidebar, aligned beside the header gear icon. It is shown by default; the gear button in the sidebar header can collapse/expand it (default pressed). The bar contains:
+  - **Night mode** — a toggle button (`#quick-night`, `aria-pressed`) that switches a dark interface theme across the sidebar, planner, details, modals, popout, map chrome and the controls bar itself (`body.night-mode`).
+  - **Train settings** — always-visible controls with default states: **Trains** master on; **Operational** rail lines on (LRT-1, LRT-2, MRT-3); **Under construction / planned** off (MRT-4, MRT-7, MRT-9 both services, NSCR both services, plus future segments/extensions of LRT-1/LRT-2). Sub-options disable when the Trains master is off.
+- Bus lines are always displayed; there is no hide-bus option or alternate bus-free basemap.
 - Settings changes rebuild the planner graph (filtering future rail stops when planned rail is off), prune selections that are no longer visible, refresh search/visibility state, re-render the rail SVG and combo groups, and recompute an active itinerary if needed. With the default settings, trip results only use operational rail lines and bus routes; **Buses only** mode excludes all rail lines dynamically.
 - **Train lines follow the suggested route:** if an active suggested itinerary contains no rail leg, the rail SVG layer and rail callouts are hidden; they reappear when the suggestion includes a train or when the planner is reset. Manually selecting a rail line while a bus-only plan is active still lets that selected rail line show.
 
@@ -167,7 +164,6 @@ styles.css                  Layout, sidebar, planner, callouts, detail panel, re
 app.js                      All runtime logic in one IIFE
 assets/
   map.webp                  Half-resolution base map (5469 × 7985)
-  map-clean.webp            Bus-free basemap used when Bus routes setting is off (baked route ribbons/badge boxes removed)
   route-index.png           Compact route hit-test index (R = route index × 5)
   routes.json / .js         Route metadata: code, name, via, color, cutout file/bbox
   routes/<code>.webp        Route cutouts with baked glow/outline
@@ -188,7 +184,6 @@ tools/
   build_route_data.py       Final clean-up and route-stops writer
   build_route_paths.py      Route centerlines and monotonic stop projection
   clean_base_map.py         Rebuilds map.webp without the baked notes box
-  build_clean_basemap.py    Inpaints route ribbons/badge boxes out of map.webp -> map-clean.webp
 README.md                   User-facing overview and asset regeneration notes
 DOCUMENTATION.md            This document
 ```
@@ -359,7 +354,6 @@ python tools/build_stops_draft.py
 python tools/order_stops.py
 python tools/build_route_data.py
 python tools/build_route_paths.py
-python tools/build_clean_basemap.py  # optional: regenerate bus-free basemap
 ```
 
 ---
@@ -532,7 +526,6 @@ gh api repos/janbarone/metro-manila-bus-map/pages/builds/latest \
 - **Bidirectional route assumption:** each route is modeled as an ordered stop sequence that can be traveled in either direction between stops on that route.
 - **Maximum two transfers:** the search considers direct, 1-transfer, and (when needed) 2-transfer itineraries; it is not an arbitrary-depth journey planner.
 - **Route 65 two color shades:** the source map uses two shades for Route 65; the route cutout includes both, which is why one shade appears on some map sections.
-- **Bus-free basemap inpainting:** with **Bus routes** off, `map-clean.webp` is generated from `map.webp` by masking route-index colors and enclosed route-number boxes and diffusing surrounding background. Some faint stop-marker/box outlines and the baked map title/legend remain, since the source map is a single flattened image.
 - **Duplicate display names:** where the same place name occurs in different locations, the app intentionally appends an area qualifier (e.g., `Malanday (SJDM)`) so the planner can distinguish them.
 - **Mobile drawers:** the sidebar and detail panel are slide-overs on narrow screens; map labels are dense at phone width.
 - **No Google Maps API integration:** routing/transfer validation is based on the supplied map's own route graph and manual corrections, not live Google Maps transit data.

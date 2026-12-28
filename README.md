@@ -23,7 +23,7 @@ An interactive web version of the **Greater Manila Area Commuter System** map (a
 - **Symbols slicer (collapsible)** — a collapsed Symbols section expands to eight independently highlightable layers: Origin/Destination circles, Bus stops, Connecting stops (interchange boxes), LRT-1, LRT-2, MRT-3, Airport icons and Pasig River Ferry terminals.
 - **Rail network integration** — Metro Manila rail lines from the supplied December 2026 rail map (LRT-1, LRT-2, MRT-3, MRT-4, MRT-7, MRT-9 and NSCR, with NAIA/PITX and Tutuban branches) are overlaid on the bus map and listed in a **Rail lines** sidebar section. They can be highlighted, inspected in the details panel, clicked on the map, and shown as callout stations. A **Rail map** button (sidebar or map controls) opens the full supplied rail map as a zoomable reference photo. When a suggested route contains no train leg, train lines are automatically hidden on the map.
 - **Collapsible sidebar sections** — Rail lines, Routes and Symbols are collapsed by default and expand on click; typing in search temporarily reveals matching entries.
-- **Settings toggle (beside the sidebar title)** — the gear button next to the **Commuter System** title toggles a settings panel with **Night mode** and visibility switches for **Bus routes**, **Trains**, **Operational rail lines** (LRT-1, LRT-2, MRT-3) and **Under construction / planned** rail lines (MRT-4, MRT-7, MRT-9, NSCR and extensions). Operational rails are ticked by default; planned/under-construction rails are unticked by default. Toggling **Bus routes** off swaps to a bus-free basemap so the baked bus lines are hidden too, and all visibility switches filter planner options and stop lists.
+- **Always-visible display controls beside the gear** — just outside the left pane, next to the sidebar gear icon, a compact bar holds the **Night mode** toggle button and the full train settings: **Trains**, **Operational** rail lines (LRT-1, LRT-2, MRT-3) and **Under construction / planned** rail lines (MRT-4, MRT-7, MRT-9, NSCR and extensions). Operational rail is ticked by default; planned/under-construction rail is unticked by default. Bus lines are always shown, and these controls also filter planner options and stop lists. The gear icon toggles the bar.
 - **Plan a trip (From → To)** — searchable From and To comboboxes:
   - a **Best route** toggle switches between **Buses only** and **Include trains** (the default includes trains); the selected mode is applied to the planner graph, best route and optional routes. Planned/under-construction rail lines and future rail extension stops are excluded unless **Under construction / planned** is ticked in settings, and disabled bus/train layers are excluded dynamically,
   - pressing the field or its search icon opens route groups collapsed by default; click a route header to expand/collapse its stops (with a stop count and chevron),
@@ -78,7 +78,6 @@ tools/
   build_route_paths.py  Builds route centerline polylines for segment clipping
   build_rail_data.py    Builds rail-lines data, matching shared bus/rail stations
   clean_base_map.py     Rebuilds map.webp with the baked notes box removed
-  build_clean_basemap.py Builds map-clean.webp (bus-free basemap for hiding bus routes)
 ```
 
 ## Notes on the data
@@ -106,7 +105,6 @@ python tools/order_stops.py
 python tools/build_route_data.py
 python tools/build_rail_data.py
 python tools/build_route_paths.py
-python tools/build_clean_basemap.py   # optional: rebuild bus-free basemap for the Bus routes toggle
 ```
 
 `build_assets.py` reads `source/FINAL_METRO MANILA BUS MAP.png`. The OCR scripts expect the OCR JSON outputs described in the script headers / temporary folder used during extraction.

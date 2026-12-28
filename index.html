@@ -31,7 +31,7 @@
           <h1>Commuter System</h1>
           <p class="asof">As of December 2026</p>
         </div>
-        <button id="settings-open" class="brand-settings-btn" type="button" title="Settings" aria-label="Toggle settings" aria-expanded="false" aria-pressed="false" aria-controls="settings-panel">
+        <button id="settings-open" class="brand-settings-btn active" type="button" title="Toggle display controls" aria-label="Toggle display controls" aria-expanded="true" aria-pressed="true" aria-controls="quick-settings">
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm8.1 4.8v-2l-2.1-.7a6.8 6.8 0 0 0-.7-1.7l1-2-1.4-1.4-2 1a6.8 6.8 0 0 0-1.7-.7L12.5 3h-2l-.7 2.5a6.8 6.8 0 0 0-1.7.7l-2-1L4.7 6.6l1 2a6.8 6.8 0 0 0-.7 1.7L3 11v2l2.1.7c.15.6.39 1.17.7 1.7l-1 2 1.4 1.4 2-1c.53.31 1.1.55 1.7.7l.7 2.5h2l.7-2.5a6.8 6.8 0 0 0 1.7-.7l2 1 1.4-1.4-1-2c.31-.53.55-1.1.7-1.7l2.1-.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </button>
       </header>
@@ -156,6 +156,29 @@
         <span>Routes</span>
       </button>
 
+      <div id="quick-settings" class="quick-settings" role="group" aria-label="Display settings">
+        <button id="quick-night" class="quick-night" type="button" aria-pressed="false" title="Toggle night mode">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="quick-night-label">Night mode</span>
+          <span class="quick-switch" aria-hidden="true"></span>
+        </button>
+        <span class="quick-divider" aria-hidden="true"></span>
+        <div class="quick-trains" role="group" aria-label="Train settings">
+          <label class="quick-opt quick-master" title="All trains on the map and in the planner">
+            <input id="setting-trains" type="checkbox" checked>
+            <span>Trains</span>
+          </label>
+          <label class="quick-opt" title="Operational rail lines: LRT-1, LRT-2, MRT-3">
+            <input id="setting-rail-operational" type="checkbox" checked>
+            <span>Operational</span>
+          </label>
+          <label class="quick-opt" title="Under construction / planned rail lines: MRT-4, MRT-7, MRT-9, NSCR &amp; extensions">
+            <input id="setting-rail-planned" type="checkbox">
+            <span>Under construction / planned</span>
+          </label>
+        </div>
+      </div>
+
       <div id="selected-bar" class="selected-bar" hidden>
         <span class="selected-label">Highlighting</span>
         <div id="selected-chips" class="selected-chips"></div>
@@ -275,39 +298,6 @@
       <div id="rail-map-stage" class="rail-map-stage">
         <img id="rail-map-img" src="assets/rail-map.webp" alt="Rail transportation system in the Greater Manila Area, December 2026" draggable="false">
       </div>
-    </div>
-  </div>
-
-  <div id="settings-panel" class="settings-panel" role="dialog" aria-label="Settings" hidden>
-    <header class="settings-head">
-      <strong>Settings</strong>
-      <button id="settings-close" class="icon-close" type="button" title="Close settings" aria-label="Close settings">×</button>
-    </header>
-    <div class="settings-body">
-      <div class="settings-row">
-        <div class="settings-label"><strong>Night mode</strong><small>Dark interface theme</small></div>
-        <label class="switch" title="Night mode">
-          <input id="setting-night" type="checkbox">
-          <span class="switch-slider"></span>
-        </label>
-      </div>
-      <div class="settings-section-title">Show routes on map</div>
-      <label class="settings-check">
-        <input id="setting-bus" type="checkbox" checked>
-        <span><strong>Bus routes</strong><small>Bus lines, highlights, labels &amp; planner</small></span>
-      </label>
-      <label class="settings-check">
-        <input id="setting-trains" type="checkbox" checked>
-        <span><strong>Trains</strong><small>Rail overlay and planner trains</small></span>
-      </label>
-      <label class="settings-check settings-subcheck">
-        <input id="setting-rail-operational" type="checkbox" checked>
-        <span><strong>Operational rail lines</strong><small>LRT-1, LRT-2, MRT-3</small></span>
-      </label>
-      <label class="settings-check settings-subcheck">
-        <input id="setting-rail-planned" type="checkbox">
-        <span><strong>Under construction / planned</strong><small>MRT-4, MRT-7, MRT-9, NSCR &amp; extensions</small></span>
-      </label>
     </div>
   </div>
 

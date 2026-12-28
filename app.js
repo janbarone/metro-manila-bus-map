@@ -52,7 +52,6 @@
   const app = $('#app');
   const viewport = $('#viewport');
   const world = $('#map-world');
-  const CLEAN_BASE_SRC = 'assets/map-clean.webp';
   const baseMap = $('#base-map');
   const overlayLayer = $('#overlay-layer');
   const calloutLayer = $('#callout-layer');
@@ -118,10 +117,8 @@
   const routesSection = $('#routes-section');
   const railLayer = $('#rail-layer');
   const settingsOpenBtn = $('#settings-open');
-  const settingsPanel = $('#settings-panel');
-  const settingsClose = $('#settings-close');
-  const settingNight = $('#setting-night');
-  const settingBus = $('#setting-bus');
+  const quickSettings = $('#quick-settings');
+  const quickNight = $('#quick-night');
   const settingTrains = $('#setting-trains');
   const settingRailOperational = $('#setting-rail-operational');
   const settingRailPlanned = $('#setting-rail-planned');
@@ -157,8 +154,6 @@
   baseMap.width = W;
   baseMap.height = H;
   baseMap.src = DATA.map.file;
-  const cleanMapPreload = new Image();
-  cleanMapPreload.src = CLEAN_BASE_SRC;
   $('#route-total').textContent = routes.length;
   $('#rail-total').textContent = railRoutes.length;
   routeCountLabel.textContent = routes.length;
@@ -796,7 +791,12 @@
   function calcBaseFit() {
     const rect = viewport.getBoundingClientRect();
     const mobile = window.matchMedia('(max-width: 880px)').matches;
-    const padTop = mobile ? 64 : 20;
+    let occupiedTop = mobile ? 56 : 12;
+    if (quickSettings && !quickSettings.hidden) {
+      const barRect = quickSettings.getBoundingClientRect();
+      if (barRect.height) occupiedTop = Math.max(occupiedTop, barRect.bottom - rect.top);
+    }
+    const padTop = occupiedTop + (mobile ? 8 : 12);
     const padSide = mobile ? 14 : 20;
     const padBottom = mobile ? 64 : 20;
     const availW = Math.max(80, rect.width - padSide * 2);
@@ -1376,8 +1376,7 @@
     popoutBadge.style.color = contrastText(r.color);
     popoutRouteName.textContent = r.name;
     popoutStationName.textContent = `Station · ${stop.name}`;
-    const popoutBaseSrc = showBusRoutes ? DATA.map.file : CLEAN_BASE_SRC;
-    if (popoutBase.getAttribute('src') !== popoutBaseSrc) popoutBase.src = popoutBaseSrc;
+    if (popoutBase.getAttribute('src') !== DATA.map.file) popoutBase.src = DATA.map.file;
     popoutRoute.src = r.mode === 'rail' ? railRouteSvgDataUri(r) : r.file;
     popoutRoute.style.left = r.x + 'px';
     popoutRoute.style.top = r.y + 'px';
@@ -2402,15 +2401,23 @@
   modeBusBtn.addEventListener('click', () => setPlannerMode(false));
   modeRailBtn.addEventListener('click', () => setPlannerMode(true));
 
-  // ── settings gear panel ──────────────────────────────────────────
-  function setSettingsOpen(open) {
-    if (!settingsPanel) return;
-    settingsPanel.hidden = !open;
+  // ── display controls: always-visible bar next to the sidebar gear ──
+  function syncNightModeUI() {
+    document.body.classList.toggle('night-mode', nightMode);
+    if (quickNight) {
+      quickNight.classList.toggle('active', nightMode);
+      quickNight.setAttribute('aria-pressed', nightMode ? 'true' : 'false');
+    }
+  }
+  function setQuickSettingsOpen(open) {
+    if (!quickSettings) return;
+    quickSettings.hidden = !open;
     if (settingsOpenBtn) {
       settingsOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       settingsOpenBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
       settingsOpenBtn.classList.toggle('active', !!open);
     }
+    if (!selectedRoutes.size) computeFit();
   }
   function pruneHiddenSelections() {
     for (const code of Array.from(selectedRoutes)) {
@@ -2426,17 +2433,12 @@
     }
   }
   function applySettings() {
-    document.body.classList.toggle('night-mode', nightMode);
-    if (baseMap) {
-      const baseSrc = showBusRoutes ? DATA.map.file : CLEAN_BASE_SRC;
-      if (baseMap.getAttribute('src') !== baseSrc) baseMap.src = baseSrc;
-    }
+    syncNightModeUI();
     if (settingRailOperational) settingRailOperational.disabled = !showTrains;
     if (settingRailPlanned) settingRailPlanned.disabled = !showTrains;
-    if (settingRailOperational) settingRailOperational.closest('.settings-check')?.classList.toggle('disabled', !showTrains);
-    if (settingRailPlanned) settingRailPlanned.closest('.settings-check')?.classList.toggle('disabled', !showTrains);
+    if (settingRailOperational) settingRailOperational.closest('.quick-opt')?.classList.toggle('disabled', !showTrains);
+    if (settingRailPlanned) settingRailPlanned.closest('.quick-opt')?.classList.toggle('disabled', !showTrains);
     if (railSection) railSection.hidden = !showTrains;
-    if (routesSection) routesSection.hidden = !showBusRoutes;
     rebuildPlannerGraph();
     pruneHiddenSelections();
     applySearchFilter();
@@ -2446,25 +2448,16 @@
   if (settingsOpenBtn) {
     settingsOpenBtn.addEventListener('click', ev => {
       ev.stopPropagation();
-      setSettingsOpen(settingsPanel.hidden);
+      setQuickSettingsOpen(!quickSettings || quickSettings.hidden);
     });
   }
-  if (settingsClose) settingsClose.addEventListener('click', () => setSettingsOpen(false));
-  if (settingsPanel) settingsPanel.addEventListener('click', ev => ev.stopPropagation());
-  document.addEventListener('click', ev => {
-    if (!settingsPanel || settingsPanel.hidden) return;
-    if (settingsOpenBtn && settingsOpenBtn.contains(ev.target)) return;
-    if (settingsPanel.contains(ev.target)) return;
-    setSettingsOpen(false);
-  });
-  if (settingNight) settingNight.addEventListener('change', () => {
-    nightMode = settingNight.checked;
-    document.body.classList.toggle('night-mode', nightMode);
-  });
-  if (settingBus) settingBus.addEventListener('change', () => {
-    showBusRoutes = settingBus.checked;
-    applySettings();
-  });
+  if (quickNight) {
+    quickNight.addEventListener('click', ev => {
+      ev.stopPropagation();
+      nightMode = !nightMode;
+      syncNightModeUI();
+    });
+  }
   if (settingTrains) settingTrains.addEventListener('change', () => {
     showTrains = settingTrains.checked;
     applySettings();
@@ -2757,7 +2750,7 @@
 
   // ── map hover/click (no dragging, no zooming) ────────────────────
   function isUiTarget(t) {
-    return !!(t.closest && t.closest('button, a, input, select, .map-callout, .rail-hit, .selected-bar, .map-controls, .sidebar-toggle, .detail-panel, .detail-toggle, .planner, .combo-menu'));
+    return !!(t.closest && t.closest('button, a, input, select, .map-callout, .rail-hit, .selected-bar, .quick-settings, .map-controls, .sidebar-toggle, .detail-panel, .detail-toggle, .planner, .combo-menu'));
   }
 
   function showTooltip(code, clientX, clientY) {
@@ -2846,6 +2839,7 @@
     hideTooltip();
   });
   viewport.addEventListener('wheel', ev => {
+    if (ev.target && ev.target.closest && ev.target.closest('.quick-settings')) return;
     ev.preventDefault();
     const unit = ev.deltaMode === 1 ? 0.05 : ev.deltaMode === 2 ? 1 : 0.0016;
     const factor = Math.exp(-ev.deltaY * unit);
@@ -2961,7 +2955,6 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
-      if (settingsPanel && !settingsPanel.hidden) { setSettingsOpen(false); return; }
       if (railMapModal && !railMapModal.hidden) { closeRailMapModal(); return; }
       if (tripMapPickField) { cancelMapPick(); return; }
       if (legendModal && !legendModal.hidden) { closeLegend(); return; }
@@ -2988,6 +2981,7 @@
   buildRailSvg();
   applySearchFilter();
   updateListVisibility();
+  syncNightModeUI();
   computeFit();
   updateUI();
   setTimeout(() => { mapHint.classList.add('hidden'); }, 9000);
