@@ -1823,7 +1823,11 @@
       // Drop itineraries that are strictly worse than a simpler kept option:
       // more rides while visiting at least as many stops (e.g. splitting a direct
       // route into two buses at an intermediate stop, or a long detour).
+      // Never let a bus-only option prune a rail-using option: users expect to
+      // see train suggestions whenever the enabled rail network can serve the trip.
+      const cHasRail = itineraryHasRail(c);
       const dominated = uniqueRoutes.some(u =>
+        !(cHasRail && !itineraryHasRail(u)) &&
         u.legs.length < c.legs.length && u.totalStops <= c.totalStops
       );
       if (dominated) continue;
@@ -2361,7 +2365,17 @@
       plannerResult.innerHTML = `<div class="plan-empty plan-error">No bus route found between <strong>${escapeHtml(tripFrom)}</strong> and <strong>${escapeHtml(tripTo)}</strong> using the mapped stops.</div>`;
       return;
     }
-    tripItineraries = all.slice(0, 6);
+    const chosen = all.slice(0, 6);
+    // Guarantee at least one train option is visible whenever one exists for
+    // these stops (even if several shorter bus options fill the list).
+    if (!chosen.some(itineraryHasRail)) {
+      const railOption = all.find(itineraryHasRail);
+      if (railOption) {
+        if (chosen.length >= 6) chosen[chosen.length - 1] = railOption;
+        else chosen.push(railOption);
+      }
+    }
+    tripItineraries = chosen;
     activeTripBest = tripItineraries[0];
 
     const bestLabel = document.createElement('div');
