@@ -82,7 +82,7 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
 - Hidden initially; opens automatically when a route is selected from the sidebar, search, map, trip result, or callout, and can be toggled with the right-edge **Details / Hide** tab.
 - Shows the active route's badge, name, “via” description, station count, and an ordered station list.
 - The **⇅** direction toggle beside “Stations” reverses the list.
-- In single-route mode, each stop can show **Available route to transfer:** in plain gray text followed by muted colored badges for other routes serving the same mapped stop. Clicking a badge opens the zoomed popout map at that stop/route.
+- In single-route mode, each stop can show **Available route to transfer:** in plain gray text followed by route-colored badges for other routes serving the same mapped stop. Each badge includes a small bus/train icon and a `(BUS)` / `(TRAIN)` note, and the detail header labels the active route as `Bus route` or `Train line`. Clicking a badge opens the zoomed popout map at that stop/route.
 - A stop in the list can be clicked to highlight its callout on the map.
 - The popout map is draggable and wheel/button-zoomable, shows all stop labels for the focused route, uses a highlighted ring, and styles the selected label in bold/yellow with a sub-label such as `Fairview transferring to SAPANG PALAY - PITX`.
 
@@ -101,7 +101,7 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
 - The planner shows:
   - **Best route** (automatic map highlight),
   - up to five **Optional routes** (also clickable to switch the map highlight),
-  - each leg chip displays a bus or train icon filled with that route's colour (using contrasting glyph colour), with `via <stop>` and an arrow between transfer legs to visualise bus→bus, bus→train, train→train and train→bus connections,
+  - each leg chip displays the route code plus an explicit `(BUS)` / `(TRAIN)` mode label and a route-coloured dot, with `via <stop> to` between transfer legs to visualise bus↔bus, bus↔train, train↔train and train↔bus connections (text labels are used instead of ambiguous mode icons),
   - ride count, intermediate stop count, and `via [transfer stop]` labels.
 - **⇅ Swap** exchanges From/To and recomputes the itinerary in the new direction.
 - **Reset** clears From/To, the result, route highlights, details, and filters where applicable.

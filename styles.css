@@ -376,22 +376,26 @@ button { color: inherit; }
   color: #2a2258;
   font-weight: 700;
   border-radius: 999px;
-  padding: 2px 7px 2px 3px;
+  padding: 2px 7px;
   font-size: 11px;
 }
-.plan-mode-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 19px;
-  height: 19px;
+.plan-chip .dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
+  display: inline-block;
   flex: none;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1), 0 1px 2px rgba(20, 15, 55, .16);
 }
-.plan-mode-icon svg { display: block; width: 12px; height: 12px; }
-.plan-leg-code { line-height: 1; }
+.plan-leg-code { line-height: 1; font-weight: 800; }
+.plan-leg-mode {
+  color: #77728f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+}
 .plan-transfer { display: inline-flex; align-items: center; gap: 3px; }
-.plan-arrow { color: #7f7a9e; font-weight: 800; font-size: 12px; }
+.plan-arrow { color: #8b87a6; font-weight: 700; font-size: 10.5px; }
 .plan-optional-item {
   width: 100%;
   text-align: left;
@@ -1146,17 +1150,23 @@ button { color: inherit; }
   margin-right: 1px;
 }
 .transfer-badge {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   min-width: 22px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 4px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 5px;
   font-size: 9.5px;
   font-weight: 800;
   line-height: 1;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
 }
+.transfer-mode-icon { display: inline-grid; place-items: center; width: 11px; height: 11px; flex: none; }
+.transfer-mode-icon svg { display: block; width: 11px; height: 11px; }
+.transfer-code { line-height: 1; }
+.transfer-mode-note { font-size: 8.5px; font-weight: 800; letter-spacing: .01em; line-height: 1; opacity: .82; }
 .detail-transfer-hint { font-size: 10px; color: #9691ae; font-weight: 500; }
 .detail-stops li .stop-tag {
   display: inline-block;
@@ -2240,6 +2250,7 @@ body.night-mode .plan-optional-item.plan-best-item { background: #16352a; border
 body.night-mode .plan-optional-item.plan-best-item:hover { background: #1b4232; }
 body.night-mode .plan-optional-item.plan-best-item.active { background: #1c4433; border-color: #51c591; }
 body.night-mode .plan-chip { background: #2a2860; border-color: #453f87; color: #f0edff; }
+body.night-mode .plan-leg-mode, body.night-mode .plan-arrow { color: #b7b2d8; }
 body.night-mode .plan-stops-meta { color: #a6a2c6; }
 body.night-mode .route-list { background: #14152c; }
 body.night-mode .route-list::-webkit-scrollbar-thumb { background: #3b3c67; border-color: #14152c; }

@@ -13,7 +13,7 @@ An interactive web version of the **Greater Manila Area Commuter System** map (a
 - **Place labels as interactive callouts** — selected routes show their stop/place names as bold, slightly larger callouts (no highlight by default) for easy reading. Clicking a callout highlights that stop, opens its details and scrolls to it in the station list. Clicking a stop in the details panel highlights its callout on the map in yellow.
 - **Route detail panel (hidden initially, opens automatically)** — selecting any route (from the route list, search results, trip planner, map click or a callout) opens the details pane and auto-zooms the map to the route. It can still be toggled with the **Details / Hide** arrow on the right edge of the map. It shows:
   - an ordered list of stations along the route below,
-  - **Available route to transfer:** labels — plain grayed-out text with muted route badges for other routes serving that stop (no highlight),
+  - **Available route to transfer:** labels — plain grayed-out text with colored route badges for other routes serving that stop (no highlight); each badge shows a small bus/train icon plus a `(BUS)` / `(TRAIN)` note, and the detail header notes `Bus route` or `Train line`,
   - **TRANSFER HERE** labels — a highlighted green pill at the transfer point(s) of the active planner itinerary,
   - clickable transfer-route badges that open a **draggable, wheel-zoomable map popout**, highlighting that route and the station; the selected station label itself turns bold/larger/yellow and reads e.g. "Fairview transferring to SAPANG PALAY - PITX",
   - stop dots and panel accents coloured by the active route,
@@ -30,7 +30,7 @@ An interactive web version of the **Greater Manila Area Commuter System** map (a
   - a **Best route** toggle switches between **Buses only** and **Include trains** (the default includes trains); the selected mode is applied to the planner graph, best route and optional routes. Planned/under-construction rail lines and future rail extension stops are excluded unless **Under construction / planned** is ticked in the train panel, and disabled bus/train layers are excluded dynamically,
   - pressing the field or its search icon opens route groups collapsed by default; click a route header to expand/collapse its stops (with a stop count and chevron),
   - typing filters directly, with matching stops first and route-name matches after,
-  - each leg in **Best route** and **Optional routes** shows a bus or train icon coloured by that route, with an arrow between legs (and the transfer stop) so bus→bus, bus→train, train→train and train→bus transfers are easy to spot; both best and optional routes are clickable to switch the map highlight,
+  - each leg in **Best route** and **Optional routes** is labelled with its mode in text, e.g. `MRT-3 (TRAIN) via Santolan- Annapolis to 1 (BUS)`, with a route-coloured dot so bus↔bus, bus↔train, train↔train and train↔bus transfers are easy to spot; both best and optional routes are clickable to switch the map highlight,
   - transfers are shown as "via [stop]".
 - **Reset** — the planner's Reset resets From/To, planner results, highlights and route details.
 - **Search** — filter routes and symbols by code, destination, "via" street or symbol name (accent-insensitive), with a working clear (×) button in the search box.

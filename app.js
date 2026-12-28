@@ -47,6 +47,7 @@
   const normKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   const normSearch = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const routeModeLabel = r => (r && r.mode === 'rail') ? 'TRAIN' : 'BUS';
 
   // ── DOM refs ──────────────────────────────────────────────────────
   const app = $('#app');
@@ -1486,7 +1487,7 @@
       detailBadge.style.background = r.color;
       detailBadge.style.color = contrastText(r.color);
       detailName.textContent = r.name;
-      detailVia.textContent = r.via || 'City bus route';
+      detailVia.textContent = `${r.mode === 'rail' ? 'Train line' : 'Bus route'} · ${r.via || (r.mode === 'rail' ? 'Rail line' : 'City bus route')}`;
     }
 
     if (itineraryMode) {
@@ -1565,13 +1566,24 @@
       body.appendChild(txt);
 
       const makeBadge = (rr) => {
+        const isRail = rr.mode === 'rail';
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'transfer-badge';
-        b.textContent = routeBadgeText(rr);
         b.style.background = rr.color;
         b.style.color = contrastText(rr.color);
-        b.title = `${rr.mode === 'rail' ? '' : 'Route '}${routeBadgeText(rr)} — ${rr.name}. Open zoomed map at ${s.name}`;
+        const icon = document.createElement('span');
+        icon.className = 'transfer-mode-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.innerHTML = isRail ? TRAIN_ICON_SVG : BUS_ICON_SVG;
+        const codeSpan = document.createElement('span');
+        codeSpan.className = 'transfer-code';
+        codeSpan.textContent = routeBadgeText(rr);
+        const modeSpan = document.createElement('span');
+        modeSpan.className = 'transfer-mode-note';
+        modeSpan.textContent = `(${routeModeLabel(rr)})`;
+        b.append(icon, codeSpan, modeSpan);
+        b.title = `${isRail ? 'Train' : 'Bus'} · ${routeBadgeText(rr)} — ${rr.name}. Open zoomed map at ${s.name}`;
         b.addEventListener('click', ev => {
           ev.stopPropagation();
           handleTransferRouteClick(rr.code, s.name);
@@ -2251,7 +2263,7 @@
         via.textContent = `via ${stopByKey.get(leg.fromKey) || leg.fromKey}`;
         const arrow = document.createElement('span');
         arrow.className = 'plan-arrow';
-        arrow.textContent = '→';
+        arrow.textContent = 'to';
         transfer.append(via, arrow);
         line.appendChild(transfer);
       }
@@ -2271,31 +2283,24 @@
     return wrap;
   }
 
-  const BUS_ICON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M5 4.5C5 3.4 5.9 2.5 7 2.5h10c1.1 0 2 .9 2 2V16c0 .8-.5 1.5-1.2 1.8V19a1 1 0 0 1-2 0v-1H8.2v1a1 1 0 0 1-2 0v-1.2C5.5 17.5 5 16.8 5 16V4.5Zm2 .5v4h10V5H7Zm1.3 7.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm7.4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
-  const TRAIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v10.5a2.8 2.8 0 0 1-2.1 2.7l1.4 2.1a.8.8 0 0 1-1.3.9l-1.8-2.7H8.3l-1.8 2.7a.8.8 0 0 1-1.3-.9l1.4-2.1a2.8 2.8 0 0 1-2.1-2.7V5A2.5 2.5 0 0 1 7 2.5Zm-.5 3v5h11v-5h-11Zm0 7v3c0 .6.4 1 1 1h9c.6 0 1-.4 1-1v-3h-11Zm2.2 1.3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm6.6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>';
+  const BUS_ICON_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M5 4.5C5 3.4 5.9 2.5 7 2.5h10c1.1 0 2 .9 2 2V16c0 .8-.5 1.5-1.2 1.8V19a1 1 0 0 1-2 0v-1H8.2v1a1 1 0 0 1-2 0v-1.2C5.5 17.5 5 16.8 5 16V4.5Zm2 .5v4h10V5H7Zm1.3 7.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm7.4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
+  const TRAIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v10.5a2.8 2.8 0 0 1-2.1 2.7l1.4 2.1a.8.8 0 0 1-1.3.9l-1.8-2.7H8.3l-1.8 2.7a.8.8 0 0 1-1.3-.9l1.4-2.1a2.8 2.8 0 0 1-2.1-2.7V5A2.5 2.5 0 0 1 7 2.5Zm-.5 3v5h11v-5h-11Zm0 7v3c0 .6.4 1 1 1h9c.6 0 1-.4 1-1v-3h-11Zm2.2 1.3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm6.6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>';
 
   function editRouteChip(code) {
     const r = routeByCode.get(code);
     const span = document.createElement('span');
     span.className = 'plan-chip';
-    const icon = document.createElement('span');
-    icon.className = 'plan-mode-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    if (r) {
-      const isRail = r.mode === 'rail';
-      icon.style.background = r.color;
-      icon.style.color = contrastText(r.color);
-      icon.innerHTML = isRail ? TRAIN_ICON_SVG : BUS_ICON_SVG;
-      span.title = `${isRail ? 'Train' : 'Bus'} · ${routeBadgeText(r)} — ${r.name}`;
-    } else {
-      icon.style.background = '#888';
-      icon.style.color = '#fff';
-      icon.innerHTML = BUS_ICON_SVG;
-    }
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = r ? r.color : '#888';
     const txt = document.createElement('span');
     txt.className = 'plan-leg-code';
     txt.textContent = routeBadgeText(r) || code;
-    span.append(icon, txt);
+    const mode = document.createElement('span');
+    mode.className = 'plan-leg-mode';
+    mode.textContent = `(${routeModeLabel(r)})`;
+    if (r) span.title = `${r.mode === 'rail' ? 'Train' : 'Bus'} · ${routeBadgeText(r)} — ${r.name}`;
+    span.append(dot, txt, mode);
     return span;
   }
 
