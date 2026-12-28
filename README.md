@@ -29,7 +29,7 @@ An interactive web version of the **Greater Manila Area Commuter System** map (a
 - **Plan a trip (From → To)** — searchable From and To comboboxes:
   - a **Best route** toggle switches between **Buses only** and **Include trains** (the default includes trains); the selected mode is applied to the planner graph, best route and optional routes. Planned/under-construction rail lines and future rail extension stops are excluded unless **Under construction / planned** is ticked in the train panel, and disabled bus/train layers are excluded dynamically,
   - pressing the field or its search icon opens route groups collapsed by default; click a route header to expand/collapse its stops (with a stop count and chevron),
-  - typing filters directly, with matching stops first and route-name matches after,
+  - typing filters directly, with matching stop names shown cleanly without route badges (matching stops first and route-name matches after),
   - each leg in **Best route** and **Optional routes** is labelled with its mode in text, e.g. `MRT-3 (TRAIN) via Santolan- Annapolis to 1 (BUS)`, with a route-coloured dot so bus↔bus, bus↔train, train↔train and train↔bus transfers are easy to spot; best and optional routes are clickable to switch the map highlight. Whenever an enabled train route can serve the trip, at least one train option is guaranteed to appear in the suggestions (even if shorter bus options fill the list),
   - transfers are shown as "via [stop]".
 - **Reset** — the planner's Reset resets From/To, planner results, highlights and route details.

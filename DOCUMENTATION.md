@@ -105,6 +105,7 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
   - rail-using candidates are exempt from bus-only dominance pruning, and the result chooser guarantees at least one train option is shown whenever an enabled train itinerary exists for the trip,
   - ride count, intermediate stop count, and `via [transfer stop]` labels.
 - **⇅ Swap** exchanges From/To and recomputes the itinerary in the new direction.
+- Stop search dropdowns show only stop names (no route badges) for both From and To fields.
 - **Reset** clears From/To, the result, route highlights, details, and filters where applicable.
 
 ### 3.8 Itinerary visualization

@@ -1742,18 +1742,6 @@
     return groups;
   }
 
-  function miniCodeSpan(code) {
-    const r = routeByCode.get(code);
-    const sp = document.createElement('span');
-    sp.className = 'mini-code';
-    sp.textContent = routeBadgeText(r) || code;
-    if (r) {
-      sp.style.background = r.color;
-      sp.style.color = contrastText(r.color);
-    }
-    return sp;
-  }
-
   function legInfo(route, fromKey, toKey) {
     const arr = routeKeysByCode.get(route);
     if (!arr) return null;
@@ -2040,15 +2028,9 @@
       b.className = 'combo-option';
       b.setAttribute('role', 'option');
       b.dataset.name = nm;
-      const left = document.createElement('span');
-      left.textContent = nm;
-      const right = document.createElement('span');
-      right.className = 'opt-routes';
-      const idx = stopRoutesIndex.get(normKey(nm));
-      if (idx) {
-        for (const r of allRoutes) if (idx.has(r.code) && plannerRouteAllowed(r.code)) right.appendChild(miniCodeSpan(r.code));
-      }
-      b.append(left, right);
+      const label = document.createElement('span');
+      label.textContent = nm;
+      b.append(label);
       b.addEventListener('click', () => selectTripStop(which, nm));
       menu.appendChild(b);
     }
@@ -2211,7 +2193,11 @@
           ev.preventDefault();
           first.click();
         } else {
-          const exact = stopNamesSorted.find(nm => normSearch(nm) === normSearch(input.value).trim());
+          const exact = stopNamesSorted.find(nm => {
+            if (normSearch(nm) !== normSearch(input.value).trim()) return false;
+            const idx = stopRoutesIndex.get(normKey(nm));
+            return !!(idx && Array.from(idx).some(plannerRouteAllowed));
+          });
           if (exact) { ev.preventDefault(); selectTripStop(which, exact); }
         }
       } else if (ev.key === 'Escape') {
