@@ -147,10 +147,7 @@
           <p class="notes-sub"><strong>Station data</strong><br>Stop names and route order are read from the map labels; minor omissions or merged names are possible.</p>
         </details>
         <p class="credit">Unofficial map · <span id="route-total">40</span> routes · <span id="rail-total">9</span> rail services</p>
-        <div class="creator-credits">
-          <p>Credits to u/peenoiseAF__, u/IceStatus4090, u/rubyemerald16</p>
-          <p>This page is created by u/JJJJJQQQQ2229</p>
-        </div>
+        <button id="about-open" class="about-btn" type="button" title="About this page">About</button>
       </footer>
     </aside>
 
@@ -278,6 +275,21 @@
           <button id="popout-zoom-out" class="floating-btn" type="button" title="Zoom out" aria-label="Zoom out in zoomed map">−</button>
           <button id="popout-zoom-reset" class="floating-btn" type="button" title="Reset zoomed map" aria-label="Reset zoomed map">⟲</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-modal" class="about-modal" hidden>
+    <div class="about-backdrop" data-about-close></div>
+    <div class="about-card" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <header class="about-head">
+        <strong id="about-title">About</strong>
+        <button id="about-close" class="icon-close" type="button" title="Close about" aria-label="Close about">×</button>
+      </header>
+      <div class="about-body">
+        <p>Credits to <strong>u/peenoiseAF__</strong>, <strong>u/IceStatus4090</strong>, <strong>u/rubyemerald16</strong> for making this route map.</p>
+        <p>This page is created by u/JJJJJQQQQ2229</p>
+        <p class="about-post-link"><span>Reddit post:</span> <a href="https://www.reddit.com/r/commutersph/s/xxNiagdM3c" target="_blank" rel="noopener noreferrer">https://www.reddit.com/r/commutersph/s/xxNiagdM3c</a></p>
       </div>
     </div>
   </div>
