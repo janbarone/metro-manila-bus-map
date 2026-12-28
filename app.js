@@ -858,19 +858,68 @@
     zoomAtClient(zoomFactor * factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
   }
 
+  function itineraryFocusBounds() {
+    if (!activeItinerary) return null;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const addPoint = (px, py) => {
+      if (!isFinite(px) || !isFinite(py)) return;
+      x0 = Math.min(x0, px); y0 = Math.min(y0, py);
+      x1 = Math.max(x1, px); y1 = Math.max(y1, py);
+    };
+    for (const leg of activeItinerary.legs || []) {
+      const r = routeByCode.get(leg.route);
+      const stops = maxRouteStops(leg.route);
+      if (!r || !stops.length) continue;
+      const lo = Math.min(leg.fromIndex, leg.toIndex);
+      const hi = Math.max(leg.fromIndex, leg.toIndex);
+      // Follow the stored route centerline for bus legs so bends are included.
+      if (r.mode !== 'rail' && window.ROUTE_PATHS && window.ROUTE_PATHS[leg.route]) {
+        const pd = window.ROUTE_PATHS[leg.route];
+        if (pd && pd.points && pd.stopIdx) {
+          const si = pd.stopIdx[lo], sj = pd.stopIdx[hi];
+          if (si != null && sj != null) {
+            const a = Math.min(si, sj), b = Math.max(si, sj);
+            for (let i = a; i <= b && i < pd.points.length; i++) {
+              const pt = pd.points[i];
+              if (pt) addPoint(pt[0], pt[1]);
+            }
+          }
+        }
+      }
+      for (let i = lo; i <= hi && i < stops.length; i++) {
+        const s = stops[i];
+        if (s.box && s.box.length === 4) {
+          addPoint(s.box[0], s.box[1]);
+          addPoint(s.box[0] + s.box[2], s.box[1] + s.box[3]);
+        } else if (s.cx != null && s.cy != null) {
+          addPoint(s.cx, s.cy);
+        }
+      }
+    }
+    if (!isFinite(x0)) return null;
+    // Include room around endpoints for station labels/callouts.
+    const padWorld = 95;
+    return { x0: x0 - padWorld, y0: y0 - padWorld * 0.7, x1: x1 + padWorld, y1: y1 + padWorld * 0.7 };
+  }
+
   function focusSelectedRoutes(animate = true) {
     if (!selectedRoutes.size) { computeFit(); return; }
     const f = calcBaseFit();
     baseFitScale = f.scale;
     const rect = f.rect;
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    const primary = primaryRouteSet();
-    const focusSet = (primary && primary.size) ? primary : selectedRoutes;
-    for (const code of focusSet) {
-      const r = routeByCode.get(code);
-      if (!r) continue;
-      x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y);
-      x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h);
+    const usedBounds = itineraryFocusBounds();
+    if (usedBounds) {
+      x0 = usedBounds.x0; y0 = usedBounds.y0; x1 = usedBounds.x1; y1 = usedBounds.y1;
+    } else {
+      const primary = primaryRouteSet();
+      const focusSet = (primary && primary.size) ? primary : selectedRoutes;
+      for (const code of focusSet) {
+        const r = routeByCode.get(code);
+        if (!r) continue;
+        x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y);
+        x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h);
+      }
     }
     if (!isFinite(x0)) { computeFit(); return; }
     const bw = Math.max(40, x1 - x0), bh = Math.max(40, y1 - y0);
@@ -1098,15 +1147,18 @@
         + (isFromStop ? ' from-stop' : '')
         + (isToStop ? ' to-stop' : '');
       el.style.setProperty('--callout-color', themeColor);
-      const nmSpan = document.createElement('span');
-      nmSpan.textContent = item.name;
-      el.appendChild(nmSpan);
+      let roleLabel = '';
       if (isFromStop || isToStop) {
         const role = document.createElement('span');
         role.className = 'callout-role';
-        role.textContent = isFromStop ? (isToStop ? 'FROM/TO' : 'FROM') : 'TO';
+        roleLabel = isFromStop ? (isToStop ? 'FROM/TO' : 'FROM') : 'TO';
+        role.textContent = roleLabel;
         el.appendChild(role);
       }
+      const nmSpan = document.createElement('span');
+      nmSpan.textContent = item.name;
+      el.appendChild(nmSpan);
+      if (roleLabel) el.setAttribute('aria-label', `${roleLabel} ${item.name}`);
       const pickLabel = tripMapPickField === 'from' ? 'From' : tripMapPickField === 'to' ? 'To' : '';
       el.title = pickLabel
         ? `Set ${item.name} as ${pickLabel}`

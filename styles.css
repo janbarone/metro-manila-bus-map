@@ -1756,7 +1756,7 @@ button { color: inherit; }
 /* map callout trip selection (From / To) */
 .map-callout .callout-role {
   display: inline-block;
-  margin-left: 4px;
+  margin-right: 4px;
   padding: 0 4px;
   border-radius: 4px;
   font-size: 8px;

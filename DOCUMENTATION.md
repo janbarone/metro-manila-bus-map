@@ -32,7 +32,7 @@ The project is unofficial and is based on the supplied map image. It is an infor
 - The map is displayed in a fixed frame. The page itself does not scroll the map away.
 - Pan by dragging, zoom by mouse wheel or the **+ / − / Fit / Fullscreen** controls at the bottom-right.
 - Zoom is clamped and the map is clamped to the viewport so it cannot be lost off-screen.
-- Selecting one or more routes automatically zooms the view to fit the selected route geometry (or the active itinerary's primary routes).
+- Selecting one or more routes automatically zooms the view to fit the selected route geometry. During an active itinerary, auto-zoom instead fits only the used leg segments (bus centerline points and used stop boxes/rail station coordinates, plus label padding) rather than the whole route extents.
 - The map is rendered at half the source resolution (`assets/map.webp`, 5469 × 7985) with the baked-in **IMPORTANT NOTES** box removed; the legend stays on the map at bottom-right.
 
 ### 3.2 Route slicer
