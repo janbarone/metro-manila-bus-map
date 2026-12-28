@@ -52,6 +52,7 @@
   const app = $('#app');
   const viewport = $('#viewport');
   const world = $('#map-world');
+  const CLEAN_BASE_SRC = 'assets/map-clean.webp';
   const baseMap = $('#base-map');
   const overlayLayer = $('#overlay-layer');
   const calloutLayer = $('#callout-layer');
@@ -156,6 +157,8 @@
   baseMap.width = W;
   baseMap.height = H;
   baseMap.src = DATA.map.file;
+  const cleanMapPreload = new Image();
+  cleanMapPreload.src = CLEAN_BASE_SRC;
   $('#route-total').textContent = routes.length;
   $('#rail-total').textContent = railRoutes.length;
   routeCountLabel.textContent = routes.length;
@@ -182,7 +185,7 @@
   let showBusRoutes = true;
   let showTrains = true;
   let showOperationalRail = true;
-  let showPlannedRail = true;
+  let showPlannedRail = false;
   const routeOverlays = new Map();
   const symbolOverlays = new Map();
   const usedOverlayEls = [];
@@ -1373,7 +1376,8 @@
     popoutBadge.style.color = contrastText(r.color);
     popoutRouteName.textContent = r.name;
     popoutStationName.textContent = `Station · ${stop.name}`;
-    if (popoutBase.getAttribute('src') !== DATA.map.file) popoutBase.src = DATA.map.file;
+    const popoutBaseSrc = showBusRoutes ? DATA.map.file : CLEAN_BASE_SRC;
+    if (popoutBase.getAttribute('src') !== popoutBaseSrc) popoutBase.src = popoutBaseSrc;
     popoutRoute.src = r.mode === 'rail' ? railRouteSvgDataUri(r) : r.file;
     popoutRoute.style.left = r.x + 'px';
     popoutRoute.style.top = r.y + 'px';
@@ -1660,37 +1664,64 @@
 
   // ── planner graph + searchable grouped comboboxes ─────────────────
   const stopByKey = new Map();
+  for (const r of allRoutes) {
+    for (const s of maxRouteStops(r.code)) {
+      const k = normKey(s.name);
+      if (!k) continue;
+      if (!stopByKey.has(k)) stopByKey.set(k, s.name);
+    }
+  }
   const routeKeysByCode = new Map();
   const stopRoutesIndex = new Map();
-  (function buildPlannerGraph() {
+  function plannerStopsForRoute(code) {
+    const r = routeByCode.get(code);
+    if (!r) return [];
+    const list = maxRouteStops(code);
+    if (r.mode === 'rail' && !showPlannedRail) return list.filter(s => !s.future);
+    return list;
+  }
+  function plannerRouteAllowed(code) {
+    const r = routeByCode.get(code);
+    if (!r) return false;
+    if (r.mode === 'rail') return plannerIncludeTrains && railServiceAllowed(code);
+    return showBusRoutes;
+  }
+  function rebuildPlannerGraph() {
+    routeKeysByCode.clear();
+    stopRoutesIndex.clear();
     for (const r of allRoutes) {
-      const list = maxRouteStops(r.code);
+      const list = plannerStopsForRoute(r.code);
       const keys = [];
       for (const s of list) {
         const k = normKey(s.name);
         if (!k) continue;
-        if (!stopByKey.has(k)) stopByKey.set(k, s.name);
         if (!keys.includes(k)) keys.push(k);
         if (!stopRoutesIndex.has(k)) stopRoutesIndex.set(k, new Set());
         stopRoutesIndex.get(k).add(r.code);
       }
       routeKeysByCode.set(r.code, keys);
     }
-  })();
+  }
+  rebuildPlannerGraph();
 
   const stopNamesSorted = Array.from(new Set(Array.from(stopByKey.values()))).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-  const groupedStops = allRoutes.map(r => {
-    const stops = maxRouteStops(r.code);
-    const seen = new Set();
-    const names = [];
-    for (const s of stops) {
-      const k = normKey(s.name);
-      if (!k || seen.has(k)) continue;
-      seen.add(k);
-      names.push(stopByKey.get(k) || s.name);
+  function plannerGroups() {
+    const groups = [];
+    for (const r of allRoutes) {
+      if (!plannerRouteAllowed(r.code)) continue;
+      const stops = plannerStopsForRoute(r.code);
+      const seen = new Set();
+      const names = [];
+      for (const s of stops) {
+        const k = normKey(s.name);
+        if (!k || seen.has(k)) continue;
+        seen.add(k);
+        names.push(stopByKey.get(k) || s.name);
+      }
+      if (names.length) groups.push({ code: r.code, name: r.name, color: r.color, mode: r.mode || 'bus', stops: names });
     }
-    return { code: r.code, name: r.name, color: r.color, mode: r.mode || 'bus', stops: names };
-  }).filter(g => g.stops.length);
+    return groups;
+  }
 
   function miniCodeSpan(code) {
     const r = routeByCode.get(code);
@@ -1722,12 +1753,7 @@
       const totalStops = legs.reduce((a, l) => a + l.stops, 0);
       candidates.push({ legs, totalStops });
     };
-    const allowedRoute = code => {
-      const r = routeByCode.get(code);
-      if (!r) return false;
-      if (r.mode === 'rail') return plannerIncludeTrains && railServiceAllowed(code);
-      return showBusRoutes;
-    };
+    const allowedRoute = plannerRouteAllowed;
     const routesFrom = Array.from(stopRoutesIndex.get(fromKey) || []).filter(allowedRoute);
     for (const r of routesFrom) {
       const leg = legInfo(r, fromKey, toKey);
@@ -1902,7 +1928,7 @@
     if (!tokens.length) {
       // grouped by route, collapsible accordion sections (collapsed by default)
       const expandedSet = comboExpanded[which];
-      for (const g of groupedStops) {
+      for (const g of plannerGroups()) {
         const expanded = expandedSet.has(g.code);
         const toggle = document.createElement('button');
         toggle.type = 'button';
@@ -1957,11 +1983,18 @@
       return;
     }
     // search mode: flat unique stops (name match or route match)
-    const matchedRoutes = new Set(allRoutes.filter(r => tokens.every(t => normSearch(`${r.code} ${r.badge || ''} ${r.name} ${r.via || ''}`).includes(t))).map(r => r.code));
+    const allowedKeys = new Set();
+    for (const [code, keys] of routeKeysByCode) {
+      if (!plannerRouteAllowed(code)) continue;
+      for (const k of keys) allowedKeys.add(k);
+    }
+    const matchedRoutes = new Set(allRoutes.filter(r => plannerRouteAllowed(r.code) && tokens.every(t => normSearch(`${r.code} ${r.badge || ''} ${r.name} ${r.via || ''}`).includes(t))).map(r => r.code));
     const direct = [], viaRoute = [];
     for (const nm of stopNamesSorted) {
+      const k = normKey(nm);
+      if (!allowedKeys.has(k)) continue;
       if (tokens.every(t => normSearch(nm).includes(t))) { direct.push(nm); continue; }
-      const idx = stopRoutesIndex.get(normKey(nm));
+      const idx = stopRoutesIndex.get(k);
       if (!idx) continue;
       for (const c of idx) { if (matchedRoutes.has(c)) { viaRoute.push(nm); break; } }
     }
@@ -1985,7 +2018,7 @@
       right.className = 'opt-routes';
       const idx = stopRoutesIndex.get(normKey(nm));
       if (idx) {
-        for (const r of allRoutes) if (idx.has(r.code)) right.appendChild(miniCodeSpan(r.code));
+        for (const r of allRoutes) if (idx.has(r.code) && plannerRouteAllowed(r.code)) right.appendChild(miniCodeSpan(r.code));
       }
       b.append(left, right);
       b.addEventListener('click', () => selectTripStop(which, nm));
@@ -2363,6 +2396,7 @@
     modeBusBtn.classList.toggle('active', !plannerIncludeTrains);
     modeRailBtn.setAttribute('aria-pressed', plannerIncludeTrains ? 'true' : 'false');
     modeBusBtn.setAttribute('aria-pressed', plannerIncludeTrains ? 'false' : 'true');
+    rebuildPlannerGraph();
     if (tripFrom && tripTo) renderPlannerResult();
   }
   modeBusBtn.addEventListener('click', () => setPlannerMode(false));
@@ -2372,7 +2406,11 @@
   function setSettingsOpen(open) {
     if (!settingsPanel) return;
     settingsPanel.hidden = !open;
-    if (settingsOpenBtn) settingsOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (settingsOpenBtn) {
+      settingsOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      settingsOpenBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+      settingsOpenBtn.classList.toggle('active', !!open);
+    }
   }
   function pruneHiddenSelections() {
     for (const code of Array.from(selectedRoutes)) {
@@ -2389,12 +2427,17 @@
   }
   function applySettings() {
     document.body.classList.toggle('night-mode', nightMode);
+    if (baseMap) {
+      const baseSrc = showBusRoutes ? DATA.map.file : CLEAN_BASE_SRC;
+      if (baseMap.getAttribute('src') !== baseSrc) baseMap.src = baseSrc;
+    }
     if (settingRailOperational) settingRailOperational.disabled = !showTrains;
     if (settingRailPlanned) settingRailPlanned.disabled = !showTrains;
     if (settingRailOperational) settingRailOperational.closest('.settings-check')?.classList.toggle('disabled', !showTrains);
     if (settingRailPlanned) settingRailPlanned.closest('.settings-check')?.classList.toggle('disabled', !showTrains);
     if (railSection) railSection.hidden = !showTrains;
     if (routesSection) routesSection.hidden = !showBusRoutes;
+    rebuildPlannerGraph();
     pruneHiddenSelections();
     applySearchFilter();
     updateUI();
@@ -2774,7 +2817,7 @@
     const now = performance.now();
     if (now - hoverTimer < 40) return;
     hoverTimer = now;
-    if (!routeIndex.data) return;
+    if (!routeIndex.data || !showBusRoutes) return;
     const w = worldFromClient(ev.clientX, ev.clientY);
     const code = hitRouteWorld(w.x, w.y);
     if (code) {
@@ -2812,6 +2855,7 @@
   viewport.addEventListener('click', ev => {
     if (suppressMainClick) { suppressMainClick = false; return; }
     if (isUiTarget(ev.target)) return;
+    if (!showBusRoutes) return;
     const w = worldFromClient(ev.clientX, ev.clientY);
     const code = hitRouteWorld(w.x, w.y);
     if (code) {
@@ -2934,14 +2978,16 @@
   const initial = readHash();
   for (const code of initial.routeCodes) if (routeByCode.has(code)) selectedRoutes.add(code);
   for (const id of initial.symbolIds) if (symbolById.has(id)) selectedSymbols.add(id);
+  pruneHiddenSelections();
   if (selectedRoutes.size) {
-    const first = initial.routeCodes.find(c => selectedRoutes.has(c));
-    activeRoute = first || lastSelectedRoute();
+    const first = initial.routeCodes.find(c => selectedRoutes.has(c)) || lastSelectedRoute();
+    activeRoute = first;
   }
   // details hidden by default; open automatically when routes are preselected
   detailOpen = selectedRoutes.size > 0;
-  updateListVisibility();
   buildRailSvg();
+  applySearchFilter();
+  updateListVisibility();
   computeFit();
   updateUI();
   setTimeout(() => { mapHint.classList.add('hidden'); }, 9000);

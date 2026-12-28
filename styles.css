@@ -2322,3 +2322,67 @@ body.night-mode .icon-close:hover { background: #2b265f; color: #fff; }
 @media (max-width: 700px) {
   .settings-panel { right: 56px; bottom: 12px; width: min(304px, calc(100vw - 68px)); }
 }
+
+/* brand settings toggle + repositioned settings panel (revision) */
+.brand { position: relative; }
+.brand-text { flex: 1; min-width: 0; }
+.brand-settings-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1.5px solid #dedaf0;
+  background: #fff;
+  color: #5a4a9f;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(24, 16, 70, .08);
+  transition: background .15s, color .15s, border-color .15s, transform .12s;
+}
+.brand-settings-btn svg { transition: transform .22s ease; }
+.brand-settings-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.brand-settings-btn:active { transform: scale(.95); }
+.brand-settings-btn.active,
+.brand-settings-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(50, 0, 144, .16);
+}
+.brand-settings-btn.active svg,
+.brand-settings-btn[aria-pressed="true"] svg { transform: rotate(35deg); }
+.settings-panel {
+  left: 16px;
+  top: 86px;
+  right: auto;
+  bottom: auto;
+  width: calc(var(--sidebar-w) - 32px);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 106px);
+}
+body.night-mode .brand-settings-btn {
+  background: #1d1f3d;
+  border-color: #3b3d6d;
+  color: #d3ccf5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+}
+body.night-mode .brand-settings-btn:hover { background: #2b265f; color: #fff; }
+body.night-mode .brand-settings-btn.active,
+body.night-mode .brand-settings-btn[aria-pressed="true"] {
+  background: #7c63ff;
+  border-color: #9b87ff;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(124, 99, 255, .25);
+}
+@media (max-width: 700px) {
+  .settings-panel {
+    left: 12px;
+    top: 80px;
+    right: auto;
+    bottom: auto;
+    width: min(340px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+  }
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive route explorer for the Greater Manila Area City Bus System map (as of December 2026). Select routes, map symbols or plan a trip.">
-  <title>Greater Manila Area City Bus System — Route Explorer</title>
+  <meta name="description" content="Interactive route explorer for the Greater Manila Area Commuter System map (as of December 2026). Select bus routes, rail lines, map symbols or plan a trip.">
+  <title>Greater Manila Area Commuter System — Route Explorer</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -28,9 +28,12 @@
         </div>
         <div class="brand-text">
           <p class="eyebrow">Greater Manila Area</p>
-          <h1>City Bus System</h1>
+          <h1>Commuter System</h1>
           <p class="asof">As of December 2026</p>
         </div>
+        <button id="settings-open" class="brand-settings-btn" type="button" title="Settings" aria-label="Toggle settings" aria-expanded="false" aria-pressed="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm8.1 4.8v-2l-2.1-.7a6.8 6.8 0 0 0-.7-1.7l1-2-1.4-1.4-2 1a6.8 6.8 0 0 0-1.7-.7L12.5 3h-2l-.7 2.5a6.8 6.8 0 0 0-1.7.7l-2-1L4.7 6.6l1 2a6.8 6.8 0 0 0-.7 1.7L3 11v2l2.1.7c.15.6.39 1.17.7 1.7l-1 2 1.4 1.4 2-1c.53.31 1.1.55 1.7.7l.7 2.5h2l.7-2.5a6.8 6.8 0 0 0 1.7-.7l2 1 1.4-1.4-1-2c.31-.53.55-1.1.7-1.7l2.1-.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
       </header>
 
       <div class="picker-head">
@@ -196,9 +199,6 @@
         <button id="fullscreen" class="floating-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button id="settings-open" class="floating-btn settings-gear-btn" type="button" title="Settings" aria-label="Open settings" aria-expanded="false" aria-controls="settings-panel">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm8.1 4.8v-2l-2.1-.7a6.8 6.8 0 0 0-.7-1.7l1-2-1.4-1.4-2 1a6.8 6.8 0 0 0-1.7-.7L12.5 3h-2l-.7 2.5a6.8 6.8 0 0 0-1.7.7l-2-1L4.7 6.6l1 2a6.8 6.8 0 0 0-.7 1.7L3 11v2l2.1.7c.15.6.39 1.17.7 1.7l-1 2 1.4 1.4 2-1c.53.31 1.1.55 1.7.7l.7 2.5h2l.7-2.5a6.8 6.8 0 0 0 1.7-.7l2 1 1.4-1.4-1-2c.31-.53.55-1.1.7-1.7l2.1-.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        </button>
       </div>
       <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
     </main>
@@ -294,19 +294,19 @@
       <div class="settings-section-title">Show routes on map</div>
       <label class="settings-check">
         <input id="setting-bus" type="checkbox" checked>
-        <span><strong>Bus routes</strong><small>Route list, highlights and labels</small></span>
+        <span><strong>Bus routes</strong><small>Bus lines, highlights, labels &amp; planner</small></span>
       </label>
       <label class="settings-check">
         <input id="setting-trains" type="checkbox" checked>
-        <span><strong>Trains</strong><small>All rail lines on the map</small></span>
+        <span><strong>Trains</strong><small>Rail overlay and planner trains</small></span>
       </label>
       <label class="settings-check settings-subcheck">
         <input id="setting-rail-operational" type="checkbox" checked>
         <span><strong>Operational rail lines</strong><small>LRT-1, LRT-2, MRT-3</small></span>
       </label>
       <label class="settings-check settings-subcheck">
-        <input id="setting-rail-planned" type="checkbox" checked>
-        <span><strong>Planned / under-construction</strong><small>MRT-4, MRT-7, MRT-9, NSCR &amp; extensions</small></span>
+        <input id="setting-rail-planned" type="checkbox">
+        <span><strong>Under construction / planned</strong><small>MRT-4, MRT-7, MRT-9, NSCR &amp; extensions</small></span>
       </label>
     </div>
   </div>
