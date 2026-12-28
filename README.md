@@ -3,6 +3,8 @@
 An interactive web version of the **Greater Manila Area Commuter System** map (as of December 2026), combining the City Bus System map with the Metro Manila rail network. Select routes, map symbols or a trip origin/destination and the map highlights the relevant parts while everything else fades back.
 
 > Full architecture, data pipeline, issue/fix history and testing documentation: [`DOCUMENTATION.md`](DOCUMENTATION.md).
+>
+> Live site (Vercel): https://metro-manila-bus-map.vercel.app/
 
 ## Features
 
@@ -48,6 +50,8 @@ Open `index.html` in a modern browser, or serve the folder:
 python -m http.server 8765
 # then open http://127.0.0.1:8765/
 ```
+
+The project is deployed as a static site on Vercel (`https://metro-manila-bus-map.vercel.app/`); `.vercelignore` limits uploads to the public site files (`index.html`, `styles.css`, `app.js`, `assets/`).
 
 ## Project structure
 

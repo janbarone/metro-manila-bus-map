@@ -1,0 +1,9 @@
+.git
+.gitignore
+.vercelignore
+source/
+tools/
+README.md
+DOCUMENTATION.md
+*.py
+.vercel
