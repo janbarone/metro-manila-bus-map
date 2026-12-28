@@ -135,14 +135,15 @@ Symbols can be toggled independently of routes; their cutouts are composite tran
   - URL hash selection now accepts rail service codes too (e.g., `#routes=6,LRT-2,MRT-7`).
 - PNR Inter-Provincial Commuter is outside the Metro Manila panel coverage and remains available in the rail map reference photo; the Metro Manila panel lines are in the interactive planner.
 
-### 3.10 Collapsible lists, settings and night mode
+### 3.10 Collapsible lists, always-visible controls and night mode
 
 - **Rail lines**, **Routes** and **Symbols** are collapsible sections in the sidebar (collapsed by default). Each header shows a chevron, count and `aria-expanded`; typing in the search box temporarily reveals matching rows, then restores the collapsed state when the query is cleared.
-- An **always-visible display controls bar** sits at the top-left of the map area, outside the sidebar, aligned beside the header gear icon. It is shown by default; the gear button in the sidebar header can collapse/expand it (default pressed). The bar contains:
-  - **Night mode** — a toggle button (`#quick-night`, `aria-pressed`) that switches a dark interface theme across the sidebar, planner, details, modals, popout, map chrome and the controls bar itself (`body.night-mode`).
-  - **Train settings** — always-visible controls with default states: **Trains** master on; **Operational** rail lines on (LRT-1, LRT-2, MRT-3); **Under construction / planned** off (MRT-4, MRT-7, MRT-9 both services, NSCR both services, plus future segments/extensions of LRT-1/LRT-2). Sub-options disable when the Trains master is off.
+- There is **no settings icon**; controls are always visible:
+  - **Train settings panel** (`#quick-settings`) sits at the top-left of the map area, outside the sidebar. **Trains** is the top-level checkbox and **Operational** / **Under construction / planned** are indented beneath it in a nested column (not on the same level), connected by a subtle branch rule. Default states: **Trains** on; **Operational** rail lines on (LRT-1, LRT-2, MRT-3); **Under construction / planned** off (MRT-4, MRT-7, MRT-9 both services, NSCR both services, plus future segments/extensions of LRT-1/LRT-2). Sub-options disable when **Trains** is off. The map fit leaves room below this panel.
+  - **Night mode** (`#quick-night`, `aria-pressed`) is the bottom button in the map-controls column at the bottom-right. It switches a dark interface theme across the sidebar, planner, details, modals, popout, map chrome, train panel and controls (`body.night-mode`).
 - Bus lines are always displayed; there is no hide-bus option or alternate bus-free basemap.
 - Settings changes rebuild the planner graph (filtering future rail stops when planned rail is off), prune selections that are no longer visible, refresh search/visibility state, re-render the rail SVG and combo groups, and recompute an active itinerary if needed. With the default settings, trip results only use operational rail lines and bus routes; **Buses only** mode excludes all rail lines dynamically.
+- The sidebar footer under **Important notes** carries a subtle **JanB** creator watermark (`.creator-watermark`) at the bottom-left.
 - **Train lines follow the suggested route:** if an active suggested itinerary contains no rail leg, the rail SVG layer and rail callouts are hidden; they reappear when the suggestion includes a train or when the planner is reset. Manually selecting a rail line while a bus-only plan is active still lets that selected rail line show.
 
 ### 3.11 Search, URL hash, responsive layout

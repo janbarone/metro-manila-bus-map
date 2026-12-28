@@ -116,7 +116,6 @@
   const railSection = $('#rail-section');
   const routesSection = $('#routes-section');
   const railLayer = $('#rail-layer');
-  const settingsOpenBtn = $('#settings-open');
   const quickSettings = $('#quick-settings');
   const quickNight = $('#quick-night');
   const settingTrains = $('#setting-trains');
@@ -2409,16 +2408,6 @@
       quickNight.setAttribute('aria-pressed', nightMode ? 'true' : 'false');
     }
   }
-  function setQuickSettingsOpen(open) {
-    if (!quickSettings) return;
-    quickSettings.hidden = !open;
-    if (settingsOpenBtn) {
-      settingsOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      settingsOpenBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
-      settingsOpenBtn.classList.toggle('active', !!open);
-    }
-    if (!selectedRoutes.size) computeFit();
-  }
   function pruneHiddenSelections() {
     for (const code of Array.from(selectedRoutes)) {
       const r = routeByCode.get(code);
@@ -2444,12 +2433,6 @@
     applySearchFilter();
     updateUI();
     if (tripFrom && tripTo) renderPlannerResult();
-  }
-  if (settingsOpenBtn) {
-    settingsOpenBtn.addEventListener('click', ev => {
-      ev.stopPropagation();
-      setQuickSettingsOpen(!quickSettings || quickSettings.hidden);
-    });
   }
   if (quickNight) {
     quickNight.addEventListener('click', ev => {

@@ -31,9 +31,6 @@
           <h1>Commuter System</h1>
           <p class="asof">As of December 2026</p>
         </div>
-        <button id="settings-open" class="brand-settings-btn active" type="button" title="Toggle display controls" aria-label="Toggle display controls" aria-expanded="true" aria-pressed="true" aria-controls="quick-settings">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm8.1 4.8v-2l-2.1-.7a6.8 6.8 0 0 0-.7-1.7l1-2-1.4-1.4-2 1a6.8 6.8 0 0 0-1.7-.7L12.5 3h-2l-.7 2.5a6.8 6.8 0 0 0-1.7.7l-2-1L4.7 6.6l1 2a6.8 6.8 0 0 0-.7 1.7L3 11v2l2.1.7c.15.6.39 1.17.7 1.7l-1 2 1.4 1.4 2-1c.53.31 1.1.55 1.7.7l.7 2.5h2l.7-2.5a6.8 6.8 0 0 0 1.7-.7l2 1 1.4-1.4-1-2c.31-.53.55-1.1.7-1.7l2.1-.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        </button>
       </header>
 
       <div class="picker-head">
@@ -147,6 +144,7 @@
           <p class="notes-sub"><strong>Station data</strong><br>Stop names and route order are read from the map labels; minor omissions or merged names are possible.</p>
         </details>
         <p class="credit">Unofficial map · <span id="route-total">40</span> routes · <span id="rail-total">9</span> rail services</p>
+        <p class="creator-watermark" aria-label="Created by JanB">JanB</p>
       </footer>
     </aside>
 
@@ -156,26 +154,22 @@
         <span>Routes</span>
       </button>
 
-      <div id="quick-settings" class="quick-settings" role="group" aria-label="Display settings">
-        <button id="quick-night" class="quick-night" type="button" aria-pressed="false" title="Toggle night mode">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          <span class="quick-night-label">Night mode</span>
-          <span class="quick-switch" aria-hidden="true"></span>
-        </button>
-        <span class="quick-divider" aria-hidden="true"></span>
-        <div class="quick-trains" role="group" aria-label="Train settings">
+      <div id="quick-settings" class="quick-settings" role="group" aria-label="Train settings">
+        <div class="quick-trains" role="group" aria-label="Train visibility">
           <label class="quick-opt quick-master" title="All trains on the map and in the planner">
             <input id="setting-trains" type="checkbox" checked>
             <span>Trains</span>
           </label>
-          <label class="quick-opt" title="Operational rail lines: LRT-1, LRT-2, MRT-3">
-            <input id="setting-rail-operational" type="checkbox" checked>
-            <span>Operational</span>
-          </label>
-          <label class="quick-opt" title="Under construction / planned rail lines: MRT-4, MRT-7, MRT-9, NSCR &amp; extensions">
-            <input id="setting-rail-planned" type="checkbox">
-            <span>Under construction / planned</span>
-          </label>
+          <div class="quick-train-sub">
+            <label class="quick-opt quick-sub" title="Operational rail lines: LRT-1, LRT-2, MRT-3">
+              <input id="setting-rail-operational" type="checkbox" checked>
+              <span>Operational</span>
+            </label>
+            <label class="quick-opt quick-sub" title="Under construction / planned rail lines: MRT-4, MRT-7, MRT-9, NSCR &amp; extensions">
+              <input id="setting-rail-planned" type="checkbox">
+              <span>Under construction / planned</span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -221,6 +215,9 @@
         </button>
         <button id="fullscreen" class="floating-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="quick-night" class="floating-btn night-mode-btn" type="button" title="Night mode" aria-label="Toggle night mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </button>
       </div>
       <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
