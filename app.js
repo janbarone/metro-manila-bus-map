@@ -88,6 +88,9 @@
   const legendOpen = $('#legend-open');
   const legendModal = $('#legend-modal');
   const legendClose = $('#legend-close');
+  const aboutOpen = $('#about-open');
+  const aboutModal = $('#about-modal');
+  const aboutClose = $('#about-close');
   const legendRoutesEl = $('#legend-routes');
   const legendSymbolsEl = $('#legend-symbols');
   const detailToggle = $('#detail-toggle');
@@ -790,12 +793,7 @@
   function calcBaseFit() {
     const rect = viewport.getBoundingClientRect();
     const mobile = window.matchMedia('(max-width: 880px)').matches;
-    let occupiedTop = mobile ? 56 : 12;
-    if (quickSettings && !quickSettings.hidden) {
-      const barRect = quickSettings.getBoundingClientRect();
-      if (barRect.height) occupiedTop = Math.max(occupiedTop, barRect.bottom - rect.top);
-    }
-    const padTop = occupiedTop + (mobile ? 8 : 12);
+    const padTop = mobile ? 64 : 20;
     const padSide = mobile ? 14 : 20;
     const padBottom = mobile ? 64 : 20;
     const availW = Math.max(80, rect.width - padSide * 2);
@@ -2845,6 +2843,19 @@
   zoomInBtn.addEventListener('click', () => zoomBy(1.35));
   zoomOutBtn.addEventListener('click', () => zoomBy(1 / 1.35));
   zoomFitBtn.addEventListener('click', () => { computeFit(); });
+  function setAboutOpen(open) {
+    if (!aboutModal) return;
+    aboutModal.hidden = !open;
+    if (open && aboutClose) aboutClose.focus();
+  }
+  if (aboutOpen) aboutOpen.addEventListener('click', ev => {
+    ev.stopPropagation();
+    setAboutOpen(true);
+  });
+  if (aboutClose) aboutClose.addEventListener('click', () => setAboutOpen(false));
+  if (aboutModal) aboutModal.addEventListener('click', ev => {
+    if (ev.target === aboutModal || (ev.target.hasAttribute && ev.target.hasAttribute('data-about-close'))) setAboutOpen(false);
+  });
   popoutClose.addEventListener('click', closePopout);
   popout.addEventListener('click', ev => { if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-popout-close')) closePopout(); });
 
@@ -2938,6 +2949,7 @@
       if (window.matchMedia('(max-width: 880px)').matches) openSidebar();
       searchInput.focus();
     } else if (ev.key === 'Escape') {
+      if (aboutModal && !aboutModal.hidden) { setAboutOpen(false); return; }
       if (railMapModal && !railMapModal.hidden) { closeRailMapModal(); return; }
       if (tripMapPickField) { cancelMapPick(); return; }
       if (legendModal && !legendModal.hidden) { closeLegend(); return; }
